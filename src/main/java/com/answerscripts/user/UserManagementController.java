@@ -27,6 +27,11 @@ public class UserManagementController {
         return userManagementService.listUsers();
     }
 
+    @GetMapping("/activity")
+    List<UserManagementService.ActivityView> recentActivity() {
+        return userManagementService.recentActivity();
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     UserManagementService.UserView createUser(

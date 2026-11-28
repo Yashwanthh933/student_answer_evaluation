@@ -1,0 +1,3677 @@
+{
+  "regulation": "R25",
+  "offerings": [
+    {
+      "id": "R25-CIVIL-Y1S1-25BAENGTC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication",
+      "courseCode": "25BAENGTC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S1-25BAHUMTC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Human Values and Professional Ethics",
+      "courseCode": "25BAHUMTC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S1-25BAMATTC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Calculus",
+      "courseCode": "25BAMATTC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S1-25BAPHYTC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics",
+      "courseCode": "25BAPHYTC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S1-25BACAITC02",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Foundations of Artificial Intelligence",
+      "courseCode": "25BACAITC02"
+    },
+    {
+      "id": "R25-CIVIL-Y1S1-25BACIVTC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Geology",
+      "courseCode": "25BACIVTC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S1-25BAENGLC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication Laboratory",
+      "courseCode": "25BAENGLC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S1-25BAPHYLC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Physics Laboratory",
+      "courseCode": "25BAPHYLC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S1-25BACSELC04",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Problem Solving using Python Laboratory",
+      "courseCode": "25BACSELC04"
+    },
+    {
+      "id": "R25-CIVIL-Y1S1-25BACOMLC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Skills Laboratory",
+      "courseCode": "25BACOMLC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S2-25BAMATTC03",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Linear Algebra and Differential Equations",
+      "courseCode": "25BAMATTC03"
+    },
+    {
+      "id": "R25-CIVIL-Y1S2-25BACHETC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Chemistry",
+      "courseCode": "25BACHETC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S2-25BACIVTC02",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Introduction to Environment and Sustainability",
+      "courseCode": "25BACIVTC02"
+    },
+    {
+      "id": "R25-CIVIL-Y1S2-25BAEEETC02",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "25BAEEETC02"
+    },
+    {
+      "id": "R25-CIVIL-Y1S2-25BAMECTC02",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Mechanics",
+      "courseCode": "25BAMECTC02"
+    },
+    {
+      "id": "R25-CIVIL-Y1S2-25BAMECEC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "25BAMECEC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S2-25BACHELC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Chemistry Laboratory",
+      "courseCode": "25BACHELC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S2-25BAEEELC01",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering Laboratory",
+      "courseCode": "25BAEEELC01"
+    },
+    {
+      "id": "R25-CIVIL-Y1S2-25BACOMLC02",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Scientific Computing Laboratory",
+      "courseCode": "25BACOMLC02"
+    },
+    {
+      "id": "R25-CIVIL-Y2S1-25BAMATTC06",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Probability and Statistics for Engineers",
+      "courseCode": "25BAMATTC06"
+    },
+    {
+      "id": "R25-CIVIL-Y2S1-25BACIVTC03",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Strength of Materials",
+      "courseCode": "25BACIVTC03"
+    },
+    {
+      "id": "R25-CIVIL-Y2S1-25BACIVTC04",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Surveying",
+      "courseCode": "25BACIVTC04"
+    },
+    {
+      "id": "R25-CIVIL-Y2S1-25BACIVTC05",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Fluid Mechanics and Hydraulics",
+      "courseCode": "25BACIVTC05"
+    },
+    {
+      "id": "R25-CIVIL-Y2S1-25BACIVTC06",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Building Materials in Construction",
+      "courseCode": "25BACIVTC06"
+    },
+    {
+      "id": "R25-CIVIL-Y2S1-25BACIVLC01",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Surveying Laboratory",
+      "courseCode": "25BACIVLC01"
+    },
+    {
+      "id": "R25-CIVIL-Y2S1-25BACIVLC02",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Strength of Materials Laboratory",
+      "courseCode": "25BACIVLC02"
+    },
+    {
+      "id": "R25-CIVIL-Y2S1-25BACIVLC03",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Fluid Mechanics and Hydraulic Engineering Laboratory",
+      "courseCode": "25BACIVLC03"
+    },
+    {
+      "id": "R25-CIVIL-Y2S2-25BAMATTC10",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Numerical Methods",
+      "courseCode": "25BAMATTC10"
+    },
+    {
+      "id": "R25-CIVIL-Y2S2-25BACIVTC07",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Structural Analysis",
+      "courseCode": "25BACIVTC07"
+    },
+    {
+      "id": "R25-CIVIL-Y2S2-25BACIVTC08",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Environmental Engineering",
+      "courseCode": "25BACIVTC08"
+    },
+    {
+      "id": "R25-CIVIL-Y2S2-25BACIVTC09",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Engineering Hydrology",
+      "courseCode": "25BACIVTC09"
+    },
+    {
+      "id": "R25-CIVIL-Y2S2-25BACIVLC04",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Environmental Engineering Laboratory",
+      "courseCode": "25BACIVLC04"
+    },
+    {
+      "id": "R25-CIVIL-Y2S2-25BACIVLC05",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Construction Materials Testing Laboratory",
+      "courseCode": "25BACIVLC05"
+    },
+    {
+      "id": "R25-CIVIL-Y2S2-25BACIVLC06",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "IoT in Civil Engineering Laboratory",
+      "courseCode": "25BACIVLC06"
+    },
+    {
+      "id": "R25-CIVIL-Y3S1-25BACIVTC10",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Geotechnical Engineering",
+      "courseCode": "25BACIVTC10"
+    },
+    {
+      "id": "R25-CIVIL-Y3S1-25BACIVTC11",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Design of Concrete Structures",
+      "courseCode": "25BACIVTC11"
+    },
+    {
+      "id": "R25-CIVIL-Y3S1-25BACIVLC07",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "NDT and Health Monitoring Laboratory",
+      "courseCode": "25BACIVLC07"
+    },
+    {
+      "id": "R25-CIVIL-Y3S1-25BACIVLC08",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Geo-Technical Engineering Laboratory",
+      "courseCode": "25BACIVLC08"
+    },
+    {
+      "id": "R25-CIVIL-Y3S1-25BACIVIC01",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship – I",
+      "courseCode": "25BACIVIC01"
+    },
+    {
+      "id": "R25-CIVIL-Y3S2-25BACIVTC12",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Water Resources and Irrigation Engineering",
+      "courseCode": "25BACIVTC12"
+    },
+    {
+      "id": "R25-CIVIL-Y3S2-25BACIVTC13",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Design of Steel Structures",
+      "courseCode": "25BACIVTC13"
+    },
+    {
+      "id": "R25-CIVIL-Y3S2-25BACIVTC14",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Highway Engineering",
+      "courseCode": "25BACIVTC14"
+    },
+    {
+      "id": "R25-CIVIL-Y3S2-25BACIVLC09",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Highway Materials Laboratory",
+      "courseCode": "25BACIVLC09"
+    },
+    {
+      "id": "R25-CIVIL-Y3S2-25BACIVLC10",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Traffic Engineering Laboratory",
+      "courseCode": "25BACIVLC10"
+    },
+    {
+      "id": "R25-CIVIL-Y3S2-25BAENGEC01",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Soft Skills (Career Essentials)",
+      "courseCode": "25BAENGEC01"
+    },
+    {
+      "id": "R25-CIVIL-Y4S1-25BACIVTC15",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Construction Quality and Safety Management",
+      "courseCode": "25BACIVTC15"
+    },
+    {
+      "id": "R25-CIVIL-Y4S1-25BACIVTC16",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Estimation and Costing",
+      "courseCode": "25BACIVTC16"
+    },
+    {
+      "id": "R25-CIVIL-Y4S1-25BACIVLC11",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Quantity Surveying Laboratory",
+      "courseCode": "25BACIVLC11"
+    },
+    {
+      "id": "R25-CIVIL-Y4S1-25BACIVIC02",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship - II",
+      "courseCode": "25BACIVIC02"
+    },
+    {
+      "id": "R25-CIVIL-Y4S2-25BACIVPC01",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Capstone Project",
+      "courseCode": "25BACIVPC01"
+    },
+    {
+      "id": "R25-CIVIL-Y4S2-25BACIVIC03",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Full Semester Internship",
+      "courseCode": "25BACIVIC03"
+    },
+    {
+      "id": "R25-CSE-Y1S1-25BAENGTC01",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication",
+      "courseCode": "25BAENGTC01"
+    },
+    {
+      "id": "R25-CSE-Y1S1-25BAHUMTC01",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Human Values and Professional Ethics",
+      "courseCode": "25BAHUMTC01"
+    },
+    {
+      "id": "R25-CSE-Y1S1-25BAMATTC02",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Calculus for Computer Science",
+      "courseCode": "25BAMATTC02"
+    },
+    {
+      "id": "R25-CSE-Y1S1-25BAPHYTC03",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Modern Physics for Quantum Technologies",
+      "courseCode": "25BAPHYTC03"
+    },
+    {
+      "id": "R25-CSE-Y1S1-25BACSETC01",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving",
+      "courseCode": "25BACSETC01"
+    },
+    {
+      "id": "R25-CSE-Y1S1-25BACSETC02",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Fundamentals of Web Technology",
+      "courseCode": "25BACSETC02"
+    },
+    {
+      "id": "R25-CSE-Y1S1-25BAENGLC01",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication Laboratory",
+      "courseCode": "25BAENGLC01"
+    },
+    {
+      "id": "R25-CSE-Y1S1-25BAPHYLC01",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Physics Laboratory",
+      "courseCode": "25BAPHYLC01"
+    },
+    {
+      "id": "R25-CSE-Y1S1-25BACSELC01",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving Laboratory",
+      "courseCode": "25BACSELC01"
+    },
+    {
+      "id": "R25-CSE-Y1S1-25BACSELC02",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "IT Essentials Laboratory",
+      "courseCode": "25BACSELC02"
+    },
+    {
+      "id": "R25-CSE-Y1S2-25BAMATTC05",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Linear Algebra",
+      "courseCode": "25BAMATTC05"
+    },
+    {
+      "id": "R25-CSE-Y1S2-25BACHETC03",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "SMART Chemistry",
+      "courseCode": "25BACHETC03"
+    },
+    {
+      "id": "R25-CSE-Y1S2-25BACIVTC02",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Introduction to Environment and Sustainability",
+      "courseCode": "25BACIVTC02"
+    },
+    {
+      "id": "R25-CSE-Y1S2-25BAEEETC03",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Digital Design",
+      "courseCode": "25BAEEETC03"
+    },
+    {
+      "id": "R25-CSE-Y1S2-25BACSETC03",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures and Algorithms",
+      "courseCode": "25BACSETC03"
+    },
+    {
+      "id": "R25-CSE-Y1S2-25BAMECEC01",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "25BAMECEC01"
+    },
+    {
+      "id": "R25-CSE-Y1S2-25BACHELC03",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "25BACHELC03"
+    },
+    {
+      "id": "R25-CSE-Y1S2-25BACOMLC01",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Skills Laboratory",
+      "courseCode": "25BACOMLC01"
+    },
+    {
+      "id": "R25-CSE-Y1S2-25BACSELC03",
+      "branch": "CSE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures and Algorithms Laboratory",
+      "courseCode": "25BACSELC03"
+    },
+    {
+      "id": "R25-CSE-Y2S1-25BAMATTC12",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "25BAMATTC12"
+    },
+    {
+      "id": "R25-CSE-Y2S1-25BACOMTC01",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Computer Organization and Architecture",
+      "courseCode": "25BACOMTC01"
+    },
+    {
+      "id": "R25-CSE-Y2S1-25BACSETC04",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Management Systems",
+      "courseCode": "25BACSETC04"
+    },
+    {
+      "id": "R25-CSE-Y2S1-25BACSETC05",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Object Oriented Programming",
+      "courseCode": "25BACSETC05"
+    },
+    {
+      "id": "R25-CSE-Y2S1-25BACSETC06",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Analysis of Algorithms",
+      "courseCode": "25BACSETC06"
+    },
+    {
+      "id": "R25-CSE-Y2S1-25BACSELC05",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Management Systems Laboratory",
+      "courseCode": "25BACSELC05"
+    },
+    {
+      "id": "R25-CSE-Y2S1-25BACSELC06",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Object Oriented Programming Laboratory",
+      "courseCode": "25BACSELC06"
+    },
+    {
+      "id": "R25-CSE-Y2S1-25BACSELC07",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Analysis of Algorithms Laboratory",
+      "courseCode": "25BACSELC07"
+    },
+    {
+      "id": "R25-CSE-Y2S2-25BAMATTC09",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "25BAMATTC09"
+    },
+    {
+      "id": "R25-CSE-Y2S2-25BACSETC07",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Machine Learning and Applications",
+      "courseCode": "25BACSETC07"
+    },
+    {
+      "id": "R25-CSE-Y2S2-25BACSETC08",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Data Communication and Computer Networks",
+      "courseCode": "25BACSETC08"
+    },
+    {
+      "id": "R25-CSE-Y2S2-25BACSETC09",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Operating Systems",
+      "courseCode": "25BACSETC09"
+    },
+    {
+      "id": "R25-CSE-Y2S2-25BACSELC08",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Machine Learning and Applications Laboratory",
+      "courseCode": "25BACSELC08"
+    },
+    {
+      "id": "R25-CSE-Y2S2-25BACSELC09",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Data Communication and Computer Networks Laboratory",
+      "courseCode": "25BACSELC09"
+    },
+    {
+      "id": "R25-CSE-Y2S2-25BACSELC10",
+      "branch": "CSE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Operating Systems Laboratory",
+      "courseCode": "25BACSELC10"
+    },
+    {
+      "id": "R25-CSE-Y3S1-25BACSETC10",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Automata Theory and Compiler Design",
+      "courseCode": "25BACSETC10"
+    },
+    {
+      "id": "R25-CSE-Y3S1-25BACSETC11",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Artificial Intelligence",
+      "courseCode": "25BACSETC11"
+    },
+    {
+      "id": "R25-CSE-Y3S1-25BACSELC11",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Compiler Design Laboratory",
+      "courseCode": "25BACSELC11"
+    },
+    {
+      "id": "R25-CSE-Y3S1-25BACSELC12",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Artificial Intelligence Laboratory",
+      "courseCode": "25BACSELC12"
+    },
+    {
+      "id": "R25-CSE-Y3S1-25BACSEIC01",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship - I",
+      "courseCode": "25BACSEIC01"
+    },
+    {
+      "id": "R25-CSE-Y3S2-25BACSETC12",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Introduction to Quantum Computing",
+      "courseCode": "25BACSETC12"
+    },
+    {
+      "id": "R25-CSE-Y3S2-25BACSETC13",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cloud Computing",
+      "courseCode": "25BACSETC13"
+    },
+    {
+      "id": "R25-CSE-Y3S2-25BACSETC14",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cryptography and Information Security",
+      "courseCode": "25BACSETC14"
+    },
+    {
+      "id": "R25-CSE-Y3S2-25BACSELC13",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cloud Computing Laboratory",
+      "courseCode": "25BACSELC13"
+    },
+    {
+      "id": "R25-CSE-Y3S2-25BACSELC14",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cryptography and Information Security Laboratory",
+      "courseCode": "25BACSELC14"
+    },
+    {
+      "id": "R25-CSE-Y3S2-25BAENGEC01",
+      "branch": "CSE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Soft Skills (Career Essentials)",
+      "courseCode": "25BAENGEC01"
+    },
+    {
+      "id": "R25-CSE-Y4S1-25BACSETC15",
+      "branch": "CSE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Internet of Things",
+      "courseCode": "25BACSETC15"
+    },
+    {
+      "id": "R25-CSE-Y4S1-25BACSETC16",
+      "branch": "CSE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Data Science and Business Intelligence",
+      "courseCode": "25BACSETC16"
+    },
+    {
+      "id": "R25-CSE-Y4S1-25BACSELC15",
+      "branch": "CSE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Data Science and Business Intelligence Laboratory",
+      "courseCode": "25BACSELC15"
+    },
+    {
+      "id": "R25-CSE-Y4S1-25BACSEIC02",
+      "branch": "CSE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship - II",
+      "courseCode": "25BACSEIC02"
+    },
+    {
+      "id": "R25-CSE-Y4S2-25BACSEPC01",
+      "branch": "CSE",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Capstone Project",
+      "courseCode": "25BACSEPC01"
+    },
+    {
+      "id": "R25-CSE-Y4S2-25BACSEIC03",
+      "branch": "CSE",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Full Semester Internship",
+      "courseCode": "25BACSEIC03"
+    },
+    {
+      "id": "R25-AIML-Y1S1-25BAMATTC02",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Calculus for Computer Science",
+      "courseCode": "25BAMATTC02"
+    },
+    {
+      "id": "R25-AIML-Y1S1-25BACHETC03",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "SMART Chemistry",
+      "courseCode": "25BACHETC03"
+    },
+    {
+      "id": "R25-AIML-Y1S1-25BACIVTC02",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Environment and Sustainability",
+      "courseCode": "25BACIVTC02"
+    },
+    {
+      "id": "R25-AIML-Y1S1-25BAEEETC03",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Digital Design",
+      "courseCode": "25BAEEETC03"
+    },
+    {
+      "id": "R25-AIML-Y1S1-25BACSETC01",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving",
+      "courseCode": "25BACSETC01"
+    },
+    {
+      "id": "R25-AIML-Y1S1-25BAMECEC01",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "25BAMECEC01"
+    },
+    {
+      "id": "R25-AIML-Y1S1-25BACHELC03",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "25BACHELC03"
+    },
+    {
+      "id": "R25-AIML-Y1S1-25BACSELC01",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving Laboratory",
+      "courseCode": "25BACSELC01"
+    },
+    {
+      "id": "R25-AIML-Y1S1-25BACOMLC01",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Skills Laboratory",
+      "courseCode": "25BACOMLC01"
+    },
+    {
+      "id": "R25-AIML-Y1S2-25BAENGTC01",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Professional Communication",
+      "courseCode": "25BAENGTC01"
+    },
+    {
+      "id": "R25-AIML-Y1S2-25BAHUMTC01",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Human Values and Professional Ethics",
+      "courseCode": "25BAHUMTC01"
+    },
+    {
+      "id": "R25-AIML-Y1S2-25BAMATTC05",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Linear Algebra",
+      "courseCode": "25BAMATTC05"
+    },
+    {
+      "id": "R25-AIML-Y1S2-25BAPHYTC03",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Modern Physics for Quantum Technologies",
+      "courseCode": "25BAPHYTC03"
+    },
+    {
+      "id": "R25-AIML-Y1S2-25BACSETC03",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures and Algorithms",
+      "courseCode": "25BACSETC03"
+    },
+    {
+      "id": "R25-AIML-Y1S2-25BACAMTC01",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Fundamentals of Intelligent Systems",
+      "courseCode": "25BACAMTC01"
+    },
+    {
+      "id": "R25-AIML-Y1S2-25BAENGLC01",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Professional Communication Laboratory",
+      "courseCode": "25BAENGLC01"
+    },
+    {
+      "id": "R25-AIML-Y1S2-25BAPHYLC01",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Physics Laboratory",
+      "courseCode": "25BAPHYLC01"
+    },
+    {
+      "id": "R25-AIML-Y1S2-25BACSELC02",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "IT Essentials Laboratory",
+      "courseCode": "25BACSELC02"
+    },
+    {
+      "id": "R25-AIML-Y1S2-25BACSELC03",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures and Algorithms Laboratory",
+      "courseCode": "25BACSELC03"
+    },
+    {
+      "id": "R25-AIML-Y2S1-25BAMATTC09",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "25BAMATTC09"
+    },
+    {
+      "id": "R25-AIML-Y2S1-25BACOMTC01",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Computer Organization and Architecture",
+      "courseCode": "25BACOMTC01"
+    },
+    {
+      "id": "R25-AIML-Y2S1-25BACAMTC02",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Python Programming",
+      "courseCode": "25BACAMTC02"
+    },
+    {
+      "id": "R25-AIML-Y2S1-25BACAMTC03",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Algorithm Design and Complexity Analysis",
+      "courseCode": "25BACAMTC03"
+    },
+    {
+      "id": "R25-AIML-Y2S1-25BACAMTC04",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Operating System Concepts",
+      "courseCode": "25BACAMTC04"
+    },
+    {
+      "id": "R25-AIML-Y2S1-25BACAMLC01",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Python Programming Laboratory",
+      "courseCode": "25BACAMLC01"
+    },
+    {
+      "id": "R25-AIML-Y2S1-25BACAMLC02",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Algorithm Design and Complexity Analysis Laboratory",
+      "courseCode": "25BACAMLC02"
+    },
+    {
+      "id": "R25-AIML-Y2S1-25BACAMLC03",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Operating System Concepts Laboratory",
+      "courseCode": "25BACAMLC03"
+    },
+    {
+      "id": "R25-AIML-Y2S2-25BAMATTC12",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "25BAMATTC12"
+    },
+    {
+      "id": "R25-AIML-Y2S2-25BACAMTC05",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Object Oriented Programming Concepts",
+      "courseCode": "25BACAMTC05"
+    },
+    {
+      "id": "R25-AIML-Y2S2-25BACAMTC06",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Machine Learning Techniques",
+      "courseCode": "25BACAMTC06"
+    },
+    {
+      "id": "R25-AIML-Y2S2-25BACAMTC07",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Database Management and AI Integration",
+      "courseCode": "25BACAMTC07"
+    },
+    {
+      "id": "R25-AIML-Y2S2-25BACAMLC04",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Object-Oriented Programming Concepts Laboratory",
+      "courseCode": "25BACAMLC04"
+    },
+    {
+      "id": "R25-AIML-Y2S2-25BACAMLC05",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Machine Learning Techniques Laboratory",
+      "courseCode": "25BACAMLC05"
+    },
+    {
+      "id": "R25-AIML-Y2S2-25BACAMLC06",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Database Management and AI Integration Laboratory",
+      "courseCode": "25BACAMLC06"
+    },
+    {
+      "id": "R25-AIML-Y3S1-25BACAMTC08",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Computer Networks",
+      "courseCode": "25BACAMTC08"
+    },
+    {
+      "id": "R25-AIML-Y3S1-25BACAMTC09",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Deep Learning",
+      "courseCode": "25BACAMTC09"
+    },
+    {
+      "id": "R25-AIML-Y3S1-25BACAMLC07",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Computer Networks Laboratory",
+      "courseCode": "25BACAMLC07"
+    },
+    {
+      "id": "R25-AIML-Y3S1-25BACAMLC08",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Deep Learning Laboratory",
+      "courseCode": "25BACAMLC08"
+    },
+    {
+      "id": "R25-AIML-Y3S1-25BACAMIC01",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship - I",
+      "courseCode": "25BACAMIC01"
+    },
+    {
+      "id": "R25-AIML-Y3S2-25BACAMTC10",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Shell Programming",
+      "courseCode": "25BACAMTC10"
+    },
+    {
+      "id": "R25-AIML-Y3S2-25BACAMTC11",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Computer Vision and Image Processing",
+      "courseCode": "25BACAMTC11"
+    },
+    {
+      "id": "R25-AIML-Y3S2-25BACAMTC12",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "IoT and Cloud Computing",
+      "courseCode": "25BACAMTC12"
+    },
+    {
+      "id": "R25-AIML-Y3S2-25BACAMLC09",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Computer Vision and Image Processing Laboratory",
+      "courseCode": "25BACAMLC09"
+    },
+    {
+      "id": "R25-AIML-Y3S2-25BACAMLC10",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "IoT and Cloud Computing Laboratory",
+      "courseCode": "25BACAMLC10"
+    },
+    {
+      "id": "R25-AIML-Y3S2-25BAENGEC01",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Soft Skills (Career Essentials)",
+      "courseCode": "25BAENGEC01"
+    },
+    {
+      "id": "R25-AIML-Y4S1-25BACAMTC13",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Natural Language Processing and Linguistics",
+      "courseCode": "25BACAMTC13"
+    },
+    {
+      "id": "R25-AIML-Y4S1-25BACAMTC14",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Generative AI",
+      "courseCode": "25BACAMTC14"
+    },
+    {
+      "id": "R25-AIML-Y4S1-25BACAMLC11",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Generative AI Laboratory",
+      "courseCode": "25BACAMLC11"
+    },
+    {
+      "id": "R25-AIML-Y4S1-25BACAMIC02",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship - II",
+      "courseCode": "25BACAMIC02"
+    },
+    {
+      "id": "R25-AIML-Y4S2-25BACAMPC01",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Capstone Project",
+      "courseCode": "25BACAMPC01"
+    },
+    {
+      "id": "R25-AIML-Y4S2-25BACAMIC03",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Full Semester Internship",
+      "courseCode": "25BACAMIC03"
+    },
+    {
+      "id": "R25-CS-AI-Y1S1-25BAMATTC02",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Calculus for Computer Science",
+      "courseCode": "25BAMATTC02"
+    },
+    {
+      "id": "R25-CS-AI-Y1S1-25BACHETC03",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "SMART Chemistry",
+      "courseCode": "25BACHETC03"
+    },
+    {
+      "id": "R25-CS-AI-Y1S1-25BACIVTC02",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Environment and Sustainability",
+      "courseCode": "25BACIVTC02"
+    },
+    {
+      "id": "R25-CS-AI-Y1S1-25BAEEETC03",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Digital Design",
+      "courseCode": "25BAEEETC03"
+    },
+    {
+      "id": "R25-CS-AI-Y1S1-25BACSETC01",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving",
+      "courseCode": "25BACSETC01"
+    },
+    {
+      "id": "R25-CS-AI-Y1S1-25BAMECEC01",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "25BAMECEC01"
+    },
+    {
+      "id": "R25-CS-AI-Y1S1-25BACHELC03",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "25BACHELC03"
+    },
+    {
+      "id": "R25-CS-AI-Y1S1-25BACSELC01",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving Laboratory",
+      "courseCode": "25BACSELC01"
+    },
+    {
+      "id": "R25-CS-AI-Y1S1-25BACOMLC01",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Skills Laboratory",
+      "courseCode": "25BACOMLC01"
+    },
+    {
+      "id": "R25-CS-AI-Y1S2-25BAENGTC01",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Professional Communication",
+      "courseCode": "25BAENGTC01"
+    },
+    {
+      "id": "R25-CS-AI-Y1S2-25BAHUMTC01",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Human Values and Professional Ethics",
+      "courseCode": "25BAHUMTC01"
+    },
+    {
+      "id": "R25-CS-AI-Y1S2-25BAMATTC05",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Linear Algebra",
+      "courseCode": "25BAMATTC05"
+    },
+    {
+      "id": "R25-CS-AI-Y1S2-25BAPHYTC03",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Modern Physics for Quantum Technologies",
+      "courseCode": "25BAPHYTC03"
+    },
+    {
+      "id": "R25-CS-AI-Y1S2-25BACSETC03",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures and Algorithms",
+      "courseCode": "25BACSETC03"
+    },
+    {
+      "id": "R25-CS-AI-Y1S2-25BACAITC01",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Principles of Artificial Intelligence",
+      "courseCode": "25BACAITC01"
+    },
+    {
+      "id": "R25-CS-AI-Y1S2-25BAENGLC01",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Professional Communication Laboratory",
+      "courseCode": "25BAENGLC01"
+    },
+    {
+      "id": "R25-CS-AI-Y1S2-25BAPHYLC01",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Physics Laboratory",
+      "courseCode": "25BAPHYLC01"
+    },
+    {
+      "id": "R25-CS-AI-Y1S2-25BACSELC02",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "IT Essentials Laboratory",
+      "courseCode": "25BACSELC02"
+    },
+    {
+      "id": "R25-CS-AI-Y1S2-25BACSELC03",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures and Algorithms Laboratory",
+      "courseCode": "25BACSELC03"
+    },
+    {
+      "id": "R25-CS-AI-Y2S1-25BAMATTC09",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "25BAMATTC09"
+    },
+    {
+      "id": "R25-CS-AI-Y2S1-25BACOMTC01",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Computer Organization and Architecture",
+      "courseCode": "25BACOMTC01"
+    },
+    {
+      "id": "R25-CS-AI-Y2S1-25BACAITC03",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Python Programming for AI",
+      "courseCode": "25BACAITC03"
+    },
+    {
+      "id": "R25-CS-AI-Y2S1-25BACAITC04",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Design and Analysis of Algorithms",
+      "courseCode": "25BACAITC04"
+    },
+    {
+      "id": "R25-CS-AI-Y2S1-25BACAITC05",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Fundamentals of Database Systems",
+      "courseCode": "25BACAITC05"
+    },
+    {
+      "id": "R25-CS-AI-Y2S1-25BACAILC01",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Python Programming for AI Laboratory",
+      "courseCode": "25BACAILC01"
+    },
+    {
+      "id": "R25-CS-AI-Y2S1-25BACAILC02",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Design and Analysis of Algorithms Laboratory",
+      "courseCode": "25BACAILC02"
+    },
+    {
+      "id": "R25-CS-AI-Y2S1-25BACAILC03",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Systems Laboratory",
+      "courseCode": "25BACAILC03"
+    },
+    {
+      "id": "R25-CS-AI-Y2S2-25BAMATTC12",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "25BAMATTC12"
+    },
+    {
+      "id": "R25-CS-AI-Y2S2-25BACAITC06",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Object Oriented Programming using JAVA",
+      "courseCode": "25BACAITC06"
+    },
+    {
+      "id": "R25-CS-AI-Y2S2-25BACAITC07",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Principles of Operating Systems",
+      "courseCode": "25BACAITC07"
+    },
+    {
+      "id": "R25-CS-AI-Y2S2-25BACAITC08",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Machine Learning",
+      "courseCode": "25BACAITC08"
+    },
+    {
+      "id": "R25-CS-AI-Y2S2-25BACAILC04",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Object Oriented Programming using JAVA Laboratory",
+      "courseCode": "25BACAILC04"
+    },
+    {
+      "id": "R25-CS-AI-Y2S2-25BACAILC05",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Operating Systems Laboratory",
+      "courseCode": "25BACAILC05"
+    },
+    {
+      "id": "R25-CS-AI-Y2S2-25BACAILC06",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Machine Learning Laboratory",
+      "courseCode": "25BACAILC06"
+    },
+    {
+      "id": "R25-CS-AI-Y3S1-25BACAITC09",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Automata Theory and Compiler Design",
+      "courseCode": "25BACAITC09"
+    },
+    {
+      "id": "R25-CS-AI-Y3S1-25BACAITC10",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Big Data Analytics and AI-Driven Application",
+      "courseCode": "25BACAITC10"
+    },
+    {
+      "id": "R25-CS-AI-Y3S1-25BACAITC11",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Deep Learning",
+      "courseCode": "25BACAITC11"
+    },
+    {
+      "id": "R25-CS-AI-Y3S1-25BACAILC07",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Big Data Analytics and AI Application Laboratory",
+      "courseCode": "25BACAILC07"
+    },
+    {
+      "id": "R25-CS-AI-Y3S1-25BACAILC08",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Deep Learning Laboratory",
+      "courseCode": "25BACAILC08"
+    },
+    {
+      "id": "R25-CS-AI-Y3S1-25BACAIIC01",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship - I",
+      "courseCode": "25BACAIIC01"
+    },
+    {
+      "id": "R25-CS-AI-Y3S2-25BACAITC12",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Computer Networks",
+      "courseCode": "25BACAITC12"
+    },
+    {
+      "id": "R25-CS-AI-Y3S2-25BACAITC13",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Computer Vision and AI Application",
+      "courseCode": "25BACAITC13"
+    },
+    {
+      "id": "R25-CS-AI-Y3S2-25BACAITC14",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Natural Language Processing",
+      "courseCode": "25BACAITC14"
+    },
+    {
+      "id": "R25-CS-AI-Y3S2-25BACAILC09",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Computer Vision and AI Application Laboratory",
+      "courseCode": "25BACAILC09"
+    },
+    {
+      "id": "R25-CS-AI-Y3S2-25BACAILC10",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Natural Language Processing Laboratory",
+      "courseCode": "25BACAILC10"
+    },
+    {
+      "id": "R25-CS-AI-Y3S2-25BAENGEC01",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Soft Skills (Career Essentials)",
+      "courseCode": "25BAENGEC01"
+    },
+    {
+      "id": "R25-CS-AI-Y4S1-25BACAITC15",
+      "branch": "CS-AI",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Generative AI",
+      "courseCode": "25BACAITC15"
+    },
+    {
+      "id": "R25-CS-AI-Y4S1-25BACAILC11",
+      "branch": "CS-AI",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Generative AI Laboratory",
+      "courseCode": "25BACAILC11"
+    },
+    {
+      "id": "R25-CS-AI-Y4S1-25BACAIIC02",
+      "branch": "CS-AI",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship - II",
+      "courseCode": "25BACAIIC02"
+    },
+    {
+      "id": "R25-CS-AI-Y4S2-25BACAIPC01",
+      "branch": "CS-AI",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Capstone Project",
+      "courseCode": "25BACAIPC01"
+    },
+    {
+      "id": "R25-CS-AI-Y4S2-25BACAIIC03",
+      "branch": "CS-AI",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Full Semester Internship",
+      "courseCode": "25BACAIIC03"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S1-25BAENGTC01",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication",
+      "courseCode": "25BAENGTC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S1-25BAHUMTC01",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Human Values and Professional Ethics",
+      "courseCode": "25BAHUMTC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S1-25BAMATTC02",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Calculus for Computer Science",
+      "courseCode": "25BAMATTC02"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S1-25BAPHYTC03",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Modern Physics for Quantum Technologies",
+      "courseCode": "25BAPHYTC03"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S1-25BACSETC01",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving",
+      "courseCode": "25BACSETC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S1-25BACCSTC01",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Fundamentals of Cyber Security",
+      "courseCode": "25BACCSTC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S1-25BAENGLC01",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication Laboratory",
+      "courseCode": "25BAENGLC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S1-25BAPHYLC01",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Physics Laboratory",
+      "courseCode": "25BAPHYLC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S1-25BACSELC01",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving Laboratory",
+      "courseCode": "25BACSELC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S1-25BACSELC02",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "IT Essentials Laboratory",
+      "courseCode": "25BACSELC02"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S2-25BAMATTC05",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Linear Algebra",
+      "courseCode": "25BAMATTC05"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S2-25BACHETC03",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "SMART Chemistry",
+      "courseCode": "25BACHETC03"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S2-25BACIVTC02",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Introduction to Environment and Sustainability",
+      "courseCode": "25BACIVTC02"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S2-25BAEEETC03",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Digital Design",
+      "courseCode": "25BAEEETC03"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S2-25BACSETC03",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures and Algorithms",
+      "courseCode": "25BACSETC03"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S2-25BAMECEC01",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "25BAMECEC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S2-25BACHELC03",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "25BACHELC03"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S2-25BACOMLC01",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Skills Laboratory",
+      "courseCode": "25BACOMLC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y1S2-25BACSELC03",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures and Algorithms Laboratory",
+      "courseCode": "25BACSELC03"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S1-25BAMATTC12",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "25BAMATTC12"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S1-25BACOMTC01",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Computer Organization and Architecture",
+      "courseCode": "25BACOMTC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S1-25BACCSTC02",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Concepts and Applications",
+      "courseCode": "25BACCSTC02"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S1-25BACCSTC03",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Modern Operating Systems",
+      "courseCode": "25BACCSTC03"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S1-25BACCSTC04",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Design and Analysis of Computer Algorithms",
+      "courseCode": "25BACCSTC04"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S1-25BACCSLC01",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Concepts and Applications Laboratory",
+      "courseCode": "25BACCSLC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S1-25BACCSLC02",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Modern Operating Systems Laboratory",
+      "courseCode": "25BACCSLC02"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S1-25BACCSLC03",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Design and Analysis of Computer Algorithms Laboratory",
+      "courseCode": "25BACCSLC03"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S2-25BAMATTC09",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "25BAMATTC09"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S2-25BACCSTC05",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Principles of Object Oriented Programming",
+      "courseCode": "25BACCSTC05"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S2-25BACCSTC06",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Computer Networks",
+      "courseCode": "25BACCSTC06"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S2-25BACCSTC07",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Cryptography",
+      "courseCode": "25BACCSTC07"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S2-25BACCSLC04",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Principles of Object Oriented Programming Laboratory",
+      "courseCode": "25BACCSLC04"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S2-25BACCSLC05",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Computer Networks Laboratory",
+      "courseCode": "25BACCSLC05"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y2S2-25BACCSLC06",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Cryptography Laboratory",
+      "courseCode": "25BACCSLC06"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S1-25BACCSTC08",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Secure Coding",
+      "courseCode": "25BACCSTC08"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S1-25BACCSTC09",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Network Management Systems and Operations",
+      "courseCode": "25BACCSTC09"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S1-25BACCSLC07",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Secure Coding Laboratory",
+      "courseCode": "25BACCSLC07"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S1-25BACCSLC08",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Network Management Systems and Operations Laboratory",
+      "courseCode": "25BACCSLC08"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S1-25BACCSIC01",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship - I",
+      "courseCode": "25BACCSIC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S2-25BACCSTC10",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "End Point Security",
+      "courseCode": "25BACCSTC10"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S2-25BACCSTC11",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Malware Analysis",
+      "courseCode": "25BACCSTC11"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S2-25BACCSTC12",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "DevOps",
+      "courseCode": "25BACCSTC12"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S2-25BACCSLC09",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "End Point Security Laboratory",
+      "courseCode": "25BACCSLC09"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S2-25BACCSLC10",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "DevOps Laboratory",
+      "courseCode": "25BACCSLC10"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y3S2-25BAENGEC01",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Soft Skills (Career Essentials)",
+      "courseCode": "25BAENGEC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y4S1-25BACCSTC13",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Cyber Forensics",
+      "courseCode": "25BACCSTC13"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y4S1-25BACCSTC14",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Cloud Computing Security",
+      "courseCode": "25BACCSTC14"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y4S1-25BACCSLC11",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Cloud Computing Security Laboratory",
+      "courseCode": "25BACCSLC11"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y4S1-25BACCSIC02",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship - II",
+      "courseCode": "25BACCSIC02"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y4S2-25BACCSPC01",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Capstone Project",
+      "courseCode": "25BACCSPC01"
+    },
+    {
+      "id": "R25-CYBER-SECURITY-Y4S2-25BACCSIC03",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Full Semester Internship",
+      "courseCode": "25BACCSIC03"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S1-25BAMATTC02",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Calculus for Computer Science",
+      "courseCode": "25BAMATTC02"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S1-25BACHETC03",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "SMART Chemistry",
+      "courseCode": "25BACHETC03"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S1-25BACIVTC02",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Environment and Sustainability",
+      "courseCode": "25BACIVTC02"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S1-25BAEEETC03",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Digital Design",
+      "courseCode": "25BAEEETC03"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S1-25BACSETC01",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving",
+      "courseCode": "25BACSETC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S1-25BAMECEC01",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "25BAMECEC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S1-25BACHELC03",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "25BACHELC03"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S1-25BACSELC01",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving Laboratory",
+      "courseCode": "25BACSELC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S1-25BACSELC02",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "IT Essentials Laboratory",
+      "courseCode": "25BACSELC02"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S2-25BAENGTC01",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Professional Communication",
+      "courseCode": "25BAENGTC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S2-25BAHUMTC01",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Human Values and Professional Ethics",
+      "courseCode": "25BAHUMTC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S2-25BAMATTC05",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Linear Algebra",
+      "courseCode": "25BAMATTC05"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S2-25BAPHYTC03",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Modern Physics for Quantum Technologies",
+      "courseCode": "25BAPHYTC03"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S2-25BACSETC03",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures and Algorithms",
+      "courseCode": "25BACSETC03"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S2-25BACDSTC01",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Fundamentals of Artificial Intelligence",
+      "courseCode": "25BACDSTC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S2-25BAENGLC01",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Professional Communication Laboratory",
+      "courseCode": "25BAENGLC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S2-25BAPHYLC01",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Physics Laboratory",
+      "courseCode": "25BAPHYLC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S2-25BACOMLC01",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Skills Laboratory",
+      "courseCode": "25BACOMLC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y1S2-25BACSELC03",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures and Algorithms Laboratory",
+      "courseCode": "25BACSELC03"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S1-25BAMATTC09",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "25BAMATTC09"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S1-25BACOMTC01",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Computer Organization and Architecture",
+      "courseCode": "25BACOMTC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S1-25BACDSTC02",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Systems",
+      "courseCode": "25BACDSTC02"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S1-25BACDSTC03",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Object-Oriented Design and Programming",
+      "courseCode": "25BACDSTC03"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S1-25BACDSTC04",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Algorithm Design and Analysis",
+      "courseCode": "25BACDSTC04"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S1-25BACDSLC01",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Systems Laboratory",
+      "courseCode": "25BACDSLC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S1-25BACDSLC02",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Object-Oriented Design and Programming Laboratory",
+      "courseCode": "25BACDSLC02"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S1-25BACDSLC03",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Algorithm Design and Analysis Laboratory",
+      "courseCode": "25BACDSLC03"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S2-25BAMATTC12",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "25BAMATTC12"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S2-25BACDSTC05",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Data Engineering",
+      "courseCode": "25BACDSTC05"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S2-25BACDSTC06",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Applied Machine Learning",
+      "courseCode": "25BACDSTC06"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S2-25BACDSTC07",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Operating Systems Fundamentals",
+      "courseCode": "25BACDSTC07"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S2-25BACDSLC04",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Data Engineering Laboratory",
+      "courseCode": "25BACDSLC04"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S2-25BACDSLC05",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Applied Machine Learning Laboratory",
+      "courseCode": "25BACDSLC05"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y2S2-25BACDSLC06",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Operating Systems Fundamentals Laboratory",
+      "courseCode": "25BACDSLC06"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S1-25BACDSTC08",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Big Data Analytics",
+      "courseCode": "25BACDSTC08"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S1-25BACDSTC09",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Deep Learning",
+      "courseCode": "25BACDSTC09"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S1-25BACDSLC07",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Big Data Analytics Laboratory",
+      "courseCode": "25BACDSLC07"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S1-25BACDSLC08",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Deep Learning Laboratory",
+      "courseCode": "25BACDSLC08"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S1-25BACDSIC01",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship - I",
+      "courseCode": "25BACDSIC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S2-25BACDSTC10",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Data Mining and Data Warehousing",
+      "courseCode": "25BACDSTC10"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S2-25BACDSTC11",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Theory of Computation",
+      "courseCode": "25BACDSTC11"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S2-25BACDSTC12",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Data Visualization",
+      "courseCode": "25BACDSTC12"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S2-25BACDSLC09",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Data Mining and Data Warehousing Laboratory",
+      "courseCode": "25BACDSLC09"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S2-25BACDSLC10",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Data Visualization Laboratory",
+      "courseCode": "25BACDSLC10"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y3S2-25BAENGEC01",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Soft Skills (Career Essentials)",
+      "courseCode": "25BAENGEC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y4S1-25BACDSTC13",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "IoT and Cloud Computing",
+      "courseCode": "25BACDSTC13"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y4S1-25BACDSTC14",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Computer Networks and Internet Protocols",
+      "courseCode": "25BACDSTC14"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y4S1-25BACDSLC11",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "IoT and Cloud Computing Laboratory",
+      "courseCode": "25BACDSLC11"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y4S1-25BACDSIC02",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship - II",
+      "courseCode": "25BACDSIC02"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y4S2-25BACDSPC01",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Capstone Project",
+      "courseCode": "25BACDSPC01"
+    },
+    {
+      "id": "R25-DATA-SCIENCE-Y4S2-25BACDSIC03",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Full Semester Internship",
+      "courseCode": "25BACDSIC03"
+    },
+    {
+      "id": "R25-ECE-Y1S1-25BAENGTC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication",
+      "courseCode": "25BAENGTC01"
+    },
+    {
+      "id": "R25-ECE-Y1S1-25BAHUMTC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Human Values and Professional Ethics",
+      "courseCode": "25BAHUMTC01"
+    },
+    {
+      "id": "R25-ECE-Y1S1-25BAMATTC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Calculus",
+      "courseCode": "25BAMATTC01"
+    },
+    {
+      "id": "R25-ECE-Y1S1-25BAPHYTC02",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Semiconductor Physics",
+      "courseCode": "25BAPHYTC02"
+    },
+    {
+      "id": "R25-ECE-Y1S1-25BACSETC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving",
+      "courseCode": "25BACSETC01"
+    },
+    {
+      "id": "R25-ECE-Y1S1-25BAECETC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Sensors and Transducers",
+      "courseCode": "25BAECETC01"
+    },
+    {
+      "id": "R25-ECE-Y1S1-25BAENGLC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication Laboratory",
+      "courseCode": "25BAENGLC01"
+    },
+    {
+      "id": "R25-ECE-Y1S1-25BAPHYLC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Physics Laboratory",
+      "courseCode": "25BAPHYLC01"
+    },
+    {
+      "id": "R25-ECE-Y1S1-25BACSELC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "C Programming for Problem Solving Laboratory",
+      "courseCode": "25BACSELC01"
+    },
+    {
+      "id": "R25-ECE-Y1S1-25BACOMLC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Skills Laboratory",
+      "courseCode": "25BACOMLC01"
+    },
+    {
+      "id": "R25-ECE-Y1S2-25BAMATTC04",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Linear Algebra and Complex Analysis",
+      "courseCode": "25BAMATTC04"
+    },
+    {
+      "id": "R25-ECE-Y1S2-25BACHETC02",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry for Electronics",
+      "courseCode": "25BACHETC02"
+    },
+    {
+      "id": "R25-ECE-Y1S2-25BACIVTC02",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Introduction to Environment and Sustainability",
+      "courseCode": "25BACIVTC02"
+    },
+    {
+      "id": "R25-ECE-Y1S2-25BAEEETC02",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "25BAEEETC02"
+    },
+    {
+      "id": "R25-ECE-Y1S2-25BACDSTC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Fundamentals of Artificial Intelligence",
+      "courseCode": "25BACDSTC01"
+    },
+    {
+      "id": "R25-ECE-Y1S2-25BAMECEC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "25BAMECEC01"
+    },
+    {
+      "id": "R25-ECE-Y1S2-25BACHELC02",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Applied Chemistry Laboratory",
+      "courseCode": "25BACHELC02"
+    },
+    {
+      "id": "R25-ECE-Y1S2-25BAEEELC01",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering Laboratory",
+      "courseCode": "25BAEEELC01"
+    },
+    {
+      "id": "R25-ECE-Y1S2-25BACOMLC02",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Scientific Computing Laboratory",
+      "courseCode": "25BACOMLC02"
+    },
+    {
+      "id": "R25-ECE-Y2S1-25BAMATTC08",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Differential Equations and Transform Techniques",
+      "courseCode": "25BAMATTC08"
+    },
+    {
+      "id": "R25-ECE-Y2S1-25BAECETC02",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Electromagnetic Field Theory",
+      "courseCode": "25BAECETC02"
+    },
+    {
+      "id": "R25-ECE-Y2S1-25BAECETC03",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Electronic Devices and Circuits",
+      "courseCode": "25BAECETC03"
+    },
+    {
+      "id": "R25-ECE-Y2S1-25BAECETC04",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Digital Systems",
+      "courseCode": "25BAECETC04"
+    },
+    {
+      "id": "R25-ECE-Y2S1-25BAECETC05",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Network Analysis",
+      "courseCode": "25BAECETC05"
+    },
+    {
+      "id": "R25-ECE-Y2S1-25BAECELC01",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Electronic Devices and Circuits Laboratory",
+      "courseCode": "25BAECELC01"
+    },
+    {
+      "id": "R25-ECE-Y2S1-25BAECELC02",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Digital Systems Laboratory using HDL",
+      "courseCode": "25BAECELC02"
+    },
+    {
+      "id": "R25-ECE-Y2S1-25BAECELC03",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Circuits and Simulation Laboratory",
+      "courseCode": "25BAECELC03"
+    },
+    {
+      "id": "R25-ECE-Y2S2-25BAMATTC11",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Probability and Stochastic Process",
+      "courseCode": "25BAMATTC11"
+    },
+    {
+      "id": "R25-ECE-Y2S2-25BAECETC06",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Microprocessors and Microcontrollers",
+      "courseCode": "25BAECETC06"
+    },
+    {
+      "id": "R25-ECE-Y2S2-25BAECETC07",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Signals and Systems",
+      "courseCode": "25BAECETC07"
+    },
+    {
+      "id": "R25-ECE-Y2S2-25BAECETC08",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Linear Integrated Circuits",
+      "courseCode": "25BAECETC08"
+    },
+    {
+      "id": "R25-ECE-Y2S2-25BAECELC04",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Microprocessors and Microcontrollers Laboratory",
+      "courseCode": "25BAECELC04"
+    },
+    {
+      "id": "R25-ECE-Y2S2-25BAECELC05",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Signals and Simulation Laboratory",
+      "courseCode": "25BAECELC05"
+    },
+    {
+      "id": "R25-ECE-Y2S2-25BAECELC06",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Linear Integrated Circuits Laboratory",
+      "courseCode": "25BAECELC06"
+    },
+    {
+      "id": "R25-ECE-Y3S1-25BAECETC09",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Control Systems",
+      "courseCode": "25BAECETC09"
+    },
+    {
+      "id": "R25-ECE-Y3S1-25BAECETC10",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Digital Signal Processing",
+      "courseCode": "25BAECETC10"
+    },
+    {
+      "id": "R25-ECE-Y3S1-25BAECETC11",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Communication Systems",
+      "courseCode": "25BAECETC11"
+    },
+    {
+      "id": "R25-ECE-Y3S1-25BAECELC07",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Digital Signal Processing Laboratory",
+      "courseCode": "25BAECELC07"
+    },
+    {
+      "id": "R25-ECE-Y3S1-25BAECELC08",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Communication Systems Laboratory",
+      "courseCode": "25BAECELC08"
+    },
+    {
+      "id": "R25-ECE-Y3S1-25BAECEIC01",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship - I",
+      "courseCode": "25BAECEIC01"
+    },
+    {
+      "id": "R25-ECE-Y3S2-25BAECETC12",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "VLSI Design",
+      "courseCode": "25BAECETC12"
+    },
+    {
+      "id": "R25-ECE-Y3S2-25BAECETC13",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Computer Networks",
+      "courseCode": "25BAECETC13"
+    },
+    {
+      "id": "R25-ECE-Y3S2-25BAECETC14",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Embedded Systems",
+      "courseCode": "25BAECETC14"
+    },
+    {
+      "id": "R25-ECE-Y3S2-25BAECELC09",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "VLSI Design Laboratory",
+      "courseCode": "25BAECELC09"
+    },
+    {
+      "id": "R25-ECE-Y3S2-25BAECELC10",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Embedded Systems Laboratory",
+      "courseCode": "25BAECELC10"
+    },
+    {
+      "id": "R25-ECE-Y3S2-25BAENGEC01",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Soft Skills (Career Essentials)",
+      "courseCode": "25BAENGEC01"
+    },
+    {
+      "id": "R25-ECE-Y4S1-25BAECETC15",
+      "branch": "ECE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Antenna and Microwave Systems",
+      "courseCode": "25BAECETC15"
+    },
+    {
+      "id": "R25-ECE-Y4S1-25BAECELC11",
+      "branch": "ECE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Antenna and Microwave Systems Laboratory",
+      "courseCode": "25BAECELC11"
+    },
+    {
+      "id": "R25-ECE-Y4S1-25BAECEIC02",
+      "branch": "ECE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship - II",
+      "courseCode": "25BAECEIC02"
+    },
+    {
+      "id": "R25-ECE-Y4S2-25BAECEPC01",
+      "branch": "ECE",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Capstone Project",
+      "courseCode": "25BAECEPC01"
+    },
+    {
+      "id": "R25-ECE-Y4S2-25BAECEIC03",
+      "branch": "ECE",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Full Semester Internship",
+      "courseCode": "25BAECEIC03"
+    },
+    {
+      "id": "R25-EEE-Y1S1-25BAENGTC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication",
+      "courseCode": "25BAENGTC01"
+    },
+    {
+      "id": "R25-EEE-Y1S1-25BAHUMTC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Human Values and Professional Ethics",
+      "courseCode": "25BAHUMTC01"
+    },
+    {
+      "id": "R25-EEE-Y1S1-25BAMATTC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Calculus",
+      "courseCode": "25BAMATTC01"
+    },
+    {
+      "id": "R25-EEE-Y1S1-25BAPHYTC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics",
+      "courseCode": "25BAPHYTC01"
+    },
+    {
+      "id": "R25-EEE-Y1S1-25BACAITC02",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Foundations of Artificial Intelligence",
+      "courseCode": "25BACAITC02"
+    },
+    {
+      "id": "R25-EEE-Y1S1-25BAEEETC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Fundamentals of Electrical Energy Systems",
+      "courseCode": "25BAEEETC01"
+    },
+    {
+      "id": "R25-EEE-Y1S1-25BAENGLC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication Laboratory",
+      "courseCode": "25BAENGLC01"
+    },
+    {
+      "id": "R25-EEE-Y1S1-25BAPHYLC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Physics Laboratory",
+      "courseCode": "25BAPHYLC01"
+    },
+    {
+      "id": "R25-EEE-Y1S1-25BACSELC04",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Problem Solving using Python Laboratory",
+      "courseCode": "25BACSELC04"
+    },
+    {
+      "id": "R25-EEE-Y1S1-25BACOMLC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Skills Laboratory",
+      "courseCode": "25BACOMLC01"
+    },
+    {
+      "id": "R25-EEE-Y1S2-25BAMATTC03",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Linear Algebra and Differential Equations",
+      "courseCode": "25BAMATTC03"
+    },
+    {
+      "id": "R25-EEE-Y1S2-25BACHETC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Chemistry",
+      "courseCode": "25BACHETC01"
+    },
+    {
+      "id": "R25-EEE-Y1S2-25BACIVTC02",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Introduction to Environment and Sustainability",
+      "courseCode": "25BACIVTC02"
+    },
+    {
+      "id": "R25-EEE-Y1S2-25BAEEETC02",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "25BAEEETC02"
+    },
+    {
+      "id": "R25-EEE-Y1S2-25BAMECTC02",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Mechanics",
+      "courseCode": "25BAMECTC02"
+    },
+    {
+      "id": "R25-EEE-Y1S2-25BAMECEC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "25BAMECEC01"
+    },
+    {
+      "id": "R25-EEE-Y1S2-25BACHELC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Chemistry Laboratory",
+      "courseCode": "25BACHELC01"
+    },
+    {
+      "id": "R25-EEE-Y1S2-25BAEEELC01",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering Laboratory",
+      "courseCode": "25BAEEELC01"
+    },
+    {
+      "id": "R25-EEE-Y1S2-25BACOMLC02",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Scientific Computing Laboratory",
+      "courseCode": "25BACOMLC02"
+    },
+    {
+      "id": "R25-EEE-Y2S1-25BAMATTC07",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Transforms and Numerical Methods",
+      "courseCode": "25BAMATTC07"
+    },
+    {
+      "id": "R25-EEE-Y2S1-25BAEEETC04",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Electric Circuit Analysis",
+      "courseCode": "25BAEEETC04"
+    },
+    {
+      "id": "R25-EEE-Y2S1-25BAEEETC05",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "DC Machines and Transformers",
+      "courseCode": "25BAEEETC05"
+    },
+    {
+      "id": "R25-EEE-Y2S1-25BAEEETC06",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Analog Electronic Circuits",
+      "courseCode": "25BAEEETC06"
+    },
+    {
+      "id": "R25-EEE-Y2S1-25BAEEETC07",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Digital System Design",
+      "courseCode": "25BAEEETC07"
+    },
+    {
+      "id": "R25-EEE-Y2S1-25BAEEELC02",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "DC Machines and Transformers Laboratory",
+      "courseCode": "25BAEEELC02"
+    },
+    {
+      "id": "R25-EEE-Y2S1-25BAEEELC03",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Analog Electronics Circuits Laboratory",
+      "courseCode": "25BAEEELC03"
+    },
+    {
+      "id": "R25-EEE-Y2S1-25BAEEELC04",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Digital Systems Laboratory",
+      "courseCode": "25BAEEELC04"
+    },
+    {
+      "id": "R25-EEE-Y2S2-25BAEEETC08",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Signals and Networks",
+      "courseCode": "25BAEEETC08"
+    },
+    {
+      "id": "R25-EEE-Y2S2-25BAEEETC09",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "AC Rotating Machines",
+      "courseCode": "25BAEEETC09"
+    },
+    {
+      "id": "R25-EEE-Y2S2-25BAEEETC10",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Control Systems",
+      "courseCode": "25BAEEETC10"
+    },
+    {
+      "id": "R25-EEE-Y2S2-25BAEEETC11",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Microprocessors and Microcontrollers",
+      "courseCode": "25BAEEETC11"
+    },
+    {
+      "id": "R25-EEE-Y2S2-25BAEEELC05",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "AC Rotating Machines Laboratory",
+      "courseCode": "25BAEEELC05"
+    },
+    {
+      "id": "R25-EEE-Y2S2-25BAEEELC06",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Control Systems Laboratory",
+      "courseCode": "25BAEEELC06"
+    },
+    {
+      "id": "R25-EEE-Y2S2-25BAEEELC07",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Microprocessors and Microcontrollers Laboratory",
+      "courseCode": "25BAEEELC07"
+    },
+    {
+      "id": "R25-EEE-Y3S1-25BACSETC07",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Data Structures",
+      "courseCode": "25BACSETC07"
+    },
+    {
+      "id": "R25-EEE-Y3S1-25BAEEETC11",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Power Electronics",
+      "courseCode": "25BAEEETC11"
+    },
+    {
+      "id": "R25-EEE-Y3S1-25BACSELC15",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Data Structures Laboratory",
+      "courseCode": "25BACSELC15"
+    },
+    {
+      "id": "R25-EEE-Y3S1-25BAEEELC08",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Power Electronics Laboratory",
+      "courseCode": "25BAEEELC08"
+    },
+    {
+      "id": "R25-EEE-Y3S1-25BAEEEIC01",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship - I",
+      "courseCode": "25BAEEEIC01"
+    },
+    {
+      "id": "R25-EEE-Y3S2-25BAEEETC12",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Transmission and Distribution of Electrical Power",
+      "courseCode": "25BAEEETC12"
+    },
+    {
+      "id": "R25-EEE-Y3S2-25BAEEETC13",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Power System Analysis",
+      "courseCode": "25BAEEETC13"
+    },
+    {
+      "id": "R25-EEE-Y3S2-25BAEEETC14",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Electric Vehicle Technology",
+      "courseCode": "25BAEEETC14"
+    },
+    {
+      "id": "R25-EEE-Y3S2-25BAEEELC09",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Power System Simulation Laboratory",
+      "courseCode": "25BAEEELC09"
+    },
+    {
+      "id": "R25-EEE-Y3S2-25BAEEELC10",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Electric Vehicle Laboratory",
+      "courseCode": "25BAEEELC10"
+    },
+    {
+      "id": "R25-EEE-Y3S2-25BAENGEC01",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Soft Skills (Career Essentials)",
+      "courseCode": "25BAENGEC01"
+    },
+    {
+      "id": "R25-EEE-Y4S1-25BAEEETC15",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Solid State Drives and Control",
+      "courseCode": "25BAEEETC15"
+    },
+    {
+      "id": "R25-EEE-Y4S1-25BAEEETC16",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Smart Grid",
+      "courseCode": "25BAEEETC16"
+    },
+    {
+      "id": "R25-EEE-Y4S1-25BAEEELC11",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Electrical Drives Laboratory",
+      "courseCode": "25BAEEELC11"
+    },
+    {
+      "id": "R25-EEE-Y4S1-25BAEEEIC02",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship - II",
+      "courseCode": "25BAEEEIC02"
+    },
+    {
+      "id": "R25-EEE-Y4S2-25BAEEEPC01",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Capstone Project",
+      "courseCode": "25BAEEEPC01"
+    },
+    {
+      "id": "R25-EEE-Y4S2-25BAEEEIC03",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Full Semester Internship",
+      "courseCode": "25BAEEEIC03"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S1-25BAENGTC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication",
+      "courseCode": "25BAENGTC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S1-25BAHUMTC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Human Values and Professional Ethics",
+      "courseCode": "25BAHUMTC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S1-25BAMATTC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Calculus",
+      "courseCode": "25BAMATTC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S1-25BAPHYTC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics",
+      "courseCode": "25BAPHYTC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S1-25BACAITC02",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Foundations of Artificial Intelligence",
+      "courseCode": "25BACAITC02"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S1-25BAMECTC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Materials Science for Engineers",
+      "courseCode": "25BAMECTC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S1-25BAENGLC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Professional Communication Laboratory",
+      "courseCode": "25BAENGLC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S1-25BAPHYLC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Physics Laboratory",
+      "courseCode": "25BAPHYLC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S1-25BACSELC04",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Problem Solving using Python Laboratory",
+      "courseCode": "25BACSELC04"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S1-25BACOMLC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Skills Laboratory",
+      "courseCode": "25BACOMLC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S2-25BAMATTC03",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Linear Algebra and Differential Equations",
+      "courseCode": "25BAMATTC03"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S2-25BACHETC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Chemistry",
+      "courseCode": "25BACHETC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S2-25BACIVTC02",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Introduction to Environment and Sustainability",
+      "courseCode": "25BACIVTC02"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S2-25BAEEETC02",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "25BAEEETC02"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S2-25BAMECTC02",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Mechanics",
+      "courseCode": "25BAMECTC02"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S2-25BAMECEC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "25BAMECEC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S2-25BACHELC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Chemistry Laboratory",
+      "courseCode": "25BACHELC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S2-25BAEEELC01",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering Laboratory",
+      "courseCode": "25BAEEELC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y1S2-25BACOMLC02",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Scientific Computing Laboratory",
+      "courseCode": "25BACOMLC02"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S1-25BAMATTC06",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Probability and Statistics for Engineers",
+      "courseCode": "25BAMATTC06"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S1-25BAMECTC03",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Engineering Thermodynamics",
+      "courseCode": "25BAMECTC03"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S1-25BAMECTC04",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Product Design and Development",
+      "courseCode": "25BAMECTC04"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S1-25BAMECTC05",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Mechanics of Solids",
+      "courseCode": "25BAMECTC05"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S1-25BAMECTC06",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Manufacturing Processes",
+      "courseCode": "25BAMECTC06"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S1-25BAMECLC01",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Mechanics of Solids and Materials Science Laboratory",
+      "courseCode": "25BAMECLC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S1-25BAMECLC02",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Manufacturing Processes Laboratory",
+      "courseCode": "25BAMECLC02"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S1-25BAMECLC03",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Computer Aided Machine Drawing Laboratory",
+      "courseCode": "25BAMECLC03"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S2-25BAMATTC10",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Numerical Methods",
+      "courseCode": "25BAMATTC10"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S2-25BAMECTC07",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Machine Tools and Metrology",
+      "courseCode": "25BAMECTC07"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S2-25BAMECTC08",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Fluid Mechanics and Hydraulic Machines",
+      "courseCode": "25BAMECTC08"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S2-25BAMECTC09",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Theory of Machines",
+      "courseCode": "25BAMECTC09"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S2-25BAMECLC04",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Machine Tools and Metrology Laboratory",
+      "courseCode": "25BAMECLC04"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S2-25BAMECLC05",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Fluid Mechanics and Hydraulic Machines Laboratory",
+      "courseCode": "25BAMECLC05"
+    },
+    {
+      "id": "R25-MECHANICAL-Y2S2-25BAMECLC06",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Dynamics and Vibration Analysis Laboratory",
+      "courseCode": "25BAMECLC06"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S1-25BAMECTC10",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Design of Machine Elements",
+      "courseCode": "25BAMECTC10"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S1-25BAMECTC11",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Heat Transfer",
+      "courseCode": "25BAMECTC11"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S1-25BAMECLC07",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Heat Transfer Laboratory",
+      "courseCode": "25BAMECLC07"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S1-25BAMECLC08",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Automation and Robotics Laboratory",
+      "courseCode": "25BAMECLC08"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S1-25BAMECIC01",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship - I",
+      "courseCode": "25BAMECIC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S2-25BAMECTC12",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Electric Vehicles and Battery Management",
+      "courseCode": "25BAMECTC12"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S2-25BAMECTC13",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Thermal Engineering",
+      "courseCode": "25BAMECTC13"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S2-25BAMECTC14",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Mechatronics",
+      "courseCode": "25BAMECTC14"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S2-25BAMECLC09",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Thermal Engineering Laboratory",
+      "courseCode": "25BAMECLC09"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S2-25BAMECLC10",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Mechatronics Laboratory",
+      "courseCode": "25BAMECLC10"
+    },
+    {
+      "id": "R25-MECHANICAL-Y3S2-25BAENGEC01",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Soft Skills (Career Essentials)",
+      "courseCode": "25BAENGEC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y4S1-25BAMECTC15",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Smart Manufacturing and Industry 4.0 Systems",
+      "courseCode": "25BAMECTC15"
+    },
+    {
+      "id": "R25-MECHANICAL-Y4S1-25BAMECTC16",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Engineering Analysis",
+      "courseCode": "25BAMECTC16"
+    },
+    {
+      "id": "R25-MECHANICAL-Y4S1-25BAMECLC11",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Computer Aided Engineering Analysis Laboratory",
+      "courseCode": "25BAMECLC11"
+    },
+    {
+      "id": "R25-MECHANICAL-Y4S1-25BAMECIC02",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship - II",
+      "courseCode": "25BAMECIC02"
+    },
+    {
+      "id": "R25-MECHANICAL-Y4S2-25BAMECPC01",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Capstone Project",
+      "courseCode": "25BAMECPC01"
+    },
+    {
+      "id": "R25-MECHANICAL-Y4S2-25BAMECIC03",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Full Semester Internship",
+      "courseCode": "25BAMECIC03"
+    }
+  ]
+}

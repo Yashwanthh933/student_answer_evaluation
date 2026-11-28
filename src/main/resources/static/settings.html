@@ -28,6 +28,10 @@
         .model input { grid-row: span 4; margin-top: .25rem; }
         .model label { font-weight: 700; }
         .detail { margin: 0; font-size: .9rem; }
+        .runtime { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+        .runtime div { padding: .8rem; border: 1px solid #e8edf0; border-radius: .5rem; }
+        .runtime dt { color: #526575; font-size: .85rem; }
+        .runtime dd { margin: .25rem 0 0; font-weight: 700; }
         .unavailable { color: #b42318; font-weight: 700; }
         .available { color: #16734a; font-weight: 700; }
         button { margin-top: 1rem; padding: .7rem 1rem; border: 0; border-radius: .5rem; background: #1459a6; color: white; font: inherit; font-weight: 700; cursor: pointer; }
@@ -41,15 +45,25 @@
 <main>
     <p class="eyebrow">Super Admin · Phase 8</p>
     <h1>Model settings</h1>
-    <p class="intro">Choose the model used when you select <strong>Read pages</strong> for a submission.</p>
+    <p class="intro">Choose the AI model for evaluation processing. Automatic processing is planned for a later phase.</p>
+    <section aria-labelledby="runtime-title">
+        <h2 id="runtime-title">Application monitor</h2>
+        <p id="runtime-status" role="status">Loading runtime information…</p>
+        <dl class="runtime">
+            <div><dt>Uptime</dt><dd id="runtime-uptime">—</dd></div>
+            <div><dt>Java heap in use</dt><dd id="runtime-heap">—</dd></div>
+            <div><dt>Java heap limit</dt><dd id="runtime-heap-limit">—</dd></div>
+            <div><dt>Available processors</dt><dd id="runtime-processors">—</dd></div>
+        </dl>
+        <p class="detail">Application and PostgreSQL status: <a href="/actuator/health">System health</a>. Runtime values refresh every 15 seconds.</p>
+    </section>
     <p id="selected" role="status">Loading saved setting…</p>
     <form id="settings-form">
         <div id="models" aria-live="polite"></div>
         <button id="save" type="submit">Save selection</button>
     </form>
     <p id="message" role="status"></p>
-    <p><a href="/exams.html">Manage exams</a> · <a href="/submissions.html">Submissions</a> · <a href="/browse.html">Browse</a> · <a href="/users.html">Manage users</a> · <a href="/change-password.html">Change password</a></p>
-    <p><a href="/transcription.html">Read submitted scripts</a></p>
+    <p><a href="/submissions.html">All submissions</a> · <a href="/browse.html">Browse</a> · <a href="/users.html">Manage users</a> · <a href="/transcription.html">Review saved results</a> · <a href="/actuator/health">System health</a> · <a href="/change-password.html">Change password</a></p>
     <a href="/">Back to home</a>
 </main>
 <script>
@@ -57,6 +71,7 @@
     const selectedText = document.querySelector("#selected");
     const message = document.querySelector("#message");
     const saveButton = document.querySelector("#save");
+    const runtimeStatus = document.querySelector("#runtime-status");
 
     function addText(parent, tag, text, className) {
         const element = document.createElement(tag);
@@ -98,6 +113,33 @@
         saveButton.disabled = !settings.models.some(model => model.apiKeyPresent);
     }
 
+    function formatDuration(milliseconds) {
+        const totalSeconds = Math.floor(milliseconds / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        return `${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    function formatMegabytes(bytes) {
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    async function loadRuntimeStatus() {
+        try {
+            const response = await fetch("/api/admin/system-status", { cache: "no-store" });
+            if (!response.ok) throw new Error(`Could not load runtime status (HTTP ${response.status}).`);
+            const status = await response.json();
+            document.querySelector("#runtime-uptime").textContent = formatDuration(status.uptimeMillis);
+            document.querySelector("#runtime-heap").textContent = formatMegabytes(status.heapUsedBytes);
+            document.querySelector("#runtime-heap-limit").textContent = formatMegabytes(status.heapMaxBytes);
+            document.querySelector("#runtime-processors").textContent = String(status.availableProcessors);
+            runtimeStatus.textContent = `Updated ${new Date().toLocaleTimeString()}.`;
+        } catch (error) {
+            runtimeStatus.textContent = error.message;
+        }
+    }
+
     document.querySelector("#settings-form").addEventListener("submit", async event => {
         event.preventDefault();
         const chosen = document.querySelector('input[name="modelId"]:checked');
@@ -131,6 +173,8 @@
         selectedText.textContent = "Could not load model settings.";
         message.textContent = error.message;
     });
+    loadRuntimeStatus();
+    window.setInterval(loadRuntimeStatus, 15000);
 </script>
 </body>
 </html>

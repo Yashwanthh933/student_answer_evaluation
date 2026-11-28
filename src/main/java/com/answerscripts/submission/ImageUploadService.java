@@ -46,7 +46,7 @@ public class ImageUploadService {
             MultiValueMap<String, MultipartFile> imageParts,
             String scannerUsername) {
         if (examId == null) throw badRequest("Choose an open exam before submitting pages.");
-        examService.requireOpenExam(examId);
+        UUID questionPaperId = examService.requireOpenExamPaper(examId);
         UUID scannerUserId = examService.enabledUserId(scannerUsername);
         List<IncomingPage> pages = validate(manifest, imageParts);
         UUID submissionId = UUID.randomUUID();
@@ -61,10 +61,11 @@ public class ImageUploadService {
             }
 
             jdbcTemplate.update(
-                    "INSERT INTO answer_submissions (id, scanner_user_id, exam_id) VALUES (?, ?, ?)",
+                    "INSERT INTO answer_submissions (id, scanner_user_id, exam_id, question_paper_id) VALUES (?, ?, ?, ?)",
                     submissionId,
                     scannerUserId,
-                    examId);
+                    examId,
+                    questionPaperId);
             for (StoredPage page : storedPages) {
                 jdbcTemplate.update(
                         "INSERT INTO answer_pages (id, submission_id, page_number, stored_filename, content_type) "

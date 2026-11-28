@@ -5,6 +5,8 @@ import java.nio.file.NoSuchFileException;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -24,6 +26,14 @@ public class TranscriptionController {
 
     public TranscriptionController(TranscriptionService transcriptionService) {
         this.transcriptionService = transcriptionService;
+    }
+
+    @GetMapping("/capabilities")
+    Capabilities capabilities(Authentication authentication) {
+        boolean canRun = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .anyMatch("ROLE_EXAM_CONTROLLER"::equals);
+        return new Capabilities(canRun);
     }
 
     @GetMapping("/submissions")
@@ -66,4 +76,6 @@ public class TranscriptionController {
                     exception);
         }
     }
+
+    public record Capabilities(boolean canRun) {}
 }

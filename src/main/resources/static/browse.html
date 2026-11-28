@@ -20,6 +20,7 @@
         .branch { border-top: 1px solid #dbe3e8; padding: 1rem 0; }
         .branch:first-child { border-top: 0; }
         .year { margin: .75rem 0 .75rem 1rem; padding: .25rem 0 .25rem 1rem; border-left: 2px solid #dbe3e8; }
+        .semester { margin: .65rem 0 .65rem .8rem; padding: .25rem 0 .25rem .8rem; border-left: 2px solid #e8edf0; }
         .exam-list { display: grid; gap: .4rem; margin-left: 1rem; }
         .exam { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem .7rem; border: 1px solid #dbe3e8; border-radius: .5rem; }
         .count { color: #526575; white-space: nowrap; }
@@ -32,9 +33,9 @@
 <main>
     <header>
         <p class="eyebrow">Submission browser</p>
-        <h1>Browse by branch and year</h1>
-        <p>Select a branch, year, or exam to open the submissions list with that filter applied.</p>
-        <nav><a href="/submissions.html">All submissions</a> · <a href="/change-password.html">Change password</a> · <a href="/">Home</a></nav>
+        <h1>Browse by branch, year, and semester</h1>
+        <p>Select a branch, year, semester, or exam to open the submissions list with that filter applied.</p>
+        <nav><a href="/upload.html">New submission</a> · <a href="/submissions.html">My submissions / all submissions</a> · <a href="/change-password.html">Change password</a> · <a href="/">Home</a></nav>
     </header>
     <section>
         <p id="browse-status" role="status" aria-live="polite">Loading exam groups…</p>
@@ -58,6 +59,19 @@
         return `/submissions.html?${query}`;
     }
 
+    function countsLabel(counts) {
+        const total = counts.submissionCount;
+        return `${total} submission${total === 1 ? "" : "s"} · ${counts.identifiedCount} identified · ${counts.needsStudentCount} need a student`;
+    }
+
+    function sumCounts(exams) {
+        return exams.reduce((sum, exam) => ({
+            submissionCount: sum.submissionCount + exam.submissionCount,
+            identifiedCount: sum.identifiedCount + exam.identifiedCount,
+            needsStudentCount: sum.needsStudentCount + exam.needsStudentCount
+        }), { submissionCount: 0, identifiedCount: 0, needsStudentCount: 0 });
+    }
+
     function render(groups) {
         tree.replaceChildren();
         if (!groups.length) {
@@ -69,50 +83,69 @@
         for (const exam of groups) {
             if (!branches.has(exam.branch)) branches.set(exam.branch, new Map());
             const years = branches.get(exam.branch);
-            if (!years.has(exam.year)) years.set(exam.year, []);
-            years.get(exam.year).push(exam);
+            if (!years.has(exam.year)) years.set(exam.year, new Map());
+            const semesters = years.get(exam.year);
+            const semesterKey = exam.semester ?? "unspecified";
+            if (!semesters.has(semesterKey)) semesters.set(semesterKey, []);
+            semesters.get(semesterKey).push(exam);
         }
 
         status.textContent = "Choose a branch, year, or exam to see its submissions.";
         for (const [branchName, years] of branches) {
             const branchSection = document.createElement("section");
             branchSection.className = "branch";
-            const branchCount = [...years.values()].flat().reduce((sum, exam) => sum + exam.submissionCount, 0);
+            const branchCounts = sumCounts([...years.values()].flatMap(semesters => [...semesters.values()].flat()));
             const branchHeading = document.createElement("h2");
             const branchLink = document.createElement("a");
             branchLink.href = filteredLink({ branch: branchName });
             branchLink.textContent = branchName;
             branchHeading.append(branchLink);
             branchSection.append(branchHeading);
-            text(branchSection, "small", `${branchCount} submission${branchCount === 1 ? "" : "s"}`);
+            text(branchSection, "small", countsLabel(branchCounts));
 
-            for (const [year, exams] of years) {
+            for (const [year, semesters] of years) {
                 const yearSection = document.createElement("div");
                 yearSection.className = "year";
-                const yearCount = exams.reduce((sum, exam) => sum + exam.submissionCount, 0);
+                const examsInYear = [...semesters.values()].flat();
+                const yearCounts = sumCounts(examsInYear);
                 const yearHeading = document.createElement("h3");
                 const yearLink = document.createElement("a");
                 yearLink.href = filteredLink({ branch: branchName, year });
                 yearLink.textContent = `Year ${year}`;
                 yearHeading.append(yearLink);
                 yearSection.append(yearHeading);
-                text(yearSection, "small", `${yearCount} submission${yearCount === 1 ? "" : "s"}`);
+                text(yearSection, "small", countsLabel(yearCounts));
 
-                const examList = document.createElement("div");
-                examList.className = "exam-list";
-                for (const exam of exams) {
-                    const examRow = document.createElement("div");
-                    examRow.className = "exam";
-                    const link = document.createElement("a");
-                    link.href = filteredLink({ examId: exam.examId });
-                    link.textContent = `${exam.examName} · ${exam.subjectName}`;
-                    const count = document.createElement("span");
-                    count.className = "count";
-                    count.textContent = `${exam.submissionCount} submission${exam.submissionCount === 1 ? "" : "s"}`;
-                    examRow.append(link, count);
-                    examList.append(examRow);
+                for (const [semester, exams] of semesters) {
+                    const semesterSection = document.createElement("div");
+                    semesterSection.className = "semester";
+                    const semesterCounts = sumCounts(exams);
+                    const semesterHeading = document.createElement("h3");
+                    const semesterLink = document.createElement("a");
+                    semesterLink.href = semester === "unspecified"
+                        ? filteredLink({ branch: branchName, year })
+                        : filteredLink({ branch: branchName, year, semester });
+                    semesterLink.textContent = semester === "unspecified" ? "Semester unspecified" : `Semester ${semester}`;
+                    semesterHeading.append(semesterLink);
+                    semesterSection.append(semesterHeading);
+                    text(semesterSection, "small", countsLabel(semesterCounts));
+                    const examList = document.createElement("div");
+                    examList.className = "exam-list";
+                    for (const exam of exams) {
+                        const examRow = document.createElement("div");
+                        examRow.className = "exam";
+                        const link = document.createElement("a");
+                        link.href = filteredLink({ examId: exam.examId });
+                        link.textContent = `${exam.examName} · ${exam.subjectName}`;
+                        const count = document.createElement("span");
+                        count.className = "count";
+                        count.textContent = countsLabel(exam);
+                        examRow.append(link, count);
+                        examList.append(examRow);
+                    }
+                    semesterSection.append(examList);
+                    yearSection.append(semesterSection);
                 }
-                yearSection.append(examList);
                 branchSection.append(yearSection);
             }
             tree.append(branchSection);

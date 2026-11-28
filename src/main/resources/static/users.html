@@ -55,7 +55,7 @@
         <p class="eyebrow">Super Admin · Phase 18</p>
         <h1>User accounts</h1>
         <p>Create and manage accounts. New and reset passwords are temporary and must be changed at the next sign-in.</p>
-        <nav><a href="/settings.html">Model settings</a> · <a href="/transcription.html">Read and mark scripts</a> · <a href="/change-password.html">Change password</a> · <a href="/">Home</a></nav>
+        <nav><a href="/settings.html">Model settings</a> · <a href="/submissions.html">All submissions</a> · <a href="/transcription.html">Review saved results</a> · <a href="/actuator/health">System health</a> · <a href="/change-password.html">Change password</a> · <a href="/">Home</a></nav>
     </header>
     <section aria-labelledby="create-title">
         <h2 id="create-title">Create a user</h2>
@@ -89,12 +89,20 @@
         <p id="list-status" role="status" aria-live="polite">Loading users…</p>
         <div id="user-list"></div>
     </section>
+    <section aria-labelledby="activity-title">
+        <h2 id="activity-title">Recent account activity</h2>
+        <p>Latest 50 account creation, enable/disable, and password changes. Last login times appear in the users list.</p>
+        <p id="activity-status" role="status" aria-live="polite">Loading account activity…</p>
+        <div id="activity-list"></div>
+    </section>
 </main>
 <script>
     const createForm = document.querySelector("#create-user");
     const createStatus = document.querySelector("#create-status");
     const listStatus = document.querySelector("#list-status");
     const userList = document.querySelector("#user-list");
+    const activityStatus = document.querySelector("#activity-status");
+    const activityList = document.querySelector("#activity-list");
 
     function addText(parent, tag, text, className) {
         const element = document.createElement(tag);
@@ -216,6 +224,37 @@
         }
     }
 
+    async function loadActivity() {
+        try {
+            const activities = await requestJson("/api/users/activity");
+            activityList.replaceChildren();
+            if (activities.length === 0) {
+                activityStatus.textContent = "No account changes have been recorded yet.";
+                return;
+            }
+            activityStatus.textContent = `${activities.length} recent account change${activities.length === 1 ? "" : "s"}.`;
+            const table = document.createElement("table");
+            const head = document.createElement("thead");
+            const header = document.createElement("tr");
+            for (const title of ["When", "By", "Action", "Target account"]) addText(header, "th", title);
+            head.append(header);
+            const body = document.createElement("tbody");
+            for (const activity of activities) {
+                const row = document.createElement("tr");
+                addText(row, "td", displayTime(activity.createdAt));
+                addText(row, "td", activity.actorUsername);
+                addText(row, "td", activity.action.replaceAll("_", " "));
+                addText(row, "td", activity.targetUsername);
+                body.append(row);
+            }
+            table.append(head, body);
+            activityList.append(table);
+        } catch (error) {
+            activityStatus.className = "error";
+            activityStatus.textContent = `Could not load account activity. ${error.message}`;
+        }
+    }
+
     createForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         createStatus.className = "";
@@ -239,6 +278,7 @@
     });
 
     loadUsers();
+    loadActivity();
 </script>
 </body>
 </html>

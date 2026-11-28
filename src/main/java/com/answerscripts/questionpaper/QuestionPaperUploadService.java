@@ -32,8 +32,10 @@ public class QuestionPaperUploadService {
     public UUID upload(MultipartFile paper, String uploaderUsername, UUID examId) {
         if (paper == null || paper.isEmpty()) throw badRequest("Choose a PDF before uploading.");
         if (paper.getSize() > MAX_FILE_SIZE) throw badRequest("The PDF must be 15 MB or smaller.");
-        if (!Boolean.TRUE.equals(jdbcTemplate.queryForObject(
-                "SELECT EXISTS (SELECT 1 FROM exams WHERE id = ?)", Boolean.class, examId))) {
+        List<UUID> exams = jdbcTemplate.query(
+                "SELECT id FROM exams WHERE id = ? FOR UPDATE",
+                (rs, row) -> rs.getObject("id", UUID.class), examId);
+        if (exams.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exam not found.");
         }
 
@@ -82,6 +84,17 @@ public class QuestionPaperUploadService {
                 rs.getObject("id", UUID.class), rs.getObject("exam_id", UUID.class),
                 rs.getString("display_filename"), rs.getTimestamp("uploaded_at").toInstant().toString(),
                 rs.getBoolean("replaced")), examId);
+        return papers.isEmpty() ? null : papers.get(0);
+    }
+
+    public QuestionPaperOption find(UUID paperId) {
+        List<QuestionPaperOption> papers = jdbcTemplate.query("""
+                SELECT id, exam_id, display_filename, uploaded_at, replaced
+                FROM question_papers WHERE id = ?
+                """, (rs, row) -> new QuestionPaperOption(
+                rs.getObject("id", UUID.class), rs.getObject("exam_id", UUID.class),
+                rs.getString("display_filename"), rs.getTimestamp("uploaded_at").toInstant().toString(),
+                rs.getBoolean("replaced")), paperId);
         return papers.isEmpty() ? null : papers.get(0);
     }
 

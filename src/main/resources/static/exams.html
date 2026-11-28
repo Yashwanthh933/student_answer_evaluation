@@ -30,22 +30,24 @@
 <body>
 <main>
     <header>
-        <p class="eyebrow">Phase 20 · Exam Controller and Super Admin</p>
+        <p class="eyebrow">Phase 24 · Examination Controller and Super Admin</p>
         <h1>Exams</h1>
-        <p>Create an exam for one branch and year. Exams can be edited, closed, and reopened, but not deleted.</p>
-        <nav><a href="/submissions.html">Submissions</a> · <a href="/browse.html">Browse</a> · <a href="/question-paper.html">Question papers</a> · <a href="/rubric.html">Rubrics</a> · <a href="/change-password.html">Change password</a> · <a href="/">Home</a></nav>
+        <p>Choose a curriculum subject for the branch, year, and semester. Exams can be edited, closed, and reopened, but not deleted.</p>
+        <nav><a href="/students.html">Students</a> · <a href="/submissions.html">Submissions</a> · <a href="/browse.html">Browse</a> · <a href="/question-paper.html">Question papers</a> · <a href="/rubric.html">Rubrics</a> · <a href="/change-password.html">Change password</a> · <a href="/">Home</a></nav>
     </header>
     <section>
         <h2>Create an exam</h2>
         <form id="create-exam">
             <div><label for="name">Exam name</label><input id="name" maxlength="200" required placeholder="Mid Term 1"></div>
-            <div><label for="subjectName">Subject name</label><input id="subjectName" maxlength="200" required placeholder="DBMS"></div>
-            <div><label for="courseCode">Course code (optional)</label><input id="courseCode" maxlength="80"></div>
             <div><label for="branch">Branch</label><select id="branch" required></select></div>
             <div><label for="year">Year</label><select id="year" required></select></div>
+            <div><label for="semester">Semester</label><select id="semester" required></select></div>
+            <div><label for="subjectMapping">Subject</label><select id="subjectMapping" required></select></div>
+            <div><label for="courseCode">Course code</label><input id="courseCode" readonly aria-readonly="true"></div>
             <div><label for="examDate">Exam date</label><input id="examDate" type="date" required></div>
             <button type="submit">Create exam</button>
         </form>
+        <p id="catalog-note" role="status" aria-live="polite"></p>
         <p id="create-message" role="status" aria-live="polite"></p>
     </section>
     <section>
@@ -58,8 +60,15 @@
     const createForm = document.querySelector("#create-exam");
     const createMessage = document.querySelector("#create-message");
     const listMessage = document.querySelector("#list-message");
+    const catalogNote = document.querySelector("#catalog-note");
     const examList = document.querySelector("#exam-list");
+    const formControls = {
+        branch: document.querySelector("#branch"), year: document.querySelector("#year"),
+        semester: document.querySelector("#semester"), subject: document.querySelector("#subjectMapping"),
+        courseCode: document.querySelector("#courseCode")
+    };
     let referenceData;
+    let allOfferings = [];
 
     function text(parent, tag, value, className) {
         const node = document.createElement(tag);
@@ -79,7 +88,7 @@
         return response.status === 204 ? null : response.json();
     }
 
-    async function postOrPut(url, method, body) {
+    async function saveRequest(url, method, body) {
         const csrf = await request("/csrf");
         return request(url, {
             method,
@@ -88,30 +97,77 @@
         });
     }
 
-    function selectOptions(select, values, selected) {
+    function fillSelect(select, values, placeholder, selected = "") {
         select.replaceChildren();
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = placeholder;
+        select.append(empty);
         for (const value of values) {
             const option = document.createElement("option");
-            option.value = value;
-            option.textContent = value;
-            option.selected = String(value) === String(selected);
+            option.value = String(value);
+            option.textContent = String(value);
             select.append(option);
+        }
+        select.value = selected == null ? "" : String(selected);
+    }
+
+    function offeringLabel(offering) {
+        return `${offering.subjectName} — ${offering.branch} · Year ${offering.year} · Semester ${offering.semester} · ${offering.courseCode}`;
+    }
+
+    async function fetchOfferings(branch, year, semester) {
+        const query = new URLSearchParams();
+        if (branch) query.set("branch", branch);
+        if (year) query.set("year", year);
+        if (semester) query.set("semester", semester);
+        return request(`/api/exams/subject-offerings${query.size ? `?${query}` : ""}`);
+    }
+
+    async function fillOfferingSelect(select, branch, year, semester, selectedId = "") {
+        const offerings = await fetchOfferings(branch, year, semester);
+        select.replaceChildren();
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = offerings.length ? "Choose a subject mapping" : "No matching subjects in the catalog";
+        select.append(empty);
+        for (const offering of offerings) {
+            const option = document.createElement("option");
+            option.value = offering.id;
+            option.textContent = offeringLabel(offering);
+            select.append(option);
+        }
+        select.value = offerings.some(item => item.id === selectedId) ? selectedId : "";
+        return offerings.find(item => item.id === select.value) || null;
+    }
+
+    function selectedOffering(id) {
+        return allOfferings.find(item => item.id === id) || null;
+    }
+
+    async function handleMappingChange(controls) {
+        const offering = selectedOffering(controls.subject.value);
+        if (offering) {
+            controls.branch.value = offering.branch;
+            controls.year.value = String(offering.year);
+            controls.semester.value = String(offering.semester);
+            controls.courseCode.value = offering.courseCode;
+            await fillOfferingSelect(controls.subject, offering.branch, offering.year, offering.semester, offering.id);
+        } else {
+            controls.courseCode.value = "";
         }
     }
 
-    function field(parent, labelText, type, key, value, values, suffix) {
+    function addField(parent, labelText, type, id, value, options = {}) {
         const wrapper = document.createElement("div");
         const label = text(wrapper, "label", labelText);
         const control = type === "select" ? document.createElement("select") : document.createElement("input");
-        control.name = key;
-        if (type !== "select") control.type = type;
-        label.htmlFor = `field-${key}-${suffix}`;
-        control.id = `field-${key}-${suffix}`;
-        if (type === "select") selectOptions(control, values, value);
-        else control.value = value ?? "";
-        if (type === "text" && key !== "courseCode") control.required = true;
-        if (key === "name" || key === "subjectName") control.maxLength = 200;
-        if (key === "courseCode") control.maxLength = 80;
+        control.id = id;
+        label.htmlFor = id;
+        if (type === "select") fillSelect(control, options.values || [], options.placeholder || "Choose", value);
+        else { control.type = type; control.value = value ?? ""; }
+        if (options.required) control.required = true;
+        if (options.readOnly) { control.readOnly = true; control.setAttribute("aria-readonly", "true"); }
         wrapper.append(control);
         parent.append(wrapper);
         return control;
@@ -131,14 +187,43 @@
                 fields.className = "exam-fields";
                 form.append(fields);
                 const controls = {
-                    name: field(fields, "Exam name", "text", "name", exam.name, null, exam.id),
-                    subjectName: field(fields, "Subject name", "text", "subjectName", exam.subjectName, null, exam.id),
-                    courseCode: field(fields, "Course code", "text", "courseCode", exam.courseCode, null, exam.id),
-                    branch: field(fields, "Branch", "select", "branch", exam.branch, referenceData.branches, exam.id),
-                    year: field(fields, "Year", "select", "year", exam.year, referenceData.years, exam.id),
-                    examDate: field(fields, "Exam date", "date", "examDate", exam.examDate, null, exam.id),
-                    status: field(fields, "Status", "select", "status", exam.status, ["OPEN", "CLOSED"], exam.id)
+                    name: addField(fields, "Exam name", "text", `name-${exam.id}`, exam.name, { required: true }),
+                    examDate: addField(fields, "Exam date", "date", `date-${exam.id}`, exam.examDate, { required: true }),
+                    status: addField(fields, "Status", "select", `status-${exam.id}`, exam.status,
+                        { values: ["OPEN", "CLOSED"], placeholder: "Choose status" })
                 };
+                const isMapped = Boolean(exam.subjectMappingId);
+                if (isMapped) {
+                    controls.branch = addField(fields, "Branch", "select", `branch-${exam.id}`, exam.branch,
+                        { values: referenceData.branches, placeholder: "Choose branch" });
+                    controls.year = addField(fields, "Year", "select", `year-${exam.id}`, exam.year,
+                        { values: referenceData.years, placeholder: "Choose year" });
+                    controls.semester = addField(fields, "Semester", "select", `semester-${exam.id}`, exam.semester,
+                        { values: referenceData.semesters, placeholder: "Choose semester" });
+                    controls.subject = addField(fields, "Subject mapping", "select", `subject-${exam.id}`, "",
+                        { placeholder: "Loading subjects" });
+                    controls.courseCode = addField(fields, "Course code", "text", `code-${exam.id}`, exam.courseCode,
+                        { readOnly: true });
+                    const current = await fillOfferingSelect(controls.subject, exam.branch, exam.year,
+                        exam.semester, exam.subjectMappingId);
+                    controls.courseCode.value = current?.courseCode || "";
+                    controls.subject.addEventListener("change", () => handleMappingChange(controls));
+                    for (const key of ["branch", "year", "semester"]) {
+                        controls[key].addEventListener("change", async () => {
+                            controls.subject.value = "";
+                            controls.courseCode.value = "";
+                            await fillOfferingSelect(controls.subject, controls.branch.value,
+                                controls.year.value, controls.semester.value);
+                        });
+                    }
+                } else {
+                    text(fields, "p", "Legacy exam details without a curriculum mapping", "subtle");
+                    addField(fields, "Subject", "text", `subject-${exam.id}`, exam.subjectName, { readOnly: true });
+                    addField(fields, "Course code", "text", `code-${exam.id}`, exam.courseCode, { readOnly: true });
+                    addField(fields, "Branch", "text", `branch-${exam.id}`, exam.branch, { readOnly: true });
+                    addField(fields, "Year", "text", `year-${exam.id}`, exam.year, { readOnly: true });
+                    addField(fields, "Semester", "text", `semester-${exam.id}`, exam.semester ?? "Unspecified", { readOnly: true });
+                }
                 const actions = document.createElement("div");
                 actions.className = "exam-actions";
                 const save = text(actions, "button", "Save changes");
@@ -149,10 +234,12 @@
                     event.preventDefault();
                     save.disabled = true;
                     try {
-                        await postOrPut(`/api/exams/${exam.id}`, "PUT", {
-                            name: controls.name.value, subjectName: controls.subjectName.value,
-                            courseCode: controls.courseCode.value, branch: controls.branch.value,
-                            year: Number(controls.year.value), examDate: controls.examDate.value, status: controls.status.value
+                        await saveRequest(`/api/exams/${exam.id}`, "PUT", {
+                            name: controls.name.value, subjectMappingId: isMapped ? controls.subject.value : null,
+                            branch: isMapped ? controls.branch.value : exam.branch,
+                            year: isMapped ? Number(controls.year.value) : exam.year,
+                            semester: isMapped ? Number(controls.semester.value) : exam.semester,
+                            examDate: controls.examDate.value, status: controls.status.value
                         });
                         listMessage.textContent = "Exam saved.";
                         listMessage.className = "success";
@@ -171,11 +258,28 @@
         }
     }
 
+    async function refreshCreateMappings(selectedId = "") {
+        const selected = await fillOfferingSelect(formControls.subject, formControls.branch.value,
+            formControls.year.value, formControls.semester.value, selectedId);
+        formControls.courseCode.value = selected?.courseCode || "";
+    }
+
     async function start() {
         try {
             referenceData = await request("/api/exams/reference-data");
-            selectOptions(document.querySelector("#branch"), referenceData.branches);
-            selectOptions(document.querySelector("#year"), referenceData.years);
+            fillSelect(formControls.branch, referenceData.branches, "Choose a branch");
+            fillSelect(formControls.year, referenceData.years, "Choose a year");
+            fillSelect(formControls.semester, referenceData.semesters, "Choose a semester");
+            allOfferings = await fetchOfferings();
+            await refreshCreateMappings();
+            if (!allOfferings.length) {
+                catalogNote.textContent = "The subject catalog is empty. Add official branch/year/semester subject and course-code mappings to config/subject-catalog.json before creating exams.";
+                createForm.querySelector("button").disabled = true;
+            }
+            for (const key of ["branch", "year", "semester"]) {
+                formControls[key].addEventListener("change", () => refreshCreateMappings());
+            }
+            formControls.subject.addEventListener("change", () => handleMappingChange(formControls));
             await loadExams();
         } catch (error) {
             listMessage.textContent = error.message;
@@ -190,23 +294,23 @@
         button.disabled = true;
         createMessage.textContent = "Saving exam…";
         try {
-            await postOrPut("/api/exams", "POST", {
+            await saveRequest("/api/exams", "POST", {
                 name: document.querySelector("#name").value,
-                subjectName: document.querySelector("#subjectName").value,
-                courseCode: document.querySelector("#courseCode").value,
-                branch: document.querySelector("#branch").value,
-                year: Number(document.querySelector("#year").value),
-                examDate: document.querySelector("#examDate").value,
-                status: "OPEN"
+                subjectMappingId: formControls.subject.value,
+                branch: formControls.branch.value,
+                year: Number(formControls.year.value), semester: Number(formControls.semester.value),
+                examDate: document.querySelector("#examDate").value, status: "OPEN"
             });
             createForm.reset();
+            formControls.courseCode.value = "";
+            await refreshCreateMappings();
             createMessage.textContent = "Exam created.";
             createMessage.className = "success";
             await loadExams();
         } catch (error) {
             createMessage.textContent = error.message;
             createMessage.className = "error";
-        } finally { button.disabled = false; }
+        } finally { button.disabled = allOfferings.length === 0; }
     });
 
     start();

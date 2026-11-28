@@ -91,8 +91,10 @@ public class MarkingService {
 
     private PaperSelection paperForSubmission(UUID submissionId, UUID requestedPaperId) {
         List<SubmissionExam> exams = jdbcTemplate.query("""
-                SELECT e.id, e.name FROM answer_submissions s JOIN exams e ON e.id = s.exam_id WHERE s.id = ?
-                """, (rs, row) -> new SubmissionExam(rs.getObject("id", UUID.class), rs.getString("name")), submissionId);
+                SELECT e.id, e.name, s.question_paper_id
+                FROM answer_submissions s JOIN exams e ON e.id = s.exam_id WHERE s.id = ?
+                """, (rs, row) -> new SubmissionExam(rs.getObject("id", UUID.class), rs.getString("name"),
+                rs.getObject("question_paper_id", UUID.class)), submissionId);
         if (exams.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Submission exam not found.");
         SubmissionExam exam = exams.get(0);
         UUID paperId;
@@ -101,6 +103,12 @@ public class MarkingService {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose a question paper for this older submission.");
             }
             paperId = requestedPaperId;
+        } else if (exam.questionPaperId() != null) {
+            if (!questionPaperUploadService.belongsToExam(exam.id(), exam.questionPaperId())) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT,
+                        "The question paper saved with this submission is unavailable.");
+            }
+            paperId = exam.questionPaperId();
         } else {
             var current = questionPaperUploadService.currentForExam(exam.id());
             if (current == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Upload a question paper for this exam first.");
@@ -245,7 +253,7 @@ public class MarkingService {
         return List.copyOf(pages);
     }
 
-    private record SubmissionExam(UUID id, String name) {}
+    private record SubmissionExam(UUID id, String name, UUID questionPaperId) {}
     private record PaperSelection(UUID examId, UUID paperId) {}
 
     private BufferedImage shrinkToLimit(BufferedImage source) {

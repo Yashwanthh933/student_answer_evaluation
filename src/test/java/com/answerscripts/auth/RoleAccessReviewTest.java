@@ -57,11 +57,21 @@ class RoleAccessReviewTest {
     void examControllerCannotOpenUserModelSettingsOrMarkingPages() throws Exception {
         for (String path : new String[] {
                 "/users.html", "/api/users", "/settings.html", "/api/settings",
+        }) {
+            mockMvc.perform(get(path).with(user("controller").roles("EXAM_CONTROLLER")))
+                    .andExpect(status().isForbidden());
+        }
+    }
+
+    @Test
+    void examControllerCanOpenTranscriptionAndReadMarkingPages() throws Exception {
+        for (String path : new String[] {
                 "/transcription.html", "/api/transcriptions/submissions",
                 "/api/marking/submissions/" + UUID.randomUUID() + "/inputs"
         }) {
             mockMvc.perform(get(path).with(user("controller").roles("EXAM_CONTROLLER")))
-                    .andExpect(status().isForbidden());
+                    .andExpect(result -> org.junit.jupiter.api.Assertions.assertNotEquals(
+                            403, result.getResponse().getStatus()));
         }
     }
 

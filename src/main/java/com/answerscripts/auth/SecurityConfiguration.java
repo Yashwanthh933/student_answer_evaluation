@@ -5,6 +5,7 @@ import com.answerscripts.user.AccountStateFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -19,23 +20,30 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/actuator/health").permitAll()
                         .requestMatchers("/csrf").hasAnyRole("SCANNER", "EXAM_CONTROLLER", "SUPER_ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/submission-browser/submissions/*/student-link/**")
+                        .hasRole("EXAM_CONTROLLER")
                         .requestMatchers("/browse.html", "/submissions.html", "/api/submission-browser/**")
                         .hasAnyRole("SCANNER", "EXAM_CONTROLLER", "SUPER_ADMIN")
-                        .requestMatchers("/upload.html", "/api/submissions", "/api/submissions/**")
+                        .requestMatchers("/upload.html", "/confirm-student.html", "/api/submissions", "/api/submissions/**")
                         .hasRole("SCANNER")
                         .requestMatchers("/question-paper.html", "/api/question-papers", "/api/question-papers/**")
-                        .hasAnyRole("EXAM_CONTROLLER", "SUPER_ADMIN")
+                        .hasRole("EXAM_CONTROLLER")
                         .requestMatchers("/exams.html", "/api/exams", "/api/exams/**")
-                        .hasAnyRole("EXAM_CONTROLLER", "SUPER_ADMIN")
+                        .hasRole("EXAM_CONTROLLER")
+                        .requestMatchers("/students.html", "/api/students", "/api/students/**")
+                        .hasRole("EXAM_CONTROLLER")
                         .requestMatchers("/settings.html", "/api/settings", "/api/settings/**")
                         .hasRole("SUPER_ADMIN")
+                        .requestMatchers("/api/admin/**").hasRole("SUPER_ADMIN")
                         .requestMatchers("/users.html", "/api/users", "/api/users/**")
                         .hasRole("SUPER_ADMIN")
                         .requestMatchers("/rubric.html", "/api/rubrics", "/api/rubrics/**")
-                        .hasAnyRole("EXAM_CONTROLLER", "SUPER_ADMIN")
+                        .hasRole("EXAM_CONTROLLER")
+                        .requestMatchers(HttpMethod.POST, "/api/transcriptions/**", "/api/marking/**")
+                        .hasRole("EXAM_CONTROLLER")
                         .requestMatchers("/transcription.html", "/api/transcriptions", "/api/transcriptions/**")
-                        .hasRole("SUPER_ADMIN")
-                        .requestMatchers("/api/marking/**").hasRole("SUPER_ADMIN")
+                        .hasAnyRole("EXAM_CONTROLLER", "SUPER_ADMIN")
+                        .requestMatchers("/api/marking/**").hasAnyRole("EXAM_CONTROLLER", "SUPER_ADMIN")
                         .requestMatchers("/change-password.html", "/api/auth/change-password")
                         .authenticated()
                         .anyRequest().authenticated())

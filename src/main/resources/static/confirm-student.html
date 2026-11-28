@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Confirm student — Answer Script App</title>
+    <style>
+        * { box-sizing: border-box; }
+        :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212b; background: #f3f6f8; }
+        body { margin: 0; padding: 1rem; } main { max-width: 76rem; margin: auto; }
+        header, section { margin-bottom: 1rem; padding: 1.5rem; border: 1px solid #dbe3e8; border-radius: 1rem; background: white; }
+        h1 { margin: .4rem 0; } p { color: #526575; line-height: 1.5; } a { color: #1459a6; }
+        .layout { display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(18rem, 1fr); gap: 1.25rem; align-items: start; }
+        .script-image { width: 100%; max-height: 78vh; object-fit: contain; border: 1px solid #dbe3e8; border-radius: .4rem; background: #f3f6f8; }
+        label { display: block; margin: .8rem 0 .35rem; font-weight: 650; }
+        input[type="text"] { width: 100%; padding: .65rem; font: inherit; }
+        button { margin: .7rem .4rem .2rem 0; padding: .6rem .9rem; border: 0; border-radius: .4rem; background: #1459a6; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+        button:disabled { opacity: .6; cursor: wait; }
+        .warning { display: block; padding: .7rem; margin-top: .7rem; border-left: 4px solid #b54708; background: #fff7ed; color: #7a2e0e; }
+        .error { color: #b42318; } .success { color: #16734a; } .suggestions button { color: #1459a6; background: white; border: 1px solid #1459a6; }
+        dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1rem; } dt { font-weight: 650; } dd { margin: 0; }
+        @media (max-width: 48rem) { .layout { grid-template-columns: 1fr; } header, section { padding: 1rem; } }
+    </style>
+</head>
+<body><main>
+    <header>
+        <p><strong>Scanner workspace · Phase 27</strong></p>
+        <h1>Confirm student</h1>
+        <p id="exam-label">Loading submission…</p>
+        <nav><a href="/upload.html">New submission</a> · <a href="/submissions.html">My submissions</a> · <a href="/">Home</a></nav>
+    </header>
+    <section class="layout">
+        <div><h2>First page</h2><img id="first-page" class="script-image" alt="First page of this answer script"></div>
+        <div>
+            <h2>Check roll number</h2>
+            <p>Type the roll number written on the script. Spaces and letter case are normalized automatically.</p>
+            <form id="check-form">
+                <label for="roll-number">Roll number</label><input id="roll-number" type="text" autocomplete="off" maxlength="150" required>
+                <button id="check-button" type="submit">Check</button>
+            </form>
+            <div id="lookup-result" aria-live="polite"></div>
+            <div id="warning-options"></div>
+            <p id="status" role="status" aria-live="polite"></p>
+            <button id="confirm-button" type="button" hidden>Confirm student</button>
+        </div>
+    </section>
+</main>
+<script>
+    const submissionId = new URLSearchParams(location.search).get("submissionId");
+    const rollInput = document.querySelector("#roll-number");
+    const checkForm = document.querySelector("#check-form");
+    const checkButton = document.querySelector("#check-button");
+    const confirmButton = document.querySelector("#confirm-button");
+    const lookupResult = document.querySelector("#lookup-result");
+    const warningOptions = document.querySelector("#warning-options");
+    const status = document.querySelector("#status");
+    let latestCheck = null;
+
+    function text(parent, tag, value, className) {
+        const node = document.createElement(tag); node.textContent = value;
+        if (className) node.className = className;
+        parent.append(node); return node;
+    }
+    async function request(url, options = {}) {
+        const response = await fetch(url, { cache: "no-store", ...options });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.detail || body.message || `Request failed (HTTP ${response.status}).`);
+        return body;
+    }
+    async function post(url, body) {
+        const csrf = await request("/csrf");
+        return request(url, { method: "POST", headers: { "Content-Type": "application/json", [csrf.headerName]: csrf.token }, body: JSON.stringify(body) });
+    }
+    function clearCheck() { latestCheck = null; lookupResult.replaceChildren(); warningOptions.replaceChildren(); confirmButton.hidden = true; }
+    function renderStudent(student) {
+        const details = document.createElement("dl");
+        for (const [label, value] of [["Roll number", student.rollNumber], ["Name", student.name], ["Branch", student.branch],
+            ["Year", student.yearOfStudy == null ? null : String(student.yearOfStudy)], ["Section", student.section]]) {
+            text(details, "dt", label); text(details, "dd", value || "Not recorded");
+        }
+        lookupResult.replaceChildren(); text(lookupResult, "h3", "Student found"); lookupResult.append(details);
+    }
+    function renderCheck(result) {
+        clearCheck(); latestCheck = result;
+        if (!result.found) {
+            text(lookupResult, "p", result.suggestions.length
+                ? "No exact match. Choose a suggested roll number or retype it."
+                : "No matching student was found in this exam's branch.");
+            if (result.suggestions.length) {
+                const list = document.createElement("div"); list.className = "suggestions";
+                for (const suggestion of result.suggestions) {
+                    const button = text(list, "button", suggestion); button.type = "button";
+                    button.addEventListener("click", () => { rollInput.value = suggestion; checkForm.requestSubmit(); });
+                }
+                lookupResult.append(list);
+            }
+            return;
+        }
+        renderStudent(result.student);
+        if (result.branchYearMismatch) {
+            const label = document.createElement("label"); label.className = "warning";
+            const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.id = "ack-mismatch";
+            label.append(checkbox, document.createTextNode(" Confirm anyway: this student's branch or recorded year differs from the exam."));
+            warningOptions.append(label);
+        }
+        if (result.duplicateSubmissionId) {
+            const label = document.createElement("label"); label.className = "warning";
+            const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.id = "ack-duplicate";
+            label.append(checkbox, document.createTextNode(` Confirm anyway: this student already has a submission for this exam (${result.duplicateSubmissionId}).`));
+            warningOptions.append(label);
+        }
+        confirmButton.hidden = false;
+    }
+    async function loadSubmission() {
+        if (!submissionId) throw new Error("No submission was selected. Open this page from a submitted script.");
+        const page = await request(`/api/submissions/${encodeURIComponent(submissionId)}/student-confirmation`);
+        document.querySelector("#exam-label").textContent = `${page.examName} · ${page.examBranch} · Year ${page.examYear} · Submission ${page.submissionId}`;
+        document.querySelector("#first-page").src = page.firstPageImageUrl;
+        if (page.status === "IDENTIFIED") {
+            checkForm.hidden = true; confirmButton.hidden = true;
+            lookupResult.replaceChildren(); text(lookupResult, "h2", "Student confirmed");
+            if (page.student) renderStudent(page.student);
+            status.textContent = "This submission is already identified."; status.className = "success";
+        }
+    }
+    checkForm.addEventListener("submit", async (event) => {
+        event.preventDefault(); clearCheck(); checkButton.disabled = true; status.textContent = "Checking…"; status.className = "";
+        try {
+            const result = await post(`/api/submissions/${encodeURIComponent(submissionId)}/student-confirmation/check`, { rollNumber: rollInput.value });
+            renderCheck(result); status.textContent = result.found ? "Check the student details, then confirm." : "Check the suggested roll number or try again.";
+        } catch (error) { status.textContent = error.message; status.className = "error"; }
+        finally { checkButton.disabled = false; }
+    });
+    confirmButton.addEventListener("click", async () => {
+        if (!latestCheck?.found) return;
+        confirmButton.disabled = true; status.textContent = "Saving confirmation…"; status.className = "";
+        try {
+            const result = await post(`/api/submissions/${encodeURIComponent(submissionId)}/student-confirmation/confirm`, {
+                rollNumber: rollInput.value,
+                confirmBranchYearMismatch: document.querySelector("#ack-mismatch")?.checked === true,
+                confirmDuplicate: document.querySelector("#ack-duplicate")?.checked === true
+            });
+            checkForm.hidden = true; confirmButton.hidden = true; warningOptions.replaceChildren();
+            renderStudent(result.student); text(lookupResult, "p", "Student confirmed for this submission.", "success");
+            status.textContent = "Identified. You can continue scanning or view My submissions."; status.className = "success";
+        } catch (error) { status.textContent = error.message; status.className = "error"; }
+        finally { confirmButton.disabled = false; }
+    });
+    loadSubmission().catch(error => { status.textContent = error.message; status.className = "error"; });
+</script></body></html>

@@ -3,6 +3,7 @@ package com.answerscripts.submission;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -18,15 +19,39 @@ public class SubmissionBrowseService {
     }
 
     public List<SubmissionListItem> list(
-            String scannerUsername, UUID examId, String subject, String branch, Integer year) {
+            String scannerUsername, UUID examId, String subject, String branch, Integer year, Integer semester,
+            String section, String rollNumberPrefix, String identityStatus) {
+        String normalizedPrefix = rollNumberPrefix == null
+                ? "" : rollNumberPrefix.replaceAll("\\s+", "").toUpperCase(Locale.ROOT);
+        if (normalizedPrefix.length() > 120) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST, "Roll-number prefix is too long.");
+        }
         StringBuilder sql = new StringBuilder("""
                 SELECT s.id AS submission_id, e.id AS exam_id, e.name AS exam_name,
-                       e.subject_name, e.branch, e.year, scanner.display_name AS scanner_name,
-                       COUNT(p.id) AS page_count, s.created_at
+                       e.subject_name, e.branch, e.year, e.semester, scanner.display_name AS scanner_name,
+                       scanner.username AS scanner_username,
+                       student.roll_number, student.branch AS student_branch,
+                       student.year_of_study AS student_year, student.section AS student_section,
+                       s.branch_year_mismatch, s.duplicate_for_exam,
+                       MAX(paper.display_filename) AS question_paper_name,
+                       COUNT(p.id) AS page_count, s.created_at, s.status,
+                       latest_mark.provider AS evaluator_provider,
+                       latest_mark.model_name AS evaluator_model,
+                       latest_mark.succeeded AS evaluator_succeeded
                 FROM answer_submissions s
                 JOIN exams e ON e.id = s.exam_id
                 JOIN users scanner ON scanner.id = s.scanner_user_id
+                LEFT JOIN students student ON student.id = s.student_id
+                LEFT JOIN question_papers paper ON paper.id = s.question_paper_id
                 LEFT JOIN answer_pages p ON p.submission_id = s.id
+                LEFT JOIN LATERAL (
+                    SELECT provider, model_name, succeeded
+                    FROM marking_runs
+                    WHERE submission_id = s.id
+                    ORDER BY started_at DESC, id DESC
+                    LIMIT 1
+                ) latest_mark ON TRUE
                 WHERE 1 = 1
                 """);
         List<Object> parameters = new ArrayList<>();
@@ -35,7 +60,24 @@ public class SubmissionBrowseService {
         addFilter(sql, parameters, subject, "e.subject_name = ?");
         addFilter(sql, parameters, branch, "e.branch = ?");
         addFilter(sql, parameters, year, "e.year = ?");
-        sql.append(" GROUP BY s.id, e.id, scanner.id ORDER BY s.created_at DESC, s.id DESC");
+        addFilter(sql, parameters, semester, "e.semester = ?");
+        addFilter(sql, parameters, section, "student.section = ?");
+        if (!normalizedPrefix.isEmpty()) {
+            sql.append(" AND LEFT(student.roll_number, LENGTH(?)) = ?");
+            parameters.add(normalizedPrefix);
+            parameters.add(normalizedPrefix);
+        }
+        if (identityStatus != null && !identityStatus.isBlank()) {
+            switch (identityStatus) {
+                case "IDENTIFIED" -> sql.append(" AND s.student_id IS NOT NULL AND NOT s.branch_year_mismatch AND NOT s.duplicate_for_exam");
+                case "NEEDS_STUDENT" -> sql.append(" AND s.student_id IS NULL");
+                case "FLAGGED" -> sql.append(" AND s.student_id IS NOT NULL AND (s.branch_year_mismatch OR s.duplicate_for_exam)");
+                default -> throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST, "Choose a valid identity status.");
+            }
+        }
+        sql.append(" GROUP BY s.id, e.id, scanner.id, student.id, latest_mark.provider, latest_mark.model_name, "
+                + "latest_mark.succeeded ORDER BY s.created_at DESC, s.id DESC");
 
         return jdbcTemplate.query(sql.toString(), (resultSet, rowNumber) -> new SubmissionListItem(
                 resultSet.getObject("submission_id", UUID.class),
@@ -44,15 +86,28 @@ public class SubmissionBrowseService {
                 resultSet.getString("subject_name"),
                 resultSet.getString("branch"),
                 resultSet.getInt("year"),
+                nullableInt(resultSet, "semester"),
+                resultSet.getString("question_paper_name"),
                 resultSet.getString("scanner_name"),
+                resultSet.getString("scanner_username"),
                 resultSet.getInt("page_count"),
-                resultSet.getTimestamp("created_at").toInstant()), parameters.toArray());
+                resultSet.getTimestamp("created_at").toInstant(),
+                resultSet.getString("status"),
+                resultSet.getString("roll_number"),
+                resultSet.getString("student_branch"),
+                nullableInt(resultSet, "student_year"),
+                resultSet.getString("student_section"),
+                resultSet.getBoolean("branch_year_mismatch"),
+                resultSet.getBoolean("duplicate_for_exam"),
+                resultSet.getString("evaluator_provider"),
+                resultSet.getString("evaluator_model"),
+                nullableBoolean(resultSet, "evaluator_succeeded")), parameters.toArray());
     }
 
     public FilterOptions filterOptions(String scannerUsername) {
         StringBuilder sql = new StringBuilder("""
                 SELECT DISTINCT e.id AS exam_id, e.name AS exam_name,
-                       e.subject_name, e.branch, e.year
+                       e.subject_name, e.branch, e.year, e.semester
                 FROM exams e
                 LEFT JOIN answer_submissions s ON s.exam_id = e.id
                 LEFT JOIN users scanner ON scanner.id = s.scanner_user_id
@@ -63,28 +118,49 @@ public class SubmissionBrowseService {
             sql.append(" AND scanner.username = ? AND s.id IS NOT NULL");
             parameters.add(scannerUsername);
         }
-        sql.append(" ORDER BY e.name, e.subject_name, e.branch, e.year, e.id");
+        sql.append(" ORDER BY e.name, e.subject_name, e.branch, e.year, e.semester, e.id");
 
         List<ExamOption> exams = new ArrayList<>();
         List<String> subjects = new ArrayList<>();
         List<String> branches = new ArrayList<>();
         List<Integer> years = new ArrayList<>();
+        List<Integer> semesters = new ArrayList<>();
+        List<String> sections = new ArrayList<>();
         jdbcTemplate.query(sql.toString(), resultSet -> {
             exams.add(new ExamOption(resultSet.getObject("exam_id", UUID.class),
                     resultSet.getString("exam_name"), resultSet.getString("subject_name"),
-                    resultSet.getString("branch"), resultSet.getInt("year")));
+                    resultSet.getString("branch"), resultSet.getInt("year"), nullableInt(resultSet, "semester")));
             addDistinct(subjects, resultSet.getString("subject_name"));
             addDistinct(branches, resultSet.getString("branch"));
             addDistinct(years, resultSet.getInt("year"));
+            Integer semester = nullableInt(resultSet, "semester");
+            if (semester != null) addDistinct(semesters, semester);
         }, parameters.toArray());
+        StringBuilder sectionSql = new StringBuilder("""
+                SELECT DISTINCT student.section
+                FROM answer_submissions s
+                JOIN students student ON student.id = s.student_id
+                JOIN users scanner ON scanner.id = s.scanner_user_id
+                WHERE student.section IS NOT NULL
+                """);
+        List<Object> sectionParameters = new ArrayList<>();
+        if (scannerUsername != null) {
+            sectionSql.append(" AND scanner.username = ?");
+            sectionParameters.add(scannerUsername);
+        }
+        sectionSql.append(" ORDER BY student.section");
+        sections.addAll(jdbcTemplate.query(sectionSql.toString(), (rs, row) -> rs.getString("section"),
+                sectionParameters.toArray()));
         return new FilterOptions(List.copyOf(exams), List.copyOf(subjects),
-                List.copyOf(branches), List.copyOf(years));
+                List.copyOf(branches), List.copyOf(years), List.copyOf(semesters), List.copyOf(sections));
     }
 
     public List<BrowseExamGroup> browse(String scannerUsername) {
         StringBuilder sql = new StringBuilder("""
-                SELECT e.branch, e.year, e.id AS exam_id, e.name AS exam_name,
-                       e.subject_name, COUNT(s.id) AS submission_count
+                SELECT e.branch, e.year, e.semester, e.id AS exam_id, e.name AS exam_name,
+                       e.subject_name, COUNT(s.id) AS submission_count,
+                       COUNT(s.id) FILTER (WHERE s.student_id IS NOT NULL) AS identified_count,
+                       COUNT(s.id) FILTER (WHERE s.id IS NOT NULL AND s.student_id IS NULL) AS needs_student_count
                 FROM exams e
                 LEFT JOIN answer_submissions s ON s.exam_id = e.id
                 """);
@@ -93,17 +169,48 @@ public class SubmissionBrowseService {
             sql.append(" AND s.scanner_user_id = (SELECT id FROM users WHERE username = ?)");
             parameters.add(scannerUsername);
         }
-        sql.append(" GROUP BY e.id, e.branch, e.year");
+        sql.append(" GROUP BY e.id, e.branch, e.year, e.semester");
         if (scannerUsername != null) {
             sql.append(" HAVING COUNT(s.id) > 0");
         }
-        sql.append(" ORDER BY e.branch, e.year, e.name, e.id");
+        sql.append(" ORDER BY e.branch, e.year, e.semester, e.name, e.id");
 
         return jdbcTemplate.query(sql.toString(), (resultSet, rowNumber) -> new BrowseExamGroup(
-                resultSet.getString("branch"), resultSet.getInt("year"),
+                resultSet.getString("branch"), resultSet.getInt("year"), nullableInt(resultSet, "semester"),
                 resultSet.getObject("exam_id", UUID.class), resultSet.getString("exam_name"),
-                resultSet.getString("subject_name"), resultSet.getLong("submission_count")),
+                resultSet.getString("subject_name"), resultSet.getLong("submission_count"),
+                resultSet.getLong("identified_count"), resultSet.getLong("needs_student_count")),
                 parameters.toArray());
+    }
+
+    public List<SubmissionPageItem> pages(UUID submissionId, String scannerUsername) {
+        StringBuilder sql = new StringBuilder("""
+                SELECT p.page_number, p.stored_filename, p.content_type
+                FROM answer_pages p
+                JOIN answer_submissions s ON s.id = p.submission_id
+                WHERE s.id = ?
+                """);
+        List<Object> parameters = new ArrayList<>();
+        parameters.add(submissionId);
+        if (scannerUsername != null) {
+            sql.append(" AND s.scanner_user_id = (SELECT id FROM users WHERE username = ?)");
+            parameters.add(scannerUsername);
+        }
+        sql.append(" ORDER BY p.page_number");
+        List<SubmissionPageItem> pages = jdbcTemplate.query(sql.toString(), (resultSet, rowNumber) ->
+                new SubmissionPageItem(
+                        resultSet.getInt("page_number"),
+                        resultSet.getString("stored_filename"),
+                        resultSet.getString("content_type")), parameters.toArray());
+        if (pages.isEmpty()) {
+            boolean exists = Boolean.TRUE.equals(jdbcTemplate.queryForObject(
+                    "SELECT EXISTS (SELECT 1 FROM answer_submissions WHERE id = ?)", Boolean.class, submissionId));
+            if (!exists || scannerUsername != null) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.NOT_FOUND, "Submission not found.");
+            }
+        }
+        return pages;
     }
 
     private static void addScope(
@@ -129,13 +236,38 @@ public class SubmissionBrowseService {
 
     public record SubmissionListItem(
             UUID submissionId, UUID examId, String examName, String subjectName, String branch,
-            int year, String scannerName, int pageCount, Instant submittedAt) {}
+            int year, Integer semester, String questionPaperName, String scannerName, String scannerUsername,
+            int pageCount, Instant submittedAt, String status, String studentRollNumber,
+            String studentBranch, Integer studentYear, String studentSection,
+            boolean branchYearMismatch, boolean duplicateForExam,
+            String evaluatorProvider, String evaluatorModel, Boolean evaluatorSucceeded) {
+        public SubmissionListItem withoutEvaluator() {
+            return new SubmissionListItem(submissionId, examId, examName, subjectName, branch, year, semester,
+                    questionPaperName, scannerName, scannerUsername, pageCount, submittedAt, status,
+                    studentRollNumber, studentBranch, studentYear, studentSection,
+                    branchYearMismatch, duplicateForExam, null, null, null);
+        }
+    }
 
-    public record ExamOption(UUID id, String name, String subjectName, String branch, int year) {}
+    public record SubmissionPageItem(int pageNumber, String storedFilename, String contentType) {}
+
+    public record ExamOption(UUID id, String name, String subjectName, String branch, int year, Integer semester) {}
 
     public record FilterOptions(
-            List<ExamOption> exams, List<String> subjects, List<String> branches, List<Integer> years) {}
+            List<ExamOption> exams, List<String> subjects, List<String> branches,
+            List<Integer> years, List<Integer> semesters, List<String> sections) {}
 
     public record BrowseExamGroup(
-            String branch, int year, UUID examId, String examName, String subjectName, long submissionCount) {}
+            String branch, int year, Integer semester, UUID examId, String examName,
+            String subjectName, long submissionCount, long identifiedCount, long needsStudentCount) {}
+
+    private static Integer nullableInt(java.sql.ResultSet rs, String column) throws java.sql.SQLException {
+        int value = rs.getInt(column);
+        return rs.wasNull() ? null : value;
+    }
+
+    private static Boolean nullableBoolean(java.sql.ResultSet rs, String column) throws java.sql.SQLException {
+        boolean value = rs.getBoolean(column);
+        return rs.wasNull() ? null : value;
+    }
 }

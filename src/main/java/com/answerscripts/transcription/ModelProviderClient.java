@@ -112,7 +112,7 @@ class ModelProviderClient {
         return responseText(provider, response.body());
     }
 
-    private Map<String, Object> openAiBody(ModelDefinition model, String instructions, List<byte[]> pages) {
+    Map<String, Object> openAiBody(ModelDefinition model, String instructions, List<byte[]> pages) {
         List<Map<String, Object>> content = new ArrayList<>();
         for (byte[] page : pages) {
             String dataUrl = "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(page);
@@ -122,7 +122,7 @@ class ModelProviderClient {
         return Map.of("model", model.modelName(), "instructions", instructions, "input", List.of(message));
     }
 
-    private Map<String, Object> googleBody(String instructions, List<byte[]> pages) {
+    Map<String, Object> googleBody(String instructions, List<byte[]> pages) {
         List<Map<String, Object>> parts = new ArrayList<>();
         parts.add(Map.of("text", instructions));
         for (byte[] page : pages) {
@@ -133,7 +133,7 @@ class ModelProviderClient {
         return Map.of("contents", List.of(Map.of("role", "user", "parts", parts)));
     }
 
-    private Map<String, Object> anthropicBody(ModelDefinition model, String instructions, List<byte[]> pages) {
+    Map<String, Object> anthropicBody(ModelDefinition model, String instructions, List<byte[]> pages) {
         List<Map<String, Object>> content = new ArrayList<>();
         for (byte[] page : pages) {
             content.add(Map.of("type", "image", "source", Map.of(

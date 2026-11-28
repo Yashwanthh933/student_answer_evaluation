@@ -40,6 +40,11 @@ public class SubmissionUploadController {
         return examService.listOpenExams();
     }
 
+    @GetMapping("/api/submissions/exam-filters")
+    ExamService.ReferenceData examFilters() {
+        return examService.referenceData();
+    }
+
     @PostMapping(path = "/api/submissions", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     ResponseEntity<UploadResponse> upload(
             @RequestPart("manifest") PageManifest manifest,

@@ -46,6 +46,20 @@ public class UserManagementService {
                         : resultSet.getTimestamp("last_login_at").toInstant().toString()));
     }
 
+    public List<ActivityView> recentActivity() {
+        return jdbcTemplate.query("""
+                SELECT actor.username AS actor_username, audit.action, audit.target_username, audit.created_at
+                FROM user_management_audit audit
+                JOIN users actor ON actor.id = audit.actor_user_id
+                ORDER BY audit.created_at DESC, audit.id DESC
+                LIMIT 50
+                """, (resultSet, rowNumber) -> new ActivityView(
+                resultSet.getString("actor_username"),
+                resultSet.getString("action"),
+                resultSet.getString("target_username"),
+                resultSet.getTimestamp("created_at").toInstant().toString()));
+    }
+
     @Transactional
     public UserView createUser(
             String actorUsername, String username, String displayName, String role, String initialPassword) {
@@ -209,6 +223,8 @@ public class UserManagementService {
             String createdByUsername,
             String createdAt,
             String lastLoginAt) {}
+
+    public record ActivityView(String actorUsername, String action, String targetUsername, String createdAt) {}
 
     private record TargetAccount(UUID id, String role, boolean enabled) {}
 

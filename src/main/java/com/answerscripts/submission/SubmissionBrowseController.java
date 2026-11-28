@@ -3,21 +3,37 @@ package com.answerscripts.submission;
 import java.util.List;
 import java.util.UUID;
 
+import com.answerscripts.storage.FileStorage;
+import java.io.IOException;
+import java.nio.file.NoSuchFileException;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/submission-browser")
 public class SubmissionBrowseController {
 
     private final SubmissionBrowseService browseService;
+    private final SubmissionReadService submissionReadService;
+    private final FileStorage fileStorage;
 
-    public SubmissionBrowseController(SubmissionBrowseService browseService) {
+    public SubmissionBrowseController(
+            SubmissionBrowseService browseService,
+            SubmissionReadService submissionReadService,
+            FileStorage fileStorage) {
         this.browseService = browseService;
+        this.submissionReadService = submissionReadService;
+        this.fileStorage = fileStorage;
     }
 
     @GetMapping("/submissions")
@@ -26,10 +42,22 @@ public class SubmissionBrowseController {
             @RequestParam(required = false) String subject,
             @RequestParam(required = false) String branch,
             @RequestParam(required = false) Integer year,
+            @RequestParam(required = false) Integer semester,
+            @RequestParam(required = false) String section,
+            @RequestParam(required = false) String rollNumberPrefix,
+            @RequestParam(required = false) String identityStatus,
             Authentication authentication) {
         String scannerUsername = scannerUsername(authentication);
-        return new SubmissionListResponse(scannerUsername != null,
-                browseService.list(scannerUsername, examId, subject, branch, year));
+        boolean examController = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .anyMatch("ROLE_EXAM_CONTROLLER"::equals);
+        List<SubmissionBrowseService.SubmissionListItem> submissions =
+                browseService.list(scannerUsername, examId, subject, branch, year, semester,
+                                section, rollNumberPrefix, identityStatus).stream()
+                        .map(item -> scannerUsername == null ? item : item.withoutEvaluator())
+                        .toList();
+        return new SubmissionListResponse(scannerUsername != null, examController,
+                submissions);
     }
 
     @GetMapping("/filters")
@@ -44,6 +72,36 @@ public class SubmissionBrowseController {
         return new BrowseResponse(scannerUsername != null, groups);
     }
 
+    @GetMapping("/submissions/{submissionId}/pages")
+    List<PageResponse> pages(@PathVariable UUID submissionId, Authentication authentication) {
+        return browseService.pages(submissionId, scannerUsername(authentication)).stream()
+                .map(page -> new PageResponse(
+                        page.pageNumber(), "/api/submission-browser/submissions/" + submissionId
+                                + "/pages/" + page.pageNumber() + "/image"))
+                .toList();
+    }
+
+    @GetMapping("/submissions/{submissionId}/pages/{pageNumber}/image")
+    ResponseEntity<Resource> pageImage(
+            @PathVariable UUID submissionId,
+            @PathVariable int pageNumber,
+            Authentication authentication) {
+        String scannerUsername = scannerUsername(authentication);
+        try {
+            SubmissionReadService.StoredPage page = scannerUsername == null
+                    ? submissionReadService.findPageForAdmin(submissionId, pageNumber)
+                    : submissionReadService.findPage(submissionId, pageNumber, scannerUsername);
+            return ResponseEntity.ok()
+                    .contentType(MediaType.parseMediaType(page.contentType()))
+                    .body(fileStorage.load(page.storedFilename()));
+        } catch (NoSuchFileException exception) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Stored page image not found.", exception);
+        } catch (IOException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR, "Could not read the stored page image.", exception);
+        }
+    }
+
     private static String scannerUsername(Authentication authentication) {
         return authentication.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
@@ -51,7 +109,10 @@ public class SubmissionBrowseController {
     }
 
     public record SubmissionListResponse(
-            boolean scanner, List<SubmissionBrowseService.SubmissionListItem> submissions) {}
+            boolean scanner, boolean examController,
+            List<SubmissionBrowseService.SubmissionListItem> submissions) {}
+
+    public record PageResponse(int pageNumber, String imageUrl) {}
 
     public record BrowseResponse(
             boolean scanner, List<SubmissionBrowseService.BrowseExamGroup> groups) {}

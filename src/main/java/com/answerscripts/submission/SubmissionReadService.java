@@ -24,18 +24,25 @@ public class SubmissionReadService {
         Map<UUID, List<PageView>> pagesBySubmission = new LinkedHashMap<>();
         Map<UUID, String> labelsBySubmission = new LinkedHashMap<>();
         jdbcTemplate.query(
-                "SELECT s.id AS submission_id, e.name, e.subject_name, e.branch, e.year, p.page_number "
+                "SELECT s.id AS submission_id, e.name, e.subject_name, e.branch, e.year, e.semester, "
+                        + "paper.display_filename AS paper_name, p.page_number "
                         + "FROM answer_submissions s "
                         + "JOIN answer_pages p ON p.submission_id = s.id "
                         + "JOIN exams e ON e.id = s.exam_id "
+                        + "LEFT JOIN question_papers paper ON paper.id = s.question_paper_id "
                         + "JOIN users scanner ON scanner.id = s.scanner_user_id "
                         + "WHERE scanner.username = ? "
                         + "ORDER BY s.created_at DESC, s.id DESC, p.page_number ASC",
                 resultSet -> {
                     UUID submissionId = resultSet.getObject("submission_id", UUID.class);
+                    Integer semester = (Integer) resultSet.getObject("semester");
+                    String semesterLabel = semester == null ? "" : " · semester " + semester;
+                    String paperName = resultSet.getString("paper_name");
+                    String paperLabel = paperName == null ? " · paper not linked" : " · paper " + paperName;
                     labelsBySubmission.putIfAbsent(submissionId,
                             resultSet.getString("name") + " · " + resultSet.getString("subject_name") + " · "
-                                    + resultSet.getString("branch") + " year " + resultSet.getInt("year"));
+                                    + resultSet.getString("branch") + " year " + resultSet.getInt("year")
+                                    + semesterLabel + paperLabel);
                     int pageNumber = resultSet.getInt("page_number");
                     String imageUrl = "/api/submissions/" + submissionId
                             + "/pages/" + pageNumber + "/image";

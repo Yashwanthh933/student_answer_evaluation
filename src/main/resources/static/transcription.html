@@ -49,6 +49,8 @@
         .marking-answer { padding: .65rem 0; border-top: 1px solid #e8edf0; }
         .marking-answer p { margin: 0; white-space: pre-wrap; line-height: 1.5; }
         #question-paper-select { display: block; width: min(34rem, 100%); margin-top: .5rem; padding: .65rem; font: inherit; }
+        .read-only-review #read-pages, .read-only-review #marking-paper,
+        .read-only-review #mark-answers, .read-only-review #mark-with-rubric { display: none !important; }
         button.read { margin: 0 0 1rem; padding: .7rem 1rem; border: 0; border-radius: .5rem; background: #1459a6; color: white; font: inherit; font-weight: 700; cursor: pointer; }
         #mark-answers, #mark-with-rubric { margin-top: .75rem; }
         #marking-result { margin-top: 1rem; }
@@ -70,12 +72,12 @@
     </style>
 </head>
 <body>
-<main>
+<main id="review-page" class="read-only-review">
     <header>
-        <p class="eyebrow">Super Admin · Phase 15</p>
-        <h1>Read and mark submitted scripts</h1>
-        <p class="intro">Choose a submission to review its pages in saved order. Reading sends all pages together to the selected model.</p>
-        <nav><a href="/settings.html">Model settings</a> · <a href="/rubric.html">Rubrics</a> · <a href="/users.html">Manage users</a> · <a href="/change-password.html">Change password</a> · <a href="/">Home</a></nav>
+        <p class="eyebrow" id="review-role">Super Admin · Read only</p>
+        <h1>Review submitted scripts</h1>
+        <p class="intro" id="review-intro">Choose a submission to review its pages and saved AI results. New reading and marking runs are not started from this page.</p>
+        <nav><span id="controller-review-links" hidden><a href="/submissions.html">All submissions</a> · <a href="/exams.html">Exams</a> · <a href="/question-paper.html">Question papers</a> · <a href="/rubric.html">Rubrics</a></span><span id="admin-review-links"><a href="/settings.html">Model settings</a> · <a href="/submissions.html">All submissions</a> · <a href="/users.html">Manage users</a></span> · <a href="/change-password.html">Change password</a> · <a href="/">Home</a></nav>
     </header>
     <div class="layout">
         <section class="panel" aria-labelledby="submissions-title">
@@ -93,7 +95,7 @@
                     <div id="run-history"></div>
                 </section>
                 <section id="marking-inputs" class="marking-inputs" aria-labelledby="marking-title" hidden>
-                    <h2 id="marking-title">Mark answers</h2>
+                    <h2 id="marking-title">Saved marking results</h2>
                     <div id="marking-reading"></div>
                     <div id="marking-paper"></div>
                     <button id="mark-answers" class="read" type="button" hidden disabled>Mark answers</button>
@@ -192,6 +194,17 @@
         }
     }
 
+    async function loadCapabilities() {
+        const capabilities = await getJson("/api/transcriptions/capabilities");
+        if (capabilities.canRun) {
+            document.querySelector("#review-page").classList.remove("read-only-review");
+            document.querySelector("#review-role").textContent = "Examination Controller · Manual evaluation";
+            document.querySelector("#review-intro").textContent = "Choose a submission to read its pages, then mark answers with or without the saved rubric.";
+            document.querySelector("#controller-review-links").hidden = false;
+            document.querySelector("#admin-review-links").hidden = true;
+        }
+    }
+
     async function openSubmission(submissionId) {
         currentSubmissionId = submissionId;
         document.querySelectorAll(".submission-choice").forEach(button => {
@@ -273,9 +286,11 @@
 
         addText(markingPaperElement, "h3", "Exam question paper");
         addText(markingPaperElement, "p",
-            `${inputs.examName} · ${inputs.subjectName} · ${inputs.branch} year ${inputs.year}`, "subtle");
+            `${inputs.examName} · ${inputs.subjectName} · ${inputs.branch} year ${inputs.year}`
+                + (inputs.semester ? ` · semester ${inputs.semester}` : ""), "subtle");
 
         const currentPaper = inputs.currentPaper;
+        const submissionPaper = inputs.submissionPaper;
         const legacyPapers = inputs.legacyPapers || [];
         if (inputs.legacyPlaceholder) {
             if (legacyPapers.length === 0) {
@@ -311,11 +326,14 @@
             return;
         }
 
-        if (!currentPaper) {
+        const selectedPaper = submissionPaper || currentPaper;
+        if (!selectedPaper) {
             addText(markingPaperElement, "p", "Upload a question paper for this exam first.", "subtle");
             return;
         }
-        addText(markingPaperElement, "p", `Current paper: ${currentPaper.displayFilename}`, "subtle");
+        addText(markingPaperElement, "p", submissionPaper
+            ? `Paper saved with this submission: ${submissionPaper.displayFilename}`
+            : `Current paper (older submission has no saved paper link): ${currentPaper.displayFilename}`, "subtle");
         selectedPaperHasRubric = inputs.rubricSaved;
         markingRubricStatus.textContent = selectedPaperHasRubric
             ? "A saved rubric is available for this exam."
@@ -330,7 +348,7 @@
     function updateMarkingButtons(select) {
         const selectedPaperId = currentMarkingInputs?.legacyPlaceholder
             ? select?.value
-            : currentMarkingInputs?.currentPaper?.id;
+            : (currentMarkingInputs?.submissionPaper || currentMarkingInputs?.currentPaper)?.id;
         markButton.disabled = !selectedPaperId || markingRequestActive;
         markWithRubricButton.disabled = !selectedPaperId || !selectedPaperHasRubric || markingRequestActive;
     }
@@ -533,7 +551,8 @@
         const paperSelect = document.querySelector("#question-paper-select");
         const questionPaperId = currentMarkingInputs?.legacyPlaceholder ? paperSelect?.value : null;
         if ((currentMarkingInputs?.legacyPlaceholder && !questionPaperId)
-                || (!currentMarkingInputs?.legacyPlaceholder && !currentMarkingInputs?.currentPaper)
+                || (!currentMarkingInputs?.legacyPlaceholder
+                    && !(currentMarkingInputs?.submissionPaper || currentMarkingInputs?.currentPaper))
                 || (withRubric && !selectedPaperHasRubric)) return;
         markingRequestActive = true;
         updateMarkingButtons(paperSelect);
@@ -572,7 +591,9 @@
     markButton.addEventListener("click", () => submitMarking(false));
     markWithRubricButton.addEventListener("click", () => submitMarking(true));
 
-    loadSubmissions();
+    loadCapabilities().then(loadSubmissions).catch(error => {
+        submissionsElement.textContent = `Could not load review permissions. ${error.message}`;
+    });
 </script>
 </body>
 </html>
