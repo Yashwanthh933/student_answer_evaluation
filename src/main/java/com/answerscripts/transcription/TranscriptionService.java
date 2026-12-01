@@ -16,7 +16,6 @@ import java.util.UUID;
 import javax.imageio.ImageIO;
 
 import com.answerscripts.admin.ModelDefinition;
-import com.answerscripts.admin.ModelSettingsService;
 import com.answerscripts.storage.FileStorage;
 import com.answerscripts.submission.SubmissionReadService;
 import com.answerscripts.submission.SubmissionReadService.AdminPage;
@@ -39,7 +38,6 @@ public class TranscriptionService {
     private final JdbcTemplate jdbcTemplate;
     private final SubmissionReadService submissionReadService;
     private final FileStorage fileStorage;
-    private final ModelSettingsService modelSettingsService;
     private final ModelProviderClient modelProviderClient;
     private final ObjectMapper objectMapper;
     private final Path instructionsFile;
@@ -48,14 +46,12 @@ public class TranscriptionService {
             JdbcTemplate jdbcTemplate,
             SubmissionReadService submissionReadService,
             FileStorage fileStorage,
-            ModelSettingsService modelSettingsService,
             ModelProviderClient modelProviderClient,
             ObjectMapper objectMapper,
             @Value("${app.transcription.instructions-file}") String instructionsFile) {
         this.jdbcTemplate = jdbcTemplate;
         this.submissionReadService = submissionReadService;
         this.fileStorage = fileStorage;
-        this.modelSettingsService = modelSettingsService;
         this.modelProviderClient = modelProviderClient;
         this.objectMapper = objectMapper;
         this.instructionsFile = Path.of(instructionsFile);
@@ -97,51 +93,45 @@ public class TranscriptionService {
         return new PageImage(page.contentType(), fileStorage.load(page.storedFilename()));
     }
 
-    public RunView readPages(UUID submissionId) {
+    public ReadOutcome readPagesForJob(
+            UUID submissionId, UUID processingJobId, long maximumImageBytes, ReadModel readModel) {
+        UUID completedRunId = successfulRunForJob(processingJobId);
+        if (completedRunId != null) return new ReadOutcome(findRun(completedRunId), null, null);
+
         List<AdminPage> pages = submissionReadService.pagesForAdmin(submissionId);
         if (pages.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This submission has no pages to read.");
+            return failed(null, ReadFailureKind.PERMANENT, "This submission has no pages to read.");
         }
 
-        ModelSettingsService.SettingsView settings = modelSettingsService.getSettings();
-        String selectedModelId = settings.selectedModelId();
-        ModelSettingsService.ModelOption selected = settings.models().stream()
-                .filter(model -> model.id().equals(selectedModelId))
-                .findFirst()
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
-                        "Choose a model in Model settings before reading pages."));
-        ModelDefinition model = new ModelDefinition(
-                selected.id(),
-                selected.provider(),
-                selected.modelName(),
-                selected.endpoint(),
-                selected.apiKeyEnv(),
-                selected.canReadImages());
+        if (readModel == null) return failed(null, ReadFailureKind.PERMANENT, "No AI model chosen.");
+        ModelDefinition model = new ModelDefinition("processing", readModel.provider(), readModel.modelName(),
+                readModel.endpoint(), readModel.apiKeyEnv(), readModel.canReadImages());
 
-        UUID runId = UUID.randomUUID();
-        jdbcTemplate.update(
-                "INSERT INTO transcription_runs (id, submission_id, provider, model_name) VALUES (?, ?, ?, ?)",
-                runId,
-                submissionId,
-                model.provider(),
-                model.modelName());
+        UUID runId = startRun(submissionId, processingJobId, model);
 
         String rawReply = null;
         try {
             String apiKey = System.getenv(model.apiKeyEnv());
             if (apiKey == null || apiKey.isBlank()) {
-                throw new ModelProviderClient.ModelCallException(
-                        "The API key variable " + model.apiKeyEnv() + " is not set. Add it and try again.");
+                return failRunOutcome(runId, null, ReadFailureKind.PERMANENT,
+                        "No API key configured for the selected model.");
             }
             if (!model.canReadImages()) {
-                throw new ModelProviderClient.ModelCallException("The selected model cannot read images.");
+                return failRunOutcome(runId, null, ReadFailureKind.PERMANENT,
+                        "The selected model cannot read images.");
             }
 
             String instructions = Files.readString(instructionsFile);
             List<byte[]> resizedPages = new ArrayList<>();
+            long totalImageBytes = 0;
             for (AdminPage page : pages) {
-                resizedPages.add(toJpeg(page));
+                byte[] image = toJpeg(page);
+                if (image.length > maximumImageBytes - totalImageBytes) {
+                    return failRunOutcome(runId, null, ReadFailureKind.PERMANENT,
+                            "The pages exceed the configured image size limit for one request.");
+                }
+                totalImageBytes += image.length;
+                resizedPages.add(image);
             }
 
             rawReply = modelProviderClient.readPages(model, apiKey, instructions, resizedPages);
@@ -149,8 +139,7 @@ public class TranscriptionService {
             try {
                 answers = parseAnswers(rawReply);
             } catch (InvalidModelReplyException exception) {
-                failRun(runId, rawReply, exception.getMessage());
-                return findRun(runId);
+                return failRunOutcome(runId, rawReply, ReadFailureKind.RETRYABLE, exception.getMessage());
             }
 
             String parsedAnswers = objectMapper.writeValueAsString(Map.of("answers", answers));
@@ -160,17 +149,58 @@ public class TranscriptionService {
                     rawReply,
                     parsedAnswers,
                     runId);
-        } catch (ModelProviderClient.ModelCallException exception) {
-            failRun(runId, rawReply, exception.getMessage());
+        } catch (ModelProviderClient.ProviderRequestException exception) {
+            return failRunOutcome(runId, rawReply, exception.failureKind(), exception.getMessage());
         } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
-            failRun(runId, rawReply, "The model request was interrupted. You can try again.");
+            return failRunOutcome(runId, rawReply, ReadFailureKind.RETRYABLE,
+                    "The model request was interrupted. You can try again.");
         } catch (IOException exception) {
-            failRun(runId, rawReply, "Could not prepare the stored pages or read the instructions file.");
-        } catch (Exception exception) {
-            failRun(runId, rawReply, "The transcription could not be saved. You can try again.");
+            return failRunOutcome(runId, rawReply, ReadFailureKind.PERMANENT,
+                    "Could not prepare the stored pages or read the instructions file.");
+        } catch (tools.jackson.core.JacksonException exception) {
+            return failRunOutcome(runId, rawReply, ReadFailureKind.PERMANENT,
+                    "The transcription could not be saved.");
         }
-        return findRun(runId);
+        return new ReadOutcome(findRun(runId), null, null);
+    }
+
+    private ReadOutcome failRunOutcome(UUID runId, String rawReply, ReadFailureKind kind, String reason) {
+        failRun(runId, rawReply, reason);
+        return failed(findRun(runId), kind, reason);
+    }
+
+    private ReadOutcome failed(RunView run, ReadFailureKind kind, String reason) {
+        return new ReadOutcome(run, kind, reason);
+    }
+
+    private UUID successfulRunForJob(UUID processingJobId) {
+        List<UUID> runIds = jdbcTemplate.query(
+                "SELECT id FROM transcription_runs WHERE processing_job_id = ? AND succeeded = TRUE",
+                (rs, row) -> rs.getObject("id", UUID.class), processingJobId);
+        return runIds.isEmpty() ? null : runIds.getFirst();
+    }
+
+    private UUID startRun(UUID submissionId, UUID processingJobId, ModelDefinition model) {
+        List<UUID> runIds = jdbcTemplate.query(
+                "SELECT id FROM transcription_runs WHERE processing_job_id = ?",
+                (rs, row) -> rs.getObject("id", UUID.class), processingJobId);
+        if (!runIds.isEmpty()) {
+            UUID runId = runIds.getFirst();
+            jdbcTemplate.update("""
+                    UPDATE transcription_runs
+                    SET provider = ?, model_name = ?, started_at = CURRENT_TIMESTAMP,
+                        succeeded = FALSE, raw_reply = NULL, parsed_answers = NULL, error_message = NULL
+                    WHERE id = ?
+                    """, model.provider(), model.modelName(), runId);
+            return runId;
+        }
+        UUID runId = UUID.randomUUID();
+        jdbcTemplate.update("""
+                INSERT INTO transcription_runs (id, submission_id, processing_job_id, provider, model_name)
+                VALUES (?, ?, ?, ?, ?)
+                """, runId, submissionId, processingJobId, model.provider(), model.modelName());
+        return runId;
     }
 
     private byte[] toJpeg(AdminPage page) throws IOException {
@@ -336,6 +366,11 @@ public class TranscriptionService {
             boolean succeeded,
             List<Answer> answers,
             String errorMessage) {}
+
+    public record ReadOutcome(RunView run, ReadFailureKind failureKind, String failureReason) {}
+
+    public record ReadModel(String provider, String modelName, String endpoint, String apiKeyEnv,
+            boolean canReadImages) {}
 
     public record PageImage(String contentType, Resource resource) {}
 

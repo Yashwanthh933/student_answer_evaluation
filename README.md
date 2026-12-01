@@ -1,6 +1,6 @@
 # Answer Script App
 
-The app is built one phase at a time. Phases 1–27 and 29–31 are implemented; optional Phase 28 is deferred until Phase 27 has been used on real scripts.
+The app is built one phase at a time. Phases 1–27 and 29–37 are implemented; optional Phase 28 is deferred until Phase 27 has been used on real scripts.
 
 ## Requirements on macOS
 
@@ -92,6 +92,12 @@ Each implemented phase's checks and boundaries are kept in a separate file:
 - [Phase 29 checks and boundaries](docs/checks/phase-29.md)
 - [Phase 30 checks and boundaries](docs/checks/phase-30.md)
 - [Phase 31 checks and boundaries](docs/checks/phase-31.md)
+- [Phase 32 checks and boundaries](docs/checks/phase-32.md)
+- [Phase 33 checks and boundaries](docs/checks/phase-33.md)
+- [Phase 34 checks and boundaries](docs/checks/phase-34.md)
+- [Phase 35 checks and boundaries](docs/checks/phase-35.md)
+- [Phase 36 checks and boundaries](docs/checks/phase-36.md)
+- [Phase 37 checks and boundaries](docs/checks/phase-37.md)
 
 ## Endpoint access review
 
@@ -104,7 +110,7 @@ All authenticated access below requires an enabled account. Unlisted routes requ
 | `/upload.html`, `GET /api/submissions/open-exams`, `GET /api/submissions/exam-filters`, `POST /api/submissions` | SCANNER | Upload stores the authenticated scanner user ID; open exams and exact exam/paper pairing are rechecked. A successful upload opens student confirmation. |
 | `/confirm-student.html`, `/api/submissions/{id}/student-confirmation/**` | SCANNER | Submission lookup and first-page access require the owning scanner; confirmation stores the student, confirmer, time, and acknowledged warnings. |
 | `GET /api/submissions`, `/submissions.html`, and `/api/submissions/{id}/pages/{page}/image` | SCANNER | Returns own submissions only; unconfirmed submissions link to confirmation; page lookup checks submission, page, and scanner ownership. |
-| `/submissions.html`, `/browse.html`, `/api/submission-browser/**` | SCANNER, EXAM_CONTROLLER, SUPER_ADMIN | Supports combined exam and identity filters; student details and counts follow scanner ownership. Student-link history reads are scoped for scanners. |
+| `/submissions.html`, `/browse.html`, `/api/submission-browser/**` | SCANNER, EXAM_CONTROLLER, SUPER_ADMIN | Supports combined exam and identity filters; student details and counts follow scanner ownership. Processing stage, job state, and failure reason are returned only to Exam Controllers and Super Admins. Student-link history reads are scoped for scanners. |
 | `POST /api/submission-browser/submissions/{id}/student-link/**` | EXAM_CONTROLLER | Corrections recheck the roll number and required warnings; every changed link records old/new students, actor, and time. |
 | `/exams.html`, `/api/exams/**` (including exam paper-upload route) | EXAM_CONTROLLER | Exam changes record the authenticated creator/updater. |
 | `/question-paper.html`, `/api/question-papers/**` | EXAM_CONTROLLER | Paper rows are tied to their exam and uploader; no direct PDF download route. |
@@ -112,8 +118,11 @@ All authenticated access below requires an enabled account. Unlisted routes requ
 | `/students.html`, `GET /api/students`, `GET /api/students/imports`, `POST /api/students/imports` | EXAM_CONTROLLER | Scanner and Super Admin are refused; import history records uploader, timestamp, filename, counts, and row outcomes. Imports never delete students. |
 | `/settings.html`, `/api/settings/**`, `/api/admin/**` | SUPER_ADMIN | Provider keys remain in environment configuration. Admin system status reports current JVM values. |
 | `/users.html`, `/api/users/**` | SUPER_ADMIN | Includes the latest 50 user-management audit entries; last enabled Super Admin cannot be disabled. |
+| `/processing.html`, `GET /api/processing/dashboard`, `GET /api/processing/jobs` | EXAM_CONTROLLER, SUPER_ADMIN | Processing counts, paginated job history, and exam progress; retry capability is shown only to the Exam Controller. |
+| `GET /api/transcriptions/jobs/{jobId}` | EXAM_CONTROLLER, SUPER_ADMIN | Read-only job status; SCANNER is refused. |
+| `POST /api/processing/jobs/{jobId}/retry` | EXAM_CONTROLLER | Only failed jobs can be retried; each failed job has at most one retry row, and history is retained. |
 | `/transcription.html`, `GET /api/transcriptions/**`, `GET /api/marking/**` | EXAM_CONTROLLER, SUPER_ADMIN | Super Admin is read-only; Exam Controller can review saved results and inputs. |
-| `POST /api/transcriptions/**`, `POST /api/marking/**` | EXAM_CONTROLLER | Super Admin and SCANNER are refused; controller can start manual reading and either marking mode. |
+| `POST /api/transcriptions/submissions/{submissionId}/read`, `POST /api/marking/submissions/{submissionId}/runs`, `POST /api/marking/submissions/{submissionId}/rubric-runs` | EXAM_CONTROLLER | Queues reading or either marking mode; SUPER_ADMIN and SCANNER are refused. |
 | `/change-password.html`, `POST /api/auth/change-password` | All authenticated roles | Verifies the current password and password rules. |
 | `POST /login`, `POST /logout` | Public login; authenticated users may log out | Disabled accounts cannot authenticate; disabled sessions are invalidated on their next request. |
 

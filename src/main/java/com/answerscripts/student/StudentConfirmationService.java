@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
+import com.answerscripts.processing.ProcessingAutomationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -16,9 +17,12 @@ import org.springframework.web.server.ResponseStatusException;
 public class StudentConfirmationService {
 
     private final JdbcTemplate jdbcTemplate;
+    private final ProcessingAutomationService processingAutomationService;
 
-    public StudentConfirmationService(JdbcTemplate jdbcTemplate) {
+    public StudentConfirmationService(
+            JdbcTemplate jdbcTemplate, ProcessingAutomationService processingAutomationService) {
         this.jdbcTemplate = jdbcTemplate;
+        this.processingAutomationService = processingAutomationService;
     }
 
     public ConfirmationPageView page(UUID submissionId, String scannerUsername) {
@@ -95,6 +99,7 @@ public class StudentConfirmationService {
                 """, student.id(), confirmerId, branchYearMismatch, duplicate != null,
                 submissionId, confirmerId);
         if (changed != 1) throw new ResponseStatusException(HttpStatus.CONFLICT, "This submission has already been identified.");
+        processingAutomationService.queueReadAfterIdentification(submissionId);
         return new ConfirmationResult(submissionId, "IDENTIFIED", student, branchYearMismatch, duplicate != null, duplicate);
     }
 

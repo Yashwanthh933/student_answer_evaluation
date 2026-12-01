@@ -27,6 +27,7 @@ import com.answerscripts.transcription.ModelRequestService.ModelRequestException
 import com.answerscripts.transcription.TranscriptionService;
 import com.answerscripts.transcription.TranscriptionService.Answer;
 import com.answerscripts.transcription.TranscriptionService.RunView;
+import com.answerscripts.transcription.ReadFailureKind;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.rendering.PDFRenderer;
@@ -47,7 +48,6 @@ public class MarkingService {
     private final JdbcTemplate jdbcTemplate;
     private final TranscriptionService transcriptionService;
     private final QuestionPaperUploadService questionPaperUploadService;
-    private final ModelSettingsService modelSettingsService;
     private final ModelRequestService modelRequestService;
     private final RubricService rubricService;
     private final ObjectMapper objectMapper;
@@ -58,7 +58,6 @@ public class MarkingService {
             JdbcTemplate jdbcTemplate,
             TranscriptionService transcriptionService,
             QuestionPaperUploadService questionPaperUploadService,
-            ModelSettingsService modelSettingsService,
             ModelRequestService modelRequestService,
             RubricService rubricService,
             ObjectMapper objectMapper,
@@ -67,7 +66,6 @@ public class MarkingService {
         this.jdbcTemplate = jdbcTemplate;
         this.transcriptionService = transcriptionService;
         this.questionPaperUploadService = questionPaperUploadService;
-        this.modelSettingsService = modelSettingsService;
         this.modelRequestService = modelRequestService;
         this.rubricService = rubricService;
         this.objectMapper = objectMapper;
@@ -75,18 +73,58 @@ public class MarkingService {
         this.rubricInstructionsFile = Path.of(rubricInstructionsFile);
     }
 
-    public MarkingRunView markAnswers(UUID submissionId, UUID questionPaperId) {
-        PaperSelection selection = paperForSubmission(submissionId, questionPaperId);
-        return runMarking(submissionId, selection.paperId(), "no-rubric", null);
+    public MarkingOutcome markForJob(
+            UUID submissionId, UUID questionPaperId, MarkingMode mode, UUID processingJobId,
+            ModelSettingsService.ModelOption selected) {
+        UUID completedRunId = successfulRunForJob(processingJobId);
+        if (completedRunId != null) {
+            return new MarkingOutcome(findRun(submissionId, completedRunId), null, null);
+        }
+
+        RunView reading = transcriptionService.latestSuccessfulReading(submissionId);
+        if (reading == null) return failed(null, ReadFailureKind.PERMANENT, "Read the pages first");
+
+        PaperSelection selection;
+        try {
+            selection = paperForSubmission(submissionId, questionPaperId);
+        } catch (ResponseStatusException exception) {
+            return failed(null, ReadFailureKind.PERMANENT, exception.getReason());
+        }
+
+        String rubricText = null;
+        if (mode == MarkingMode.RUBRIC) {
+            RubricSnapshot existingRubric = rubricSnapshotForJob(processingJobId);
+            if (existingRubric != null) {
+                rubricText = existingRubric.text();
+            } else {
+                RubricService.RubricView rubric = rubricService.getRubric(selection.examId());
+                rubricText = rubric.saved() ? rubric.rubricText() : null;
+            }
+            if (rubricText == null || rubricText.isBlank()) {
+                return failed(null, ReadFailureKind.PERMANENT, "Save a rubric for this exam first.");
+            }
+        }
+        if (selected == null) return failed(null, ReadFailureKind.PERMANENT, "No AI model chosen.");
+        return runMarking(submissionId, selection.paperId(), mode, rubricText,
+                processingJobId, reading, selected);
     }
 
-    public MarkingRunView markWithRubric(UUID submissionId, UUID questionPaperId) {
-        PaperSelection selection = paperForSubmission(submissionId, questionPaperId);
-        RubricService.RubricView rubric = rubricService.getRubric(selection.examId());
-        if (!rubric.saved() || rubric.rubricText().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Save a rubric for this exam first.");
-        }
-        return runMarking(submissionId, selection.paperId(), "rubric", rubric.rubricText());
+    public UUID resolveQuestionPaperForSubmission(UUID submissionId, UUID requestedPaperId) {
+        return paperForSubmission(submissionId, requestedPaperId).paperId();
+    }
+
+    private UUID successfulRunForJob(UUID jobId) {
+        List<UUID> runIds = jdbcTemplate.query(
+                "SELECT id FROM marking_runs WHERE processing_job_id = ? AND succeeded = TRUE",
+                (rs, row) -> rs.getObject("id", UUID.class), jobId);
+        return runIds.isEmpty() ? null : runIds.getFirst();
+    }
+
+    private RubricSnapshot rubricSnapshotForJob(UUID jobId) {
+        List<RubricSnapshot> snapshots = jdbcTemplate.query(
+                "SELECT rubric_text FROM marking_runs WHERE processing_job_id = ? AND run_type = 'rubric'",
+                (rs, row) -> new RubricSnapshot(rs.getString("rubric_text")), jobId);
+        return snapshots.isEmpty() ? null : snapshots.getFirst();
     }
 
     private PaperSelection paperForSubmission(UUID submissionId, UUID requestedPaperId) {
@@ -117,45 +155,26 @@ public class MarkingService {
         return new PaperSelection(exam.id(), paperId);
     }
 
-    private MarkingRunView runMarking(
-            UUID submissionId, UUID questionPaperId, String runType, String rubricText) {
-        RunView reading = transcriptionService.latestSuccessfulReading(submissionId);
-        if (reading == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Read the pages first.");
-        }
-
-        ModelSettingsService.SettingsView settings = modelSettingsService.getSettings();
-        ModelSettingsService.ModelOption selected = settings.models().stream()
-                .filter(model -> model.id().equals(settings.selectedModelId()))
-                .findFirst()
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST, "Choose a model in Model settings before marking answers."));
-        UUID runId = UUID.randomUUID();
-        jdbcTemplate.update(
-                "INSERT INTO marking_runs (id, submission_id, reading_run_id, question_paper_id, provider, model_name, "
-                        + "run_type, rubric_text) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                runId,
-                submissionId,
-                reading.id(),
-                questionPaperId,
-                selected.provider(),
-                selected.modelName(),
-                runType,
-                rubricText);
-
+    private MarkingOutcome runMarking(
+            UUID submissionId, UUID questionPaperId, MarkingMode mode, String rubricText,
+            UUID processingJobId, RunView reading, ModelSettingsService.ModelOption selected) {
+        String runType = mode.runType();
+        UUID runId = markingRunForJob(submissionId, processingJobId, reading.id(), questionPaperId,
+                selected, runType, rubricText);
         String rawReply = null;
         try {
             if (!selected.canReadImages()) {
-                throw new ModelRequestException("The selected model cannot read images. Choose an image-capable model in Model settings.");
+                return failRunOutcome(runId, rawReply, ReadFailureKind.PERMANENT,
+                        "The selected model cannot read images. Choose an image-capable model in Model settings.");
             }
 
             String apiKey = System.getenv(selected.apiKeyEnv());
             if (apiKey == null || apiKey.isBlank()) {
-                throw new ModelRequestException(
-                        "The API key variable " + selected.apiKeyEnv() + " is not set. Add it and try again.");
+                return failRunOutcome(runId, rawReply, ReadFailureKind.PERMANENT,
+                        "No API key configured for the selected model.");
             }
 
-            Path selectedInstructions = runType.equals("rubric") ? rubricInstructionsFile : instructionsFile;
+            Path selectedInstructions = mode == MarkingMode.RUBRIC ? rubricInstructionsFile : instructionsFile;
             String instructions = Files.readString(selectedInstructions);
             byte[] questionPaper = questionPaperUploadService.loadPdf(questionPaperId);
             List<byte[]> pageImages = renderQuestionPaper(questionPaper);
@@ -174,13 +193,12 @@ public class MarkingService {
             List<String> unassigned;
             try {
                 ParsedMarks parsed = parseMarks(rawReply);
-                marks = runType.equals("rubric")
+                marks = mode == MarkingMode.RUBRIC
                         ? addNoRubricPrefixes(rubricText, parsed.marks())
                         : parsed.marks();
                 unassigned = parsed.unassigned();
             } catch (InvalidModelReplyException exception) {
-                failRun(runId, rawReply, exception.getMessage());
-                return findRun(submissionId, runId);
+                return failRunOutcome(runId, rawReply, ReadFailureKind.RETRYABLE, exception.getMessage());
             }
 
             jdbcTemplate.update(
@@ -190,19 +208,72 @@ public class MarkingService {
                     marksJson(marks),
                     json(unassigned),
                     runId);
+            return new MarkingOutcome(findRun(submissionId, runId), null, null);
         } catch (ModelRequestException exception) {
-            failRun(runId, rawReply, exception.getMessage());
+            return failRunOutcome(runId, rawReply,
+                    exception.retryable() ? ReadFailureKind.RETRYABLE : ReadFailureKind.PERMANENT,
+                    exception.getMessage());
         } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
-            failRun(runId, rawReply, "The model request was interrupted. You can try again.");
+            return failRunOutcome(runId, rawReply, ReadFailureKind.RETRYABLE,
+                    "The model request was interrupted. You can try again.");
         } catch (IOException exception) {
-            failRun(runId, rawReply, "Could not prepare the question paper or read the marking instructions file.");
+            return failRunOutcome(runId, rawReply, ReadFailureKind.PERMANENT,
+                    "Could not prepare the question paper or read the marking instructions file.");
         } catch (ResponseStatusException exception) {
-            failRun(runId, rawReply, "Could not open the selected question paper. Choose it again and try again.");
+            return failRunOutcome(runId, rawReply, ReadFailureKind.PERMANENT,
+                    "Could not open the selected question paper. Choose it again and try again.");
         } catch (Exception exception) {
-            failRun(runId, rawReply, "The marking request could not be completed. You can try again.");
+            return failRunOutcome(runId, rawReply, ReadFailureKind.PERMANENT,
+                    "The marking request could not be completed. You can try again.");
         }
-        return findRun(submissionId, runId);
+    }
+
+    private UUID markingRunForJob(
+            UUID submissionId, UUID jobId, UUID readingRunId, UUID questionPaperId,
+            ModelSettingsService.ModelOption selected, String runType, String rubricText) {
+        List<UUID> existing = jdbcTemplate.query(
+                "SELECT id FROM marking_runs WHERE processing_job_id = ?",
+                (rs, row) -> rs.getObject("id", UUID.class), jobId);
+        if (!existing.isEmpty()) {
+            UUID runId = existing.getFirst();
+            jdbcTemplate.update("""
+                    UPDATE marking_runs
+                    SET reading_run_id = ?, question_paper_id = ?, provider = ?, model_name = ?,
+                        started_at = CURRENT_TIMESTAMP, succeeded = FALSE, raw_reply = NULL,
+                        parsed_marks = NULL, unassigned = NULL, error_message = NULL,
+                        run_type = ?, rubric_text = ?
+                    WHERE id = ?
+                    """, readingRunId, questionPaperId, selected.provider(), selected.modelName(),
+                    runType, rubricText, runId);
+            return runId;
+        }
+        UUID runId = UUID.randomUUID();
+        jdbcTemplate.update("""
+                INSERT INTO marking_runs (id, submission_id, reading_run_id, question_paper_id,
+                    provider, model_name, run_type, rubric_text, processing_job_id)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, runId, submissionId, readingRunId, questionPaperId, selected.provider(),
+                selected.modelName(), runType, rubricText, jobId);
+        return runId;
+    }
+
+    private MarkingOutcome failRunOutcome(
+            UUID runId, String rawReply, ReadFailureKind failureKind, String reason) {
+        failRun(runId, rawReply, reason);
+        return new MarkingOutcome(findRunForMarking(runId), failureKind, reason);
+    }
+
+    private MarkingRunView findRunForMarking(UUID runId) {
+        List<UUID> submissions = jdbcTemplate.query(
+                "SELECT submission_id FROM marking_runs WHERE id = ?",
+                (rs, row) -> rs.getObject("submission_id", UUID.class), runId);
+        if (submissions.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Saved marking run not found.");
+        return findRun(submissions.getFirst(), runId);
+    }
+
+    private MarkingOutcome failed(MarkingRunView run, ReadFailureKind failureKind, String reason) {
+        return new MarkingOutcome(run, failureKind, reason);
     }
 
     public MarkingRunView latestRun(UUID submissionId) {
@@ -477,6 +548,23 @@ public class MarkingService {
 
     public record MarkRow(String q, BigDecimal maxMarks, BigDecimal marksAwarded, String explanation) {}
 
+    public enum MarkingMode {
+        NO_RUBRIC("no-rubric"),
+        RUBRIC("rubric");
+
+        private final String runType;
+
+        MarkingMode(String runType) {
+            this.runType = runType;
+        }
+
+        public String runType() {
+            return runType;
+        }
+    }
+
+    public record MarkingOutcome(MarkingRunView run, ReadFailureKind failureKind, String failureReason) {}
+
     public record MarkingRunSummary(
             UUID id,
             String runType,
@@ -500,6 +588,7 @@ public class MarkingService {
             String errorMessage) {}
 
     private record ParsedMarks(List<MarkRow> marks, List<String> unassigned) {}
+    private record RubricSnapshot(String text) {}
 
     private static class InvalidModelReplyException extends RuntimeException {
         InvalidModelReplyException(String message) {

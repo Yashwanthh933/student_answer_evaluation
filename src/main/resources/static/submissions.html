@@ -46,8 +46,8 @@
             <span id="scanner-separator" hidden> · </span>
             <a href="/browse.html">Browse by branch, year, and semester</a>
             <span id="role-separator" hidden> · </span>
-            <span id="controller-links" hidden><a href="/exams.html">Exams</a> · <a href="/question-paper.html">Question papers</a> · <a href="/rubric.html">Rubrics</a> · <a href="/transcription.html">Read and mark scripts</a></span>
-            <span id="admin-links" hidden><a href="/settings.html">Model settings</a> · <a href="/users.html">Manage users</a> · <a href="/transcription.html">Read and mark scripts</a></span>
+            <span id="controller-links" hidden><a href="/exams.html">Exams</a> · <a href="/question-paper.html">Question papers</a> · <a href="/rubric.html">Rubrics</a> · <a href="/transcription.html">Read and mark scripts</a> · <a href="/processing.html">Processing</a></span>
+            <span id="admin-links" hidden><a href="/settings.html">Model settings</a> · <a href="/users.html">Manage users</a> · <a href="/transcription.html">Read and mark scripts</a> · <a href="/processing.html">Processing</a></span>
             · <a href="/change-password.html">Change password</a> · <a href="/">Home</a>
         </nav>
     </header>
@@ -76,6 +76,7 @@
                 <thead><tr>
                     <th>Submission number</th><th>Student</th><th>Identity status</th><th>Exam</th><th>Subject</th><th>Branch</th><th>Year</th><th>Semester</th>
                     <th>Question paper</th><th>Scanner</th><th id="evaluator-heading" hidden>Latest AI evaluator</th>
+                    <th id="processing-stage-heading">Processing stage</th><th id="processing-state-heading">Latest job</th>
                     <th>Pages</th><th>Submitted</th><th>Page images</th>
                 </tr></thead>
                 <tbody id="submission-rows"></tbody>
@@ -142,6 +143,20 @@
 
     function renderStudentSummary(student) {
         return `${student.rollNumber} · ${student.name || "Name not recorded"} · ${student.branch} · Year ${student.yearOfStudy ?? "not recorded"} · Section ${student.section || "not recorded"}`;
+    }
+
+    function processingLabel(value) {
+        return ({
+            SCANNED: "Scanned",
+            IDENTIFIED: "Identified",
+            READ: "Read",
+            MARKED: "Marked",
+            QUEUED: "Queued",
+            RUNNING: "Running",
+            SUCCEEDED: "Succeeded",
+            FAILED: "Failed",
+            WAITING_FOR_RUBRIC: "Waiting for rubric"
+        })[value] || "—";
     }
 
     function renderStudentHistory(container, history) {
@@ -263,6 +278,8 @@
             const result = await request(url);
             document.querySelector("#page-title").textContent = result.scanner ? "My submissions" : "All submissions";
             document.querySelector("#evaluator-heading").hidden = result.scanner;
+            document.querySelector("#processing-stage-heading").hidden = result.scanner;
+            document.querySelector("#processing-state-heading").hidden = result.scanner;
             document.querySelector("#upload-link").hidden = !result.scanner;
             document.querySelector("#scanner-separator").hidden = !result.scanner;
             document.querySelector("#controller-links").hidden = !result.examController;
@@ -317,6 +334,15 @@
                         ? `${item.evaluatorProvider} · ${item.evaluatorModel}${item.evaluatorSucceeded ? " · succeeded" : " · failed"}`
                         : "Not evaluated";
                     cell(row, latestModel);
+                    cell(row, processingLabel(item.processingStage));
+                    const jobCell = document.createElement("td");
+                    jobCell.textContent = processingLabel(item.processingState);
+                    if (item.processingFailureReason) {
+                        const reason = document.createElement("small");
+                        reason.textContent = item.processingFailureReason;
+                        jobCell.append(document.createElement("br"), reason);
+                    }
+                    row.append(jobCell);
                 }
                 cell(row, String(item.pageCount));
                 cell(row, new Date(item.submittedAt).toLocaleString());

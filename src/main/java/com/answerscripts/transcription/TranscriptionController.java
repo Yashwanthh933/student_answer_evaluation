@@ -5,6 +5,7 @@ import java.nio.file.NoSuchFileException;
 import java.util.List;
 import java.util.UUID;
 
+import com.answerscripts.processing.ProcessingJobService;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.core.io.Resource;
@@ -23,9 +24,13 @@ import org.springframework.web.server.ResponseStatusException;
 public class TranscriptionController {
 
     private final TranscriptionService transcriptionService;
+    private final ProcessingJobService processingJobService;
 
-    public TranscriptionController(TranscriptionService transcriptionService) {
+    public TranscriptionController(
+            TranscriptionService transcriptionService,
+            ProcessingJobService processingJobService) {
         this.transcriptionService = transcriptionService;
+        this.processingJobService = processingJobService;
     }
 
     @GetMapping("/capabilities")
@@ -54,8 +59,13 @@ public class TranscriptionController {
     }
 
     @PostMapping("/submissions/{submissionId}/read")
-    TranscriptionService.RunView readPages(@PathVariable UUID submissionId) {
-        return transcriptionService.readPages(submissionId);
+    ProcessingJobService.JobView readPages(@PathVariable UUID submissionId, Authentication authentication) {
+        return processingJobService.queueRead(submissionId, authentication.getName());
+    }
+
+    @GetMapping("/jobs/{jobId}")
+    ProcessingJobService.JobView job(@PathVariable UUID jobId) {
+        return processingJobService.getJob(jobId);
     }
 
     @GetMapping("/submissions/{submissionId}/pages/{pageNumber}/image")

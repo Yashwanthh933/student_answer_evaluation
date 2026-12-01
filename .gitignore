@@ -1,5 +1,6 @@
 target/
 storage/
+docs/
 .idea/
 .DS_Store
 AGENTS.md
@@ -14,3 +15,4 @@ module-4.md
 module-5.md
 
 module-6.md
+module-7.md

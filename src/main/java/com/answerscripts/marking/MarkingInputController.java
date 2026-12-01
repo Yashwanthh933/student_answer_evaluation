@@ -3,6 +3,9 @@ package com.answerscripts.marking;
 import java.util.List;
 import java.util.UUID;
 
+import com.answerscripts.processing.ProcessingJobService;
+import com.answerscripts.processing.ProcessingMarkMode;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,10 +19,15 @@ public class MarkingInputController {
 
     private final MarkingInputService markingInputService;
     private final MarkingService markingService;
+    private final ProcessingJobService processingJobService;
 
-    public MarkingInputController(MarkingInputService markingInputService, MarkingService markingService) {
+    public MarkingInputController(
+            MarkingInputService markingInputService,
+            MarkingService markingService,
+            ProcessingJobService processingJobService) {
         this.markingInputService = markingInputService;
         this.markingService = markingService;
+        this.processingJobService = processingJobService;
     }
 
     @GetMapping("/{submissionId}/inputs")
@@ -43,17 +51,21 @@ public class MarkingInputController {
     }
 
     @PostMapping("/{submissionId}/runs")
-    MarkingService.MarkingRunView markAnswers(
+    ProcessingJobService.JobView markAnswers(
             @PathVariable UUID submissionId,
-            @RequestBody MarkAnswersRequest request) {
-        return markingService.markAnswers(submissionId, request.questionPaperId());
+            @RequestBody MarkAnswersRequest request,
+            Authentication authentication) {
+        return processingJobService.queueMark(submissionId, ProcessingMarkMode.NO_RUBRIC,
+                request.questionPaperId(), authentication.getName());
     }
 
     @PostMapping("/{submissionId}/rubric-runs")
-    MarkingService.MarkingRunView markWithRubric(
+    ProcessingJobService.JobView markWithRubric(
             @PathVariable UUID submissionId,
-            @RequestBody MarkAnswersRequest request) {
-        return markingService.markWithRubric(submissionId, request.questionPaperId());
+            @RequestBody MarkAnswersRequest request,
+            Authentication authentication) {
+        return processingJobService.queueMark(submissionId, ProcessingMarkMode.RUBRIC,
+                request.questionPaperId(), authentication.getName());
     }
 
     public record MarkAnswersRequest(UUID questionPaperId) {}

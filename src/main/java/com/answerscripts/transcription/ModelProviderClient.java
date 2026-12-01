@@ -1,6 +1,7 @@
 package com.answerscripts.transcription;
 
 import java.io.IOException;
+import java.net.http.HttpTimeoutException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -35,7 +36,8 @@ class ModelProviderClient {
             case "openai" -> openAiBody(model, instructions, pages);
             case "google" -> googleBody(instructions, pages);
             case "anthropic" -> anthropicBody(model, instructions, pages);
-            default -> throw new ModelCallException("The selected model provider is not supported.");
+            default -> throw new ProviderRequestException(
+                    "The selected model provider is not supported.", ReadFailureKind.PERMANENT);
         };
 
         HttpRequest.Builder request = HttpRequest.newBuilder(URI.create(model.endpoint()))
@@ -46,7 +48,8 @@ class ModelProviderClient {
             case "google" -> request.header("x-goog-api-key", apiKey);
             case "anthropic" -> request.header("x-api-key", apiKey)
                     .header("anthropic-version", "2023-06-01");
-            default -> throw new ModelCallException("The selected model provider is not supported.");
+            default -> throw new ProviderRequestException(
+                    "The selected model provider is not supported.", ReadFailureKind.PERMANENT);
         }
 
         HttpResponse<String> response;
@@ -54,11 +57,16 @@ class ModelProviderClient {
             request.POST(HttpRequest.BodyPublishers.ofString(toJson(body)));
             response = httpClient.send(request.build(), HttpResponse.BodyHandlers.ofString());
         } catch (IOException exception) {
-            throw new ModelCallException("Could not contact the selected model provider. Check the network and try again.");
+            String reason = exception instanceof HttpTimeoutException
+                    ? "The model request timed out. You can try again."
+                    : "Could not contact the selected model provider. Check the network and try again.";
+            throw new ProviderRequestException(reason, ReadFailureKind.RETRYABLE);
         }
 
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
-            throw new ModelCallException(providerError(model.provider(), response.statusCode()));
+            int status = response.statusCode();
+            throw new ProviderRequestException(providerError(model.provider(), status),
+                    failureKind(status));
         }
         return responseText(provider, response.body());
     }
@@ -103,11 +111,15 @@ class ModelProviderClient {
             request.POST(HttpRequest.BodyPublishers.ofString(toJson(body)));
             response = httpClient.send(request.build(), HttpResponse.BodyHandlers.ofString());
         } catch (IOException exception) {
-            throw new ModelCallException("Could not contact the selected model provider. Check the network and try again.");
+            String reason = exception instanceof HttpTimeoutException
+                    ? "The model request timed out. You can try again."
+                    : "Could not contact the selected model provider. Check the network and try again.";
+            throw new ProviderRequestException(reason, ReadFailureKind.RETRYABLE);
         }
 
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
-            throw new ModelCallException(providerError(model.provider(), response.statusCode()));
+            int status = response.statusCode();
+            throw new ProviderRequestException(providerError(model.provider(), status), failureKind(status));
         }
         return responseText(provider, response.body());
     }
@@ -258,6 +270,12 @@ class ModelProviderClient {
         return provider + " could not complete the request (HTTP " + status + "). You can try again.";
     }
 
+    static ReadFailureKind failureKind(int status) {
+        return status == 408 || status == 429 || status >= 500
+                ? ReadFailureKind.RETRYABLE
+                : ReadFailureKind.PERMANENT;
+    }
+
     private String toJson(Map<String, Object> body) {
         try {
             return objectMapper.writeValueAsString(body);
@@ -269,6 +287,19 @@ class ModelProviderClient {
     static class ModelCallException extends RuntimeException {
         ModelCallException(String message) {
             super(message);
+        }
+    }
+
+    static class ProviderRequestException extends ModelCallException {
+        private final ReadFailureKind failureKind;
+
+        ProviderRequestException(String message, ReadFailureKind failureKind) {
+            super(message);
+            this.failureKind = failureKind;
+        }
+
+        ReadFailureKind failureKind() {
+            return failureKind;
         }
     }
 }

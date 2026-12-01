@@ -77,7 +77,7 @@
         <p class="eyebrow" id="review-role">Super Admin · Read only</p>
         <h1>Review submitted scripts</h1>
         <p class="intro" id="review-intro">Choose a submission to review its pages and saved AI results. New reading and marking runs are not started from this page.</p>
-        <nav><span id="controller-review-links" hidden><a href="/submissions.html">All submissions</a> · <a href="/exams.html">Exams</a> · <a href="/question-paper.html">Question papers</a> · <a href="/rubric.html">Rubrics</a></span><span id="admin-review-links"><a href="/settings.html">Model settings</a> · <a href="/submissions.html">All submissions</a> · <a href="/users.html">Manage users</a></span> · <a href="/change-password.html">Change password</a> · <a href="/">Home</a></nav>
+        <nav><span id="controller-review-links" hidden><a href="/submissions.html">All submissions</a> · <a href="/exams.html">Exams</a> · <a href="/question-paper.html">Question papers</a> · <a href="/rubric.html">Rubrics</a> · <a href="/processing.html">Processing</a></span><span id="admin-review-links"><a href="/settings.html">Model settings</a> · <a href="/submissions.html">All submissions</a> · <a href="/users.html">Manage users</a> · <a href="/processing.html">Processing</a></span> · <a href="/change-password.html">Change password</a> · <a href="/">Home</a></nav>
     </header>
     <div class="layout">
         <section class="panel" aria-labelledby="submissions-title">
@@ -313,11 +313,9 @@
                 select.append(option);
             }
             markingPaperElement.append(label, select);
-            if (inputs.latestReading) {
-                markButton.hidden = false;
-                markWithRubricButton.hidden = false;
-                select.addEventListener("change", () => updateMarkingButtons(select));
-            }
+            markButton.hidden = false;
+            markWithRubricButton.hidden = false;
+            select.addEventListener("change", () => updateMarkingButtons(select));
             selectedPaperHasRubric = inputs.rubricSaved;
             markingRubricStatus.textContent = selectedPaperHasRubric
                 ? "A saved rubric is available for the placeholder exam."
@@ -338,10 +336,8 @@
         markingRubricStatus.textContent = selectedPaperHasRubric
             ? "A saved rubric is available for this exam."
             : "No rubric is saved for this exam.";
-        if (inputs.latestReading) {
-            markButton.hidden = false;
-            markWithRubricButton.hidden = false;
-        }
+        markButton.hidden = false;
+        markWithRubricButton.hidden = false;
         updateMarkingButtons(null);
     }
 
@@ -528,16 +524,16 @@
         if (!currentSubmissionId) return;
         runButton.disabled = true;
         runStatus.className = "";
-        runStatus.textContent = "Sending the pages together to the selected model…";
+        runStatus.textContent = "Queueing the reading job…";
         answersElement.replaceChildren();
         try {
             const csrf = await getJson("/csrf");
-            const run = await getJson(`/api/transcriptions/submissions/${currentSubmissionId}/read`, {
+            const submissionId = currentSubmissionId;
+            const job = await getJson(`/api/transcriptions/submissions/${submissionId}/read`, {
                 method: "POST",
                 headers: { [csrf.headerName]: csrf.token }
             });
-            renderRun(run);
-            await openSubmission(currentSubmissionId);
+            await waitForReadJob(job.id, submissionId);
         } catch (error) {
             runStatus.className = "error";
             runStatus.textContent = `Could not start the reading request. ${error.message}`;
@@ -545,6 +541,28 @@
             runButton.disabled = false;
         }
     });
+
+    async function waitForReadJob(jobId, submissionId) {
+        while (true) {
+            const job = await getJson(`/api/transcriptions/jobs/${jobId}`);
+            if (currentSubmissionId === submissionId) {
+                runStatus.className = "";
+                runStatus.textContent = `Reading job ${job.status.toLowerCase()}…`;
+            }
+            if (job.status === "SUCCEEDED") {
+                if (currentSubmissionId === submissionId) await openSubmission(submissionId);
+                return;
+            }
+            if (job.status === "FAILED") {
+                if (currentSubmissionId === submissionId) {
+                    runStatus.className = "error";
+                    runStatus.textContent = job.failureReason || "The reading job failed.";
+                }
+                return;
+            }
+            await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+    }
 
     async function submitMarking(withRubric) {
         if (!currentSubmissionId) return;
@@ -555,16 +573,15 @@
                     && !(currentMarkingInputs?.submissionPaper || currentMarkingInputs?.currentPaper))
                 || (withRubric && !selectedPaperHasRubric)) return;
         markingRequestActive = true;
+        const submissionId = currentSubmissionId;
         updateMarkingButtons(paperSelect);
         markingStatus.className = "";
-        markingStatus.textContent = withRubric
-            ? "Sending the answers, rubric, and question paper to the selected model…"
-            : "Sending the answers and question paper to the selected model…";
+        markingStatus.textContent = "Marking job queued…";
         markingResult.hidden = true;
         try {
             const csrf = await getJson("/csrf");
             const endpoint = withRubric ? "rubric-runs" : "runs";
-            const run = await getJson(`/api/marking/submissions/${currentSubmissionId}/${endpoint}`, {
+            const job = await getJson(`/api/marking/submissions/${submissionId}/${endpoint}`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -572,12 +589,24 @@
                 },
                 body: JSON.stringify({ questionPaperId })
             });
-            renderMarkingResult(run);
-            try {
-                const runs = await getJson(`/api/marking/submissions/${currentSubmissionId}/runs`);
-                renderMarkingHistory(runs, run.id);
-            } catch (error) {
-                // The saved result remains visible if refreshing its history fails.
+            while (true) {
+                const currentJob = await getJson(`/api/transcriptions/jobs/${job.id}`);
+                if (currentSubmissionId === submissionId) {
+                    markingStatus.className = "";
+                    markingStatus.textContent = `Marking job ${currentJob.status.toLowerCase()}…`;
+                }
+                if (currentJob.status === "SUCCEEDED") {
+                    if (currentSubmissionId === submissionId) await openSubmission(submissionId);
+                    return;
+                }
+                if (currentJob.status === "FAILED") {
+                    if (currentSubmissionId === submissionId) {
+                        markingStatus.className = "error";
+                        markingStatus.textContent = currentJob.failureReason || "The marking job failed.";
+                    }
+                    return;
+                }
+                await new Promise(resolve => setTimeout(resolve, 1000));
             }
         } catch (error) {
             markingStatus.className = "error";

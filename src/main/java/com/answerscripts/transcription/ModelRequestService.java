@@ -47,14 +47,27 @@ public class ModelRequestService {
         try {
             return modelProviderClient.markAnswers(
                     model, apiKey, instructions, rubricText, studentAnswers, questionPaperPages);
+        } catch (ModelProviderClient.ProviderRequestException exception) {
+            throw new ModelRequestException(exception.getMessage(), exception.failureKind().retryable());
         } catch (ModelProviderClient.ModelCallException exception) {
-            throw new ModelRequestException(exception.getMessage());
+            throw new ModelRequestException(exception.getMessage(), false);
         }
     }
 
     public static class ModelRequestException extends RuntimeException {
+        private final boolean retryable;
+
         public ModelRequestException(String message) {
+            this(message, false);
+        }
+
+        public ModelRequestException(String message, boolean retryable) {
             super(message);
+            this.retryable = retryable;
+        }
+
+        public boolean retryable() {
+            return retryable;
         }
     }
 }

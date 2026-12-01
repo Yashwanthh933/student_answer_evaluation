@@ -38,7 +38,29 @@ public class SubmissionBrowseService {
                        COUNT(p.id) AS page_count, s.created_at, s.status,
                        latest_mark.provider AS evaluator_provider,
                        latest_mark.model_name AS evaluator_model,
-                       latest_mark.succeeded AS evaluator_succeeded
+                       latest_mark.succeeded AS evaluator_succeeded,
+                       CASE
+                           WHEN s.student_id IS NULL THEN 'SCANNED'
+                           WHEN EXISTS (SELECT 1 FROM marking_runs successful_mark
+                               WHERE successful_mark.submission_id = s.id AND successful_mark.succeeded = TRUE)
+                               THEN 'MARKED'
+                           WHEN EXISTS (SELECT 1 FROM transcription_runs successful_read
+                               WHERE successful_read.submission_id = s.id AND successful_read.succeeded = TRUE)
+                               THEN 'READ'
+                           ELSE 'IDENTIFIED'
+                       END AS processing_stage,
+                       CASE
+                           WHEN s.student_id IS NOT NULL
+                               AND EXISTS (SELECT 1 FROM transcription_runs successful_read
+                                   WHERE successful_read.submission_id = s.id AND successful_read.succeeded = TRUE)
+                               AND NOT EXISTS (SELECT 1 FROM exam_rubrics rubric
+                                   WHERE rubric.exam_id = e.id AND BTRIM(rubric.rubric_text) <> '')
+                               AND (latest_job.id IS NULL
+                                   OR (latest_job.job_type = 'READ' AND latest_job.status = 'SUCCEEDED'))
+                               THEN 'WAITING_FOR_RUBRIC'
+                           ELSE latest_job.status
+                       END AS processing_state,
+                       latest_job.failure_reason AS processing_failure_reason
                 FROM answer_submissions s
                 JOIN exams e ON e.id = s.exam_id
                 JOIN users scanner ON scanner.id = s.scanner_user_id
@@ -52,6 +74,13 @@ public class SubmissionBrowseService {
                     ORDER BY started_at DESC, id DESC
                     LIMIT 1
                 ) latest_mark ON TRUE
+                LEFT JOIN LATERAL (
+                    SELECT id, job_type, status, failure_reason
+                    FROM processing_jobs
+                    WHERE submission_id = s.id
+                    ORDER BY created_at DESC, id DESC
+                    LIMIT 1
+                ) latest_job ON TRUE
                 WHERE 1 = 1
                 """);
         List<Object> parameters = new ArrayList<>();
@@ -77,7 +106,8 @@ public class SubmissionBrowseService {
             }
         }
         sql.append(" GROUP BY s.id, e.id, scanner.id, student.id, latest_mark.provider, latest_mark.model_name, "
-                + "latest_mark.succeeded ORDER BY s.created_at DESC, s.id DESC");
+                + "latest_mark.succeeded, latest_job.id, latest_job.job_type, latest_job.status, "
+                + "latest_job.failure_reason ORDER BY s.created_at DESC, s.id DESC");
 
         return jdbcTemplate.query(sql.toString(), (resultSet, rowNumber) -> new SubmissionListItem(
                 resultSet.getObject("submission_id", UUID.class),
@@ -101,7 +131,11 @@ public class SubmissionBrowseService {
                 resultSet.getBoolean("duplicate_for_exam"),
                 resultSet.getString("evaluator_provider"),
                 resultSet.getString("evaluator_model"),
-                nullableBoolean(resultSet, "evaluator_succeeded")), parameters.toArray());
+                nullableBoolean(resultSet, "evaluator_succeeded"),
+                SubmissionProcessingStage.valueOf(resultSet.getString("processing_stage")),
+                resultSet.getString("processing_state") == null ? null
+                        : SubmissionProcessingState.valueOf(resultSet.getString("processing_state")),
+                resultSet.getString("processing_failure_reason")), parameters.toArray());
     }
 
     public FilterOptions filterOptions(String scannerUsername) {
@@ -240,14 +274,23 @@ public class SubmissionBrowseService {
             int pageCount, Instant submittedAt, String status, String studentRollNumber,
             String studentBranch, Integer studentYear, String studentSection,
             boolean branchYearMismatch, boolean duplicateForExam,
-            String evaluatorProvider, String evaluatorModel, Boolean evaluatorSucceeded) {
-        public SubmissionListItem withoutEvaluator() {
-            return new SubmissionListItem(submissionId, examId, examName, subjectName, branch, year, semester,
-                    questionPaperName, scannerName, scannerUsername, pageCount, submittedAt, status,
+            String evaluatorProvider, String evaluatorModel, Boolean evaluatorSucceeded,
+            SubmissionProcessingStage processingStage, SubmissionProcessingState processingState,
+            String processingFailureReason) {
+        public ScannerSubmissionListItem forScanner() {
+            return new ScannerSubmissionListItem(submissionId, examId, examName, subjectName, branch,
+                    year, semester, questionPaperName, scannerName, pageCount, submittedAt, status,
                     studentRollNumber, studentBranch, studentYear, studentSection,
-                    branchYearMismatch, duplicateForExam, null, null, null);
+                    branchYearMismatch, duplicateForExam);
         }
     }
+
+    public record ScannerSubmissionListItem(
+            UUID submissionId, UUID examId, String examName, String subjectName, String branch,
+            int year, Integer semester, String questionPaperName, String scannerName,
+            int pageCount, Instant submittedAt, String status, String studentRollNumber,
+            String studentBranch, Integer studentYear, String studentSection,
+            boolean branchYearMismatch, boolean duplicateForExam) {}
 
     public record SubmissionPageItem(int pageNumber, String storedFilename, String contentType) {}
 

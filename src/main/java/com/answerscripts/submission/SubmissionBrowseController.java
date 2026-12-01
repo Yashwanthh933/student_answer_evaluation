@@ -51,10 +51,10 @@ public class SubmissionBrowseController {
         boolean examController = authentication.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .anyMatch("ROLE_EXAM_CONTROLLER"::equals);
-        List<SubmissionBrowseService.SubmissionListItem> submissions =
+        List<?> submissions =
                 browseService.list(scannerUsername, examId, subject, branch, year, semester,
                                 section, rollNumberPrefix, identityStatus).stream()
-                        .map(item -> scannerUsername == null ? item : item.withoutEvaluator())
+                        .map(item -> scannerUsername == null ? item : item.forScanner())
                         .toList();
         return new SubmissionListResponse(scannerUsername != null, examController,
                 submissions);
@@ -110,7 +110,7 @@ public class SubmissionBrowseController {
 
     public record SubmissionListResponse(
             boolean scanner, boolean examController,
-            List<SubmissionBrowseService.SubmissionListItem> submissions) {}
+            List<?> submissions) {}
 
     public record PageResponse(int pageNumber, String imageUrl) {}
 
