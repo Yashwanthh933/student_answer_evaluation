@@ -2,8 +2,11 @@ package com.answerscripts.user;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 
+import com.answerscripts.exam.ExamService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -15,19 +18,26 @@ import org.springframework.web.server.ResponseStatusException;
 public class UserManagementService {
 
     private static final int MINIMUM_PASSWORD_LENGTH = 10;
-    private static final List<String> ROLES = List.of("SUPER_ADMIN", "EXAM_CONTROLLER", "SCANNER");
+    private static final Set<UserRole> ROLES = Set.of(UserRole.values());
 
     private final JdbcTemplate jdbcTemplate;
     private final PasswordEncoder passwordEncoder;
+    private final ExamService examService;
 
-    public UserManagementService(JdbcTemplate jdbcTemplate, PasswordEncoder passwordEncoder) {
+    @Autowired
+    public UserManagementService(JdbcTemplate jdbcTemplate, PasswordEncoder passwordEncoder, ExamService examService) {
         this.jdbcTemplate = jdbcTemplate;
         this.passwordEncoder = passwordEncoder;
+        this.examService = examService;
+    }
+
+    public UserManagementService(JdbcTemplate jdbcTemplate, PasswordEncoder passwordEncoder) {
+        this(jdbcTemplate, passwordEncoder, null);
     }
 
     public List<UserView> listUsers() {
         return jdbcTemplate.query("""
-                SELECT u.id, u.username, u.display_name, u.role, u.enabled, u.must_change_password,
+                SELECT u.id, u.username, u.display_name, u.role, u.branch_scope, u.enabled, u.must_change_password,
                        creator.username AS created_by_username, u.created_at, u.last_login_at
                 FROM users AS u
                 LEFT JOIN users AS creator ON creator.id = u.created_by
@@ -37,6 +47,7 @@ public class UserManagementService {
                 resultSet.getString("username"),
                 resultSet.getString("display_name"),
                 resultSet.getString("role"),
+                resultSet.getString("branch_scope"),
                 resultSet.getBoolean("enabled"),
                 resultSet.getBoolean("must_change_password"),
                 resultSet.getString("created_by_username"),
@@ -62,12 +73,32 @@ public class UserManagementService {
 
     @Transactional
     public UserView createUser(
-            String actorUsername, String username, String displayName, String role, String initialPassword) {
+            String actorUsername, String username, String displayName, String role, String branchScope,
+            String initialPassword) {
         String cleanUsername = requiredText(username, "Username", 100);
         String cleanDisplayName = requiredText(displayName, "Display name", 200);
-        String cleanRole = role == null ? "" : role.trim().toUpperCase(Locale.ROOT);
-        if (!ROLES.contains(cleanRole)) {
+        UserRole cleanRole;
+        try {
+            cleanRole = UserRole.valueOf(role == null ? "" : role.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException exception) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose a valid user role.");
+        }
+        if (!ROLES.contains(cleanRole)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose a valid user role.");
+        String requestedBranch = branchScope == null || branchScope.isBlank() ? null : branchScope.trim();
+        String cleanBranch = requestedBranch;
+        if (cleanRole == UserRole.BRANCH_EXAM_CONTROLLER) {
+            if (examService == null) throw new IllegalStateException("Branch configuration is unavailable.");
+            List<String> branches = examService.referenceData().branches();
+            if (requestedBranch == null || branches.stream()
+                    .noneMatch(branch -> branch.equalsIgnoreCase(requestedBranch))) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Choose a configured branch for this Branch Examination Controller.");
+            }
+            cleanBranch = branches.stream().filter(branch -> branch.equalsIgnoreCase(requestedBranch))
+                    .findFirst().orElseThrow();
+        } else if (cleanBranch != null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "A branch assignment is only valid for a Branch Examination Controller.");
         }
         requirePassword(initialPassword);
         UUID actorId = userId(actorUsername);
@@ -77,12 +108,18 @@ public class UserManagementService {
         }
 
         jdbcTemplate.update("""
-                INSERT INTO users (username, display_name, password_hash, role, enabled,
+                INSERT INTO users (username, display_name, password_hash, role, branch_scope, enabled,
                                    must_change_password, created_by)
-                VALUES (?, ?, ?, ?, TRUE, TRUE, ?)
-                """, cleanUsername, cleanDisplayName, passwordEncoder.encode(initialPassword), cleanRole, actorId);
+                VALUES (?, ?, ?, ?, ?, TRUE, TRUE, ?)
+                """, cleanUsername, cleanDisplayName, passwordEncoder.encode(initialPassword), cleanRole.name(),
+                cleanBranch, actorId);
         audit(actorId, "USER_CREATED", cleanUsername);
         return findUser(cleanUsername);
+    }
+
+    public UserView createUser(
+            String actorUsername, String username, String displayName, String role, String initialPassword) {
+        return createUser(actorUsername, username, displayName, role, null, initialPassword);
     }
 
     @Transactional
@@ -149,7 +186,7 @@ public class UserManagementService {
 
     private UserView findUser(String username) {
         return jdbcTemplate.queryForObject("""
-                SELECT u.id, u.username, u.display_name, u.role, u.enabled, u.must_change_password,
+                SELECT u.id, u.username, u.display_name, u.role, u.branch_scope, u.enabled, u.must_change_password,
                        creator.username AS created_by_username, u.created_at, u.last_login_at
                 FROM users AS u
                 LEFT JOIN users AS creator ON creator.id = u.created_by
@@ -159,6 +196,7 @@ public class UserManagementService {
                 resultSet.getString("username"),
                 resultSet.getString("display_name"),
                 resultSet.getString("role"),
+                resultSet.getString("branch_scope"),
                 resultSet.getBoolean("enabled"),
                 resultSet.getBoolean("must_change_password"),
                 resultSet.getString("created_by_username"),
@@ -218,6 +256,7 @@ public class UserManagementService {
             String username,
             String displayName,
             String role,
+            String branchScope,
             boolean enabled,
             boolean mustChangePassword,
             String createdByUsername,

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Final marks — Answer Script App</title>
+    <style>
+        :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212b; background: #f3f6f8; }
+        body { margin: 0; padding: 1.5rem 1rem; }
+        main { width: min(76rem, 100% - 2rem); margin: 0 auto; }
+        header, section { margin-bottom: 1rem; padding: 1.5rem; border: 1px solid #dbe3e8; border-radius: 1rem; background: #fff; box-shadow: 0 1rem 3rem #17212b0a; }
+        h1 { margin: .4rem 0; font-size: 1.8rem; }
+        p { color: #526575; line-height: 1.5; }
+        a { color: #1459a6; }
+        nav { margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: .65rem; border: 1px solid #dbe3e8; text-align: left; vertical-align: top; }
+        th { background: #f3f6f8; }
+        input { box-sizing: border-box; width: 100%; padding: .5rem; border: 1px solid #a9b8c3; border-radius: .4rem; font: inherit; }
+        button { padding: .55rem .8rem; border: 0; border-radius: .4rem; background: #1459a6; color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+        button:disabled { opacity: .6; cursor: default; }
+        .correction-form { display: grid; grid-template-columns: 7rem minmax(12rem, 1fr) auto; gap: .5rem; }
+        .counted { color: #176c3a; font-weight: 650; }
+        .not-counted { color: #8b4a00; font-weight: 650; }
+        .reason { white-space: pre-wrap; }
+        [hidden] { display: none !important; }
+        @media (max-width: 44rem) { header, section { padding: 1rem; } .correction-form { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <p>Final marks</p>
+        <h1>Approved result</h1>
+        <p id="submission-number"></p>
+        <p id="summary"></p>
+        <p id="approved-by"></p>
+        <nav><a id="my-reviews-link" href="/my-reviews.html" hidden>My reviews</a>
+            <a id="saved-results-link" href="/transcription.html" hidden>Saved results</a> · <a href="/">Home</a></nav>
+        <p id="status" role="status" aria-live="polite">Loading final marks…</p>
+    </header>
+    <section aria-labelledby="marks-title">
+        <h2 id="marks-title">Final marks</h2>
+        <div id="marks"></div>
+    </section>
+    <section aria-labelledby="history-title">
+        <h2 id="history-title">Mark change history</h2>
+        <div id="history"></div>
+    </section>
+</main>
+<script>
+    const submissionId = new URLSearchParams(window.location.search).get("submissionId");
+    const status = document.querySelector("#status");
+    const submissionNumber = document.querySelector("#submission-number");
+    const summary = document.querySelector("#summary");
+    const approvedBy = document.querySelector("#approved-by");
+    const marks = document.querySelector("#marks");
+    const history = document.querySelector("#history");
+    const myReviewsLink = document.querySelector("#my-reviews-link");
+    const savedResultsLink = document.querySelector("#saved-results-link");
+
+    function addText(parent, tag, value) {
+        const element = document.createElement(tag);
+        element.textContent = value;
+        parent.append(element);
+        return element;
+    }
+
+    async function errorMessage(response) {
+        try {
+            const body = await response.json();
+            return body.detail || body.message || `Request failed (HTTP ${response.status}).`;
+        } catch {
+            return `Request failed (HTTP ${response.status}).`;
+        }
+    }
+
+    async function loadResult() {
+        if (!submissionId) {
+            status.textContent = "Choose a finalized submission.";
+            return;
+        }
+        try {
+            const response = await fetch(`/api/review-results/${encodeURIComponent(submissionId)}`, { cache: "no-store" });
+            if (!response.ok) throw new Error(await errorMessage(response));
+            render(await response.json());
+            status.textContent = "Final result loaded.";
+        } catch (error) {
+            status.textContent = `Could not load this final result. ${error.message}`;
+        }
+    }
+
+    function render(result) {
+        submissionNumber.textContent = `Submission ${result.submissionNumber}`;
+        summary.textContent = `Total ${result.totalAwarded} out of ${result.totalMaximum}`;
+        approvedBy.textContent = `Approved by ${result.approvedBy} · ${new Date(result.approvedAt).toLocaleString()}`;
+        myReviewsLink.hidden = !result.facultyView;
+        savedResultsLink.hidden = result.facultyView;
+        marks.replaceChildren();
+        const table = document.createElement("table");
+        const head = document.createElement("thead");
+        const header = document.createElement("tr");
+        for (const title of ["Question", "Marks", "Maximum", "Counts"]) addText(header, "th", title);
+        if (result.canCorrect) addText(header, "th", "Exam Controller correction");
+        head.append(header);
+        const body = document.createElement("tbody");
+        for (const mark of result.marks) {
+            const row = document.createElement("tr");
+            addText(row, "td", mark.question);
+            addText(row, "td", mark.marks);
+            addText(row, "td", mark.maximumMarks);
+            const counted = addText(row, "td", mark.counted ? "Counted" : "Not counted");
+            counted.className = mark.counted ? "counted" : "not-counted";
+            if (result.canCorrect) {
+                const cell = document.createElement("td");
+                const form = document.createElement("form");
+                form.className = "correction-form";
+                const marksInput = document.createElement("input");
+                marksInput.type = "number";
+                marksInput.min = "0";
+                marksInput.max = mark.maximumMarks;
+                marksInput.step = "any";
+                marksInput.required = true;
+                marksInput.value = mark.marks;
+                marksInput.setAttribute("aria-label", `Corrected marks for ${mark.question}`);
+                const reasonInput = document.createElement("input");
+                reasonInput.type = "text";
+                reasonInput.maxLength = 500;
+                reasonInput.required = true;
+                reasonInput.placeholder = "Reason for correction";
+                reasonInput.setAttribute("aria-label", `Reason for ${mark.question}`);
+                const button = addText(form, "button", "Correct");
+                button.type = "submit";
+                form.prepend(marksInput, reasonInput);
+                form.addEventListener("submit", event => correctMark(event, mark.question, marksInput, reasonInput, button));
+                cell.append(form);
+                row.append(cell);
+            }
+            body.append(row);
+        }
+        table.append(head, body);
+        marks.append(table);
+
+        history.replaceChildren();
+        if (result.history.length === 0) {
+            addText(history, "p", "No mark changes have been recorded.");
+            return;
+        }
+        const historyTable = document.createElement("table");
+        const historyHead = document.createElement("thead");
+        const historyHeader = document.createElement("tr");
+        for (const title of ["Question", "Old marks", "New marks", "Who", "When", "Reason"]) addText(historyHeader, "th", title);
+        historyHead.append(historyHeader);
+        const historyBody = document.createElement("tbody");
+        for (const change of result.history) {
+            const row = document.createElement("tr");
+            for (const value of [change.question, change.oldMarks, change.newMarks, change.changedBy,
+                new Date(change.changedAt).toLocaleString(), change.reason]) {
+                const cell = addText(row, "td", value);
+                if (value === change.reason) cell.className = "reason";
+            }
+            historyBody.append(row);
+        }
+        historyTable.append(historyHead, historyBody);
+        history.append(historyTable);
+    }
+
+    async function correctMark(event, question, marksInput, reasonInput, button) {
+        event.preventDefault();
+        button.disabled = true;
+        status.textContent = "Saving correction…";
+        try {
+            const csrfResponse = await fetch("/csrf", { cache: "no-store" });
+            if (!csrfResponse.ok) throw new Error(await errorMessage(csrfResponse));
+            const csrf = await csrfResponse.json();
+            const response = await fetch(`/api/review-results/${encodeURIComponent(submissionId)}/marks`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", [csrf.headerName]: csrf.token },
+                body: JSON.stringify({ question, marks: marksInput.value, reason: reasonInput.value })
+            });
+            if (!response.ok) throw new Error(await errorMessage(response));
+            render(await response.json());
+            status.textContent = "Correction saved. The total and history have been updated.";
+        } catch (error) {
+            status.textContent = `Could not save the correction. ${error.message}`;
+            button.disabled = false;
+        }
+    }
+
+    loadResult();
+</script>
+</body>
+</html>

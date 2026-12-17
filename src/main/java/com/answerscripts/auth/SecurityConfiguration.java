@@ -19,19 +19,44 @@ public class SecurityConfiguration {
         return http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/actuator/health").permitAll()
-                        .requestMatchers("/csrf").hasAnyRole("SCANNER", "EXAM_CONTROLLER", "SUPER_ADMIN")
+                        .requestMatchers("/csrf").hasAnyRole(
+                                "SCANNER", "EXAM_CONTROLLER", "BRANCH_EXAM_CONTROLLER", "SUPER_ADMIN", "FACULTY")
                         .requestMatchers(HttpMethod.POST, "/api/submission-browser/submissions/*/student-link/**")
                         .hasRole("EXAM_CONTROLLER")
+                        .requestMatchers("/roll-call.html")
+                        .hasAnyRole("EXAM_CONTROLLER", "SUPER_ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/roll-call/**")
+                        .hasAnyRole("EXAM_CONTROLLER", "SUPER_ADMIN")
+                        .requestMatchers("/api/roll-call/**").denyAll()
+                        .requestMatchers("/branch-submissions.html", "/api/branch-submissions/**")
+                        .hasRole("BRANCH_EXAM_CONTROLLER")
+                        .requestMatchers("/faculty.html", "/api/faculty/**")
+                        .hasRole("BRANCH_EXAM_CONTROLLER")
                         .requestMatchers("/browse.html", "/submissions.html", "/api/submission-browser/**")
                         .hasAnyRole("SCANNER", "EXAM_CONTROLLER", "SUPER_ADMIN")
                         .requestMatchers("/upload.html", "/confirm-student.html", "/api/submissions", "/api/submissions/**")
                         .hasRole("SCANNER")
                         .requestMatchers("/question-paper.html", "/api/question-papers", "/api/question-papers/**")
+                        .hasAnyRole("EXAM_CONTROLLER", "BRANCH_EXAM_CONTROLLER")
+                        .requestMatchers("/api/exams/*/choice-rules", "/api/exams/*/final-marks.csv",
+                                "/api/exams/final-marks/**")
                         .hasRole("EXAM_CONTROLLER")
-                        .requestMatchers("/exams.html", "/api/exams", "/api/exams/**")
-                        .hasRole("EXAM_CONTROLLER")
+                        .requestMatchers("/api/exams/*/question-papers")
+                        .hasAnyRole("EXAM_CONTROLLER", "BRANCH_EXAM_CONTROLLER")
+                        .requestMatchers("/exams.html", "/api/exams", "/api/exams/reference-data",
+                                "/api/exams/controller-scope", "/api/exams/subject-offerings", "/api/exams/*")
+                        .hasAnyRole("EXAM_CONTROLLER", "BRANCH_EXAM_CONTROLLER")
+                        .requestMatchers("/api/exams/**").hasRole("EXAM_CONTROLLER")
+                        .requestMatchers("/api/review-assignments/**").hasRole("EXAM_CONTROLLER")
+                        .requestMatchers("/review-result.html")
+                        .hasAnyRole("FACULTY", "EXAM_CONTROLLER", "SUPER_ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/review-results/**").hasRole("EXAM_CONTROLLER")
+                        .requestMatchers("/api/review-results/**")
+                        .hasAnyRole("FACULTY", "EXAM_CONTROLLER", "SUPER_ADMIN")
+                        .requestMatchers("/my-reviews.html", "/my-review.html", "/api/my-reviews", "/api/my-reviews/**")
+                        .hasRole("FACULTY")
                         .requestMatchers("/students.html", "/api/students", "/api/students/**")
-                        .hasRole("EXAM_CONTROLLER")
+                        .hasAnyRole("EXAM_CONTROLLER", "BRANCH_EXAM_CONTROLLER")
                         .requestMatchers("/settings.html", "/api/settings", "/api/settings/**")
                         .hasRole("SUPER_ADMIN")
                         .requestMatchers("/api/admin/**").hasRole("SUPER_ADMIN")
@@ -42,7 +67,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/processing.html", "/api/processing", "/api/processing/**")
                         .hasAnyRole("EXAM_CONTROLLER", "SUPER_ADMIN")
                         .requestMatchers("/rubric.html", "/api/rubrics", "/api/rubrics/**")
-                        .hasRole("EXAM_CONTROLLER")
+                        .hasAnyRole("EXAM_CONTROLLER", "BRANCH_EXAM_CONTROLLER")
                         .requestMatchers(HttpMethod.POST, "/api/transcriptions/**", "/api/marking/**")
                         .hasRole("EXAM_CONTROLLER")
                         .requestMatchers("/transcription.html", "/api/transcriptions", "/api/transcriptions/**")
@@ -64,8 +89,14 @@ public class SecurityConfiguration {
                                     .anyMatch(authority -> authority.getAuthority().equals("ROLE_SUPER_ADMIN"));
                             boolean examController = authentication.getAuthorities().stream()
                                     .anyMatch(authority -> authority.getAuthority().equals("ROLE_EXAM_CONTROLLER"));
+                            boolean branchExamController = authentication.getAuthorities().stream()
+                                    .anyMatch(authority -> authority.getAuthority().equals("ROLE_BRANCH_EXAM_CONTROLLER"));
+                            boolean faculty = authentication.getAuthorities().stream()
+                                    .anyMatch(authority -> authority.getAuthority().equals("ROLE_FACULTY"));
                             String destination = superAdmin ? "/settings.html"
-                                    : examController ? "/question-paper.html" : "/upload.html";
+                                    : branchExamController ? "/branch-submissions.html"
+                                    : examController ? "/question-paper.html"
+                                    : faculty ? "/my-reviews.html" : "/upload.html";
                             response.sendRedirect(destination);
                         })
                         .permitAll())

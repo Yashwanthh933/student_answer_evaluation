@@ -21,13 +21,13 @@ public class RubricController {
     }
 
     @GetMapping("/exams")
-    List<RubricService.ExamOption> listExams() {
-        return rubricService.listExams();
+    List<RubricService.ExamOption> listExams(Authentication authentication) {
+        return rubricService.listExams(authentication.getName());
     }
 
     @GetMapping("/exams/{examId}")
-    RubricService.RubricView getRubric(@PathVariable UUID examId) {
-        return rubricService.getRubric(examId);
+    RubricService.RubricView getRubric(@PathVariable UUID examId, Authentication authentication) {
+        return rubricService.getRubric(examId, authentication.getName());
     }
 
     @PostMapping("/exams/{examId}")

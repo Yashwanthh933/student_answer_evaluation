@@ -293,6 +293,7 @@
             status.textContent = `${result.submissions.length} submission${result.submissions.length === 1 ? "" : "s"}.`;
             for (const item of result.submissions) {
                 const row = document.createElement("tr");
+                row.id = `submission-${item.submissionId}`;
                 cell(row, `Submission ${item.submissionId}`);
                 let identityLabel = item.status === "IDENTIFIED" ? "Identified" : "Needs student";
                 if (item.status === "IDENTIFIED" && (item.branchYearMismatch || item.duplicateForExam)) {
@@ -351,6 +352,10 @@
                 renderPageDetails(pageCell, pages);
                 row.append(pageCell);
                 rowsElement.append(row);
+            }
+            if (location.hash.startsWith("#submission-")) {
+                document.getElementById(decodeURIComponent(location.hash.slice(1)))
+                    ?.scrollIntoView({ block: "center" });
             }
         } catch (error) {
             status.textContent = error.message;

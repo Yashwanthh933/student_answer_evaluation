@@ -27,12 +27,13 @@ public class QuestionPaperUploadController {
     }
 
     @GetMapping("/api/question-papers/exams")
-    List<ExamService.ExamView> listExams() {
-        return examService.listExams();
+    List<ExamService.ExamView> listExams(Authentication authentication) {
+        return examService.listExams(authentication.getName(), null);
     }
 
     @GetMapping("/api/question-papers/exams/{examId}")
-    PaperState getPapers(@PathVariable UUID examId) {
+    PaperState getPapers(@PathVariable UUID examId, Authentication authentication) {
+        examService.requireExamAccess(authentication.getName(), examId);
         if (!examService.exists(examId)) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exam not found.");
         return new PaperState(questionPaperUploadService.currentForExam(examId), questionPaperUploadService.listForExam(examId));
     }
@@ -42,6 +43,7 @@ public class QuestionPaperUploadController {
             @PathVariable UUID examId,
             @RequestPart("file") MultipartFile file,
             Authentication authentication) {
+        examService.requireExamAccess(authentication.getName(), examId);
         UUID paperId = questionPaperUploadService.upload(file, authentication.getName(), examId);
         return ResponseEntity.status(HttpStatus.CREATED).body(new UploadResponse(paperId));
     }

@@ -27,18 +27,20 @@ public class SubjectCatalogService {
         this.catalogFile = Path.of(catalogFile);
     }
 
-    public List<SubjectOffering> options(String branch, Integer year, Integer semester) {
+    public List<SubjectOffering> options(Regulation regulation, String branch, Integer year, Integer semester) {
+        Regulation selectedRegulation = regulation == null ? Regulation.R25 : regulation;
         List<SubjectOffering> offerings = loadOfferings();
         if (branch == null || branch.isBlank() || year == null || semester == null) {
-            return offerings;
+            return offerings.stream().filter(offering -> offering.regulation() == selectedRegulation).toList();
         }
         return offerings.stream()
-                .filter(offering -> offering.branch().equals(branch)
+                .filter(offering -> offering.regulation() == selectedRegulation
+                        && offering.branch().equals(branch)
                         && offering.year() == year && offering.semester() == semester)
                 .toList();
     }
 
-    public SubjectOffering require(String mappingId, String branch, Integer year, Integer semester) {
+    public SubjectOffering require(String mappingId, Regulation regulation, String branch, Integer year, Integer semester) {
         if (branch == null || year == null || semester == null) {
             throw badRequest("Choose a branch, year, and semester.");
         }
@@ -48,16 +50,17 @@ public class SubjectCatalogService {
         return loadOfferings().stream()
                 .filter(offering -> offering.id().equals(mappingId))
                 .findFirst()
-                .filter(offering -> offering.branch().equals(branch)
+                .filter(offering -> offering.regulation() == regulation
+                        && offering.branch().equals(branch)
                         && offering.year() == year && offering.semester() == semester)
-                .orElseThrow(() -> badRequest("The selected subject mapping does not match the branch, year, and semester."));
+                .orElseThrow(() -> badRequest("The selected subject mapping does not match the regulation, branch, year, and semester."));
     }
 
     private List<SubjectOffering> loadOfferings() {
         try (var input = Files.newInputStream(catalogFile)) {
             Catalog catalog = objectMapper.readValue(input, Catalog.class);
-            if (catalog == null || !"R25".equals(catalog.regulation())) {
-                throw new IllegalArgumentException("The subject catalog must identify the R25 regulation.");
+            if (catalog == null) {
+                throw new IllegalArgumentException("The subject catalog is required.");
             }
             List<SubjectOffering> offerings = catalog.offerings() == null ? List.of() : catalog.offerings();
             Set<String> ids = new HashSet<>();
@@ -65,6 +68,7 @@ public class SubjectCatalogService {
             List<SubjectOffering> clean = new ArrayList<>();
             for (SubjectOffering offering : offerings) {
                 if (offering == null || blank(offering.id()) || offering.id().length() > 120
+                        || offering.regulation() == null
                         || blank(offering.branch()) || offering.branch().length() > 80
                         || blank(offering.subjectName()) || offering.subjectName().length() > 200
                         || blank(offering.courseCode()) || offering.courseCode().length() > 80
@@ -72,7 +76,7 @@ public class SubjectCatalogService {
                         || offering.semester() < 1 || offering.semester() > 2) {
                     throw new IllegalArgumentException("Every subject mapping needs an ID, branch, year, semester, subject, and course code.");
                 }
-                String combination = offering.branch() + "\u0000" + offering.year() + "\u0000"
+                String combination = offering.regulation() + "\u0000" + offering.branch() + "\u0000" + offering.year() + "\u0000"
                         + offering.semester() + "\u0000" + offering.subjectName();
                 if (!ids.add(offering.id()) || !combinations.add(combination)) {
                     throw new IllegalArgumentException("Subject mapping IDs and branch/year/semester/subject combinations must be unique.");
@@ -80,7 +84,8 @@ public class SubjectCatalogService {
                 clean.add(offering);
             }
             return clean.stream()
-                    .sorted(java.util.Comparator.comparing(SubjectOffering::branch)
+                    .sorted(java.util.Comparator.comparing(SubjectOffering::regulation)
+                            .thenComparing(SubjectOffering::branch)
                             .thenComparingInt(SubjectOffering::year)
                             .thenComparingInt(SubjectOffering::semester)
                             .thenComparing(SubjectOffering::subjectName))
@@ -99,8 +104,9 @@ public class SubjectCatalogService {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
     }
 
-    public record Catalog(String regulation, List<SubjectOffering> offerings) {}
+    public record Catalog(List<SubjectOffering> offerings) {}
 
     public record SubjectOffering(
-            String id, String branch, int year, int semester, String subjectName, String courseCode) {}
+            String id, Regulation regulation, String branch, int year, int semester,
+            String subjectName, String courseCode) {}
 }

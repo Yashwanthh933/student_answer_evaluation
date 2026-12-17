@@ -136,7 +136,7 @@
         for (const exam of candidates) {
             const option = document.createElement("option");
             option.value = exam.id;
-            option.textContent = `${exam.name} · ${exam.subjectName} (${exam.courseCode || "code unspecified"}) · ${exam.branch} · Year ${exam.year}, ${exam.semester == null ? "semester unspecified" : `Semester ${exam.semester}`}`;
+            option.textContent = `${exam.name} · ${exam.regulation} · ${exam.subjectName} (${exam.courseCode || "code unspecified"}) · ${exam.branch} · Year ${exam.year}, ${exam.semester == null ? "semester unspecified" : `Semester ${exam.semester}`}`;
             examSelect.append(option);
         }
         if (preferredId && candidates.some(exam => exam.id === preferredId)) {
@@ -149,7 +149,7 @@
     function renderSelectedExam() {
         const exam = openExams.find(item => item.id === examSelect.value);
         examDetails.textContent = exam
-            ? `${exam.subjectName} · ${exam.courseCode || "Course code unspecified"} · ${exam.branch}, Year ${exam.year}, ${exam.semester == null ? "Semester unspecified" : `Semester ${exam.semester}`} · Current paper: ${exam.questionPaperName}`
+            ? `${exam.regulation} · ${exam.subjectName} · ${exam.courseCode || "Course code unspecified"} · ${exam.branch}, Year ${exam.year}, ${exam.semester == null ? "Semester unspecified" : `Semester ${exam.semester}`} · Current paper: ${exam.questionPaperName}`
             : "Choose the exam for this script. Its current question paper is linked automatically when you submit.";
     }
 

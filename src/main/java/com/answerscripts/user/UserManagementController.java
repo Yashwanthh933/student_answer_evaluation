@@ -41,6 +41,7 @@ public class UserManagementController {
                 request.username(),
                 request.displayName(),
                 request.role(),
+                request.branchScope(),
                 request.initialPassword());
     }
 
@@ -58,7 +59,8 @@ public class UserManagementController {
         return ResponseEntity.noContent().build();
     }
 
-    public record CreateUserRequest(String username, String displayName, String role, String initialPassword) {}
+    public record CreateUserRequest(
+            String username, String displayName, String role, String branchScope, String initialPassword) {}
 
     public record EnabledRequest(String username, boolean enabled) {}
 

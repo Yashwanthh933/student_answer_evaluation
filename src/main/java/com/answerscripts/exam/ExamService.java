@@ -6,8 +6,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
+import com.answerscripts.marking.ChoiceRuleService;
+import com.answerscripts.auth.BranchScopeService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,15 +25,21 @@ public class ExamService {
     private final ObjectMapper objectMapper;
     private final Path referenceDataFile;
     private final SubjectCatalogService subjectCatalogService;
+    private final ChoiceRuleService choiceRuleService;
+    private final BranchScopeService branchScopeService;
 
     public ExamService(
             JdbcTemplate jdbcTemplate,
             ObjectMapper objectMapper,
             SubjectCatalogService subjectCatalogService,
+            ChoiceRuleService choiceRuleService,
+            BranchScopeService branchScopeService,
             @Value("${app.exam.reference-data-file:./config/reference-data.json}") String referenceDataFile) {
         this.jdbcTemplate = jdbcTemplate;
         this.objectMapper = objectMapper;
         this.subjectCatalogService = subjectCatalogService;
+        this.choiceRuleService = choiceRuleService;
+        this.branchScopeService = branchScopeService;
         this.referenceDataFile = Path.of(referenceDataFile);
     }
 
@@ -50,35 +59,65 @@ public class ExamService {
         }
     }
 
+    public ReferenceData referenceData(String username) {
+        ReferenceData data = referenceData();
+        String branch = branchScopeService.branchForController(username);
+        return branch == null ? data : new ReferenceData(List.of(branch), data.years(), data.semesters());
+    }
+
+    public ControllerScope controllerScope(String username) {
+        String branch = branchScopeService.branchForController(username);
+        return new ControllerScope(branch != null, branch);
+    }
+
     public List<SubjectCatalogService.SubjectOffering> subjectOfferings(
-            String branch, Integer year, Integer semester) {
-        return subjectCatalogService.options(branch, year, semester);
+            Regulation regulation, String branch, Integer year, Integer semester) {
+        return subjectCatalogService.options(regulation, branch, year, semester);
+    }
+
+    public List<SubjectCatalogService.SubjectOffering> subjectOfferings(
+            String username, Regulation regulation, String branch, Integer year, Integer semester) {
+        String assignedBranch = branchScopeService.branchForController(username);
+        branchScopeService.requireBranch(username, branch);
+        return subjectCatalogService.options(regulation, assignedBranch == null ? branch : assignedBranch, year, semester);
     }
 
     public List<ExamView> listExams() {
-        return jdbcTemplate.query("""
-                SELECT e.id, e.name, e.subject_name, e.subject_mapping_id, e.course_code, e.branch,
+        return listExams(null, null);
+    }
+
+    public List<ExamView> listExams(String username, Integer year) {
+        String branch = username == null ? null : branchScopeService.branchForController(username);
+        List<ExamView> exams = jdbcTemplate.query("""
+                SELECT e.id, e.name, e.exam_type, e.regulation, e.subject_name, e.subject_mapping_id, e.course_code, e.branch,
                        e.year, e.semester, e.exam_date, e.status,
                        creator.username AS created_by_username, e.created_at
                 FROM exams e JOIN users creator ON creator.id = e.created_by
+                WHERE (? IS NULL OR e.branch = ?) AND (? IS NULL OR e.year = ?)
                 ORDER BY e.exam_date DESC, e.name, e.branch, e.year, e.semester, e.created_at DESC
                 """, (rs, row) -> new ExamView(
-                rs.getObject("id", UUID.class), rs.getString("name"), rs.getString("subject_name"),
+                rs.getObject("id", UUID.class), rs.getString("name"), ExamType.valueOf(rs.getString("exam_type")),
+                Regulation.valueOf(rs.getString("regulation")), rs.getString("subject_name"),
                 rs.getString("subject_mapping_id"), rs.getString("course_code"), rs.getString("branch"),
                 rs.getInt("year"), nullableInt(rs, "semester"), rs.getDate("exam_date").toLocalDate().toString(),
                 rs.getString("status"), rs.getString("created_by_username"),
-                rs.getTimestamp("created_at").toInstant().toString()));
+                rs.getTimestamp("created_at").toInstant().toString(), null), branch, branch, year, year);
+        Map<UUID, ChoiceRuleService.ExamMarkingStructure> structures = choiceRuleService.listExamStructures()
+                .stream().collect(java.util.stream.Collectors.toMap(
+                        ChoiceRuleService.ExamMarkingStructure::examId, structure -> structure));
+        return exams.stream().map(exam -> exam.withMarkingStructure(structures.get(exam.id()))).toList();
     }
 
     public List<OpenExamView> listOpenExams() {
         return jdbcTemplate.query("""
-                SELECT e.id, e.name, e.subject_name, e.course_code, e.branch, e.year, e.semester,
+                SELECT e.id, e.name, e.exam_type, e.regulation, e.subject_name, e.course_code, e.branch, e.year, e.semester,
                        e.exam_date, paper.display_filename AS paper_name
                 FROM exams e
                 JOIN question_papers paper ON paper.exam_id = e.id AND paper.replaced = FALSE
                 WHERE e.status = 'OPEN'
                 ORDER BY e.exam_date DESC, e.name, e.subject_name, e.branch, e.year, e.semester
                 """, (rs, row) -> new OpenExamView(rs.getObject("id", UUID.class), rs.getString("name"),
+                ExamType.valueOf(rs.getString("exam_type")), Regulation.valueOf(rs.getString("regulation")),
                 rs.getString("subject_name"), rs.getString("course_code"), rs.getString("branch"),
                 rs.getInt("year"), nullableInt(rs, "semester"), rs.getDate("exam_date").toLocalDate().toString(),
                 rs.getString("paper_name")));
@@ -110,6 +149,10 @@ public class ExamService {
                 "SELECT EXISTS (SELECT 1 FROM exams WHERE id = ?)", Boolean.class, examId));
     }
 
+    public void requireExamAccess(String username, UUID examId) {
+        branchScopeService.requireExamAccess(username, examId);
+    }
+
     public String examName(UUID examId) {
         List<String> names = jdbcTemplate.query(
                 "SELECT name FROM exams WHERE id = ?", (rs, row) -> rs.getString("name"), examId);
@@ -119,37 +162,43 @@ public class ExamService {
 
     @Transactional
     public ExamView create(String username, ExamRequest request) {
-        ExamFields fields = validate(request);
+        String branchScope = branchScopeService.branchForController(username);
+        ExamFields fields = validate(request, null, branchScope);
         UUID creatorId = userId(username);
         UUID id = UUID.randomUUID();
         jdbcTemplate.update("""
-                INSERT INTO exams (id, name, subject_name, subject_mapping_id, course_code, branch, year,
-                                   semester, exam_date, status, created_by)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """, id, fields.name(), fields.subjectName(), fields.subjectMappingId(), fields.courseCode(),
+                INSERT INTO exams (id, name, exam_type, regulation, subject_name, subject_mapping_id, course_code,
+                                   branch, year, semester, exam_date, status, created_by)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, id, fields.name(), fields.examType().name(), fields.regulation().name(),
+                fields.subjectName(), fields.subjectMappingId(), fields.courseCode(),
                 fields.branch(), fields.year(), fields.semester(), Date.valueOf(fields.examDate()),
                 fields.status(), creatorId);
         return find(id);
     }
 
     @Transactional
-    public ExamView update(UUID id, ExamRequest request) {
+    public ExamView update(String username, UUID id, ExamRequest request) {
+        branchScopeService.requireExamAccess(username, id);
         ExamView existing = find(id);
+        String branchScope = branchScopeService.branchForController(username);
         ExamFields fields;
         if (request.subjectMappingId() == null || request.subjectMappingId().isBlank()) {
             if (existing.subjectMappingId() != null) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                         "Choose a catalog subject mapping before saving this exam.");
             }
-            fields = validateLegacyUpdate(request, existing);
+            fields = validateLegacyUpdate(request, existing, branchScope);
         } else {
-            fields = validate(request);
+            fields = validate(request, existing, branchScope);
         }
         jdbcTemplate.update("""
-                UPDATE exams SET name = ?, subject_name = ?, subject_mapping_id = ?, course_code = ?,
-                                 branch = ?, year = ?, semester = ?, exam_date = ?, status = ?
+                UPDATE exams SET name = ?, exam_type = ?, regulation = ?, subject_name = ?,
+                                 subject_mapping_id = ?, course_code = ?, branch = ?, year = ?,
+                                 semester = ?, exam_date = ?, status = ?
                 WHERE id = ?
-                """, fields.name(), fields.subjectName(), fields.subjectMappingId(), fields.courseCode(),
+                """, fields.name(), fields.examType().name(), fields.regulation().name(),
+                fields.subjectName(), fields.subjectMappingId(), fields.courseCode(),
                 fields.branch(), fields.year(), fields.semester(), Date.valueOf(fields.examDate()),
                 fields.status(), id);
         return find(id);
@@ -157,24 +206,41 @@ public class ExamService {
 
     private ExamView find(UUID id) {
         List<ExamView> found = jdbcTemplate.query("""
-                SELECT e.id, e.name, e.subject_name, e.subject_mapping_id, e.course_code, e.branch,
+                SELECT e.id, e.name, e.exam_type, e.regulation, e.subject_name, e.subject_mapping_id, e.course_code, e.branch,
                        e.year, e.semester, e.exam_date, e.status,
                        creator.username AS created_by_username, e.created_at
                 FROM exams e JOIN users creator ON creator.id = e.created_by WHERE e.id = ?
                 """, (rs, row) -> new ExamView(
-                rs.getObject("id", UUID.class), rs.getString("name"), rs.getString("subject_name"),
+                rs.getObject("id", UUID.class), rs.getString("name"), ExamType.valueOf(rs.getString("exam_type")),
+                Regulation.valueOf(rs.getString("regulation")), rs.getString("subject_name"),
                 rs.getString("subject_mapping_id"), rs.getString("course_code"), rs.getString("branch"),
                 rs.getInt("year"), nullableInt(rs, "semester"), rs.getDate("exam_date").toLocalDate().toString(),
                 rs.getString("status"), rs.getString("created_by_username"),
-                rs.getTimestamp("created_at").toInstant().toString()), id);
+                rs.getTimestamp("created_at").toInstant().toString(), null), id);
         if (found.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exam not found.");
-        return found.get(0);
+        return found.getFirst().withMarkingStructure(choiceRuleService.examStructure(id));
     }
 
-    private ExamFields validate(ExamRequest request) {
+    private ExamFields validate(ExamRequest request, ExamView existing, String branchScope) {
         if (request == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Exam details are required.");
-        String name = required(request.name(), "Exam name", 200);
-        String branch = required(request.branch(), "Branch", 80);
+        ExamType examType = request.examType();
+        if (examType == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose an examination type.");
+        }
+        if (examType == ExamType.LEGACY && (existing == null || existing.examType() != ExamType.LEGACY)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose one of the available examination types.");
+        }
+        Regulation regulation = request.regulation() == null && existing != null
+                ? existing.regulation() : request.regulation();
+        if (regulation == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose a regulation.");
+        }
+        String requestedBranch = required(request.branch(), "Branch", 80);
+        if (branchScope != null && !branchScope.equalsIgnoreCase(requestedBranch)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "This account can manage only its assigned branch.");
+        }
+        String branch = branchScope == null ? requestedBranch : branchScope;
         ReferenceData references = referenceData();
         if (!references.branches().contains(branch)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose a branch from the reference list.");
@@ -186,15 +252,26 @@ public class ExamService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose a semester from the reference list.");
         }
         SubjectCatalogService.SubjectOffering offering = subjectCatalogService.require(
-                request.subjectMappingId(), branch, request.year(), request.semester());
-        return new ExamFields(name, offering.subjectName(), offering.id(), offering.courseCode(),
+                request.subjectMappingId(), regulation, branch, request.year(), request.semester());
+        String name = examType == ExamType.LEGACY ? existing.name() : examType.displayName();
+        return new ExamFields(name, examType, regulation, offering.subjectName(), offering.id(), offering.courseCode(),
                 branch, request.year(), request.semester(), requiredDate(request.examDate()),
                 validStatus(request.status()));
     }
 
-    private ExamFields validateLegacyUpdate(ExamRequest request, ExamView existing) {
+    private ExamFields validateLegacyUpdate(ExamRequest request, ExamView existing, String branchScope) {
         if (request == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Exam details are required.");
-        return new ExamFields(required(request.name(), "Exam name", 200), existing.subjectName(), null,
+        ExamType examType = request.examType() == null ? existing.examType() : request.examType();
+        if (examType == ExamType.LEGACY) {
+            examType = existing.examType();
+        }
+        String name = examType == ExamType.LEGACY ? existing.name() : examType.displayName();
+        Regulation regulation = request.regulation() == null ? existing.regulation() : request.regulation();
+        if (branchScope != null && !branchScope.equalsIgnoreCase(existing.branch())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "This account can manage only its assigned branch.");
+        }
+        return new ExamFields(name, examType, regulation, existing.subjectName(), null,
                 existing.courseCode(), existing.branch(), existing.year(), existing.semester(),
                 requiredDate(request.examDate()), validStatus(request.status()));
     }
@@ -242,17 +319,29 @@ public class ExamService {
 
     public record ReferenceData(List<String> branches, List<Integer> years, List<Integer> semesters) {}
 
-    public record OpenExamView(UUID id, String name, String subjectName, String courseCode,
+    public record ControllerScope(boolean branchScoped, String branch) {}
+
+    public record OpenExamView(UUID id, String name, ExamType examType, Regulation regulation,
+                               String subjectName, String courseCode,
                                String branch, int year, Integer semester, String examDate,
                                String questionPaperName) {}
 
-    public record ExamRequest(String name, String subjectName, String subjectMappingId, String courseCode,
-                              String branch, Integer year, Integer semester, String examDate, String status) {}
+    public record ExamRequest(ExamType examType, Regulation regulation, String subjectName,
+                              String subjectMappingId, String courseCode, String branch,
+                              Integer year, Integer semester, String examDate, String status) {}
 
-    public record ExamView(UUID id, String name, String subjectName, String subjectMappingId, String courseCode,
+    public record ExamView(UUID id, String name, ExamType examType, Regulation regulation,
+                           String subjectName, String subjectMappingId, String courseCode,
                            String branch, int year, Integer semester, String examDate, String status,
-                           String createdByUsername, String createdAt) {}
+                           String createdByUsername, String createdAt,
+                           ChoiceRuleService.ExamMarkingStructure markingStructure) {
+        public ExamView withMarkingStructure(ChoiceRuleService.ExamMarkingStructure structure) {
+            return new ExamView(id, name, examType, regulation, subjectName, subjectMappingId, courseCode, branch, year,
+                    semester, examDate, status, createdByUsername, createdAt, structure);
+        }
+    }
 
-    private record ExamFields(String name, String subjectName, String subjectMappingId, String courseCode,
+    private record ExamFields(String name, ExamType examType, Regulation regulation,
+                              String subjectName, String subjectMappingId, String courseCode,
                               String branch, int year, Integer semester, String examDate, String status) {}
 }

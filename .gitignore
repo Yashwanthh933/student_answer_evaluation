@@ -1,6 +1,17 @@
 target/
 storage/
 docs/
+!docs/
+docs/*
+!docs/checks/
+docs/checks/*
+!docs/checks/phase-39.md
+!docs/checks/phase-38.md
+!docs/checks/phase-40.md
+!docs/checks/phase-41.md
+!docs/checks/phase-43.md
+!docs/checks/phase-44.md
+!docs/UNVERIFIED.md
 .idea/
 .DS_Store
 AGENTS.md
@@ -16,3 +27,6 @@ module-5.md
 
 module-6.md
 module-7.md
+module-8.md
+module-9.md
+

@@ -50,6 +50,7 @@ public class MarkingService {
     private final QuestionPaperUploadService questionPaperUploadService;
     private final ModelRequestService modelRequestService;
     private final RubricService rubricService;
+    private final ChoiceRuleService choiceRuleService;
     private final ObjectMapper objectMapper;
     private final Path instructionsFile;
     private final Path rubricInstructionsFile;
@@ -60,6 +61,7 @@ public class MarkingService {
             QuestionPaperUploadService questionPaperUploadService,
             ModelRequestService modelRequestService,
             RubricService rubricService,
+            ChoiceRuleService choiceRuleService,
             ObjectMapper objectMapper,
             @Value("${app.marking.instructions-file}") String instructionsFile,
             @Value("${app.rubric-marking.instructions-file}") String rubricInstructionsFile) {
@@ -68,6 +70,7 @@ public class MarkingService {
         this.questionPaperUploadService = questionPaperUploadService;
         this.modelRequestService = modelRequestService;
         this.rubricService = rubricService;
+        this.choiceRuleService = choiceRuleService;
         this.objectMapper = objectMapper;
         this.instructionsFile = Path.of(instructionsFile);
         this.rubricInstructionsFile = Path.of(rubricInstructionsFile);
@@ -303,6 +306,16 @@ public class MarkingService {
         return findRun(submissionId, runId);
     }
 
+    public List<Answer> answersForRun(UUID submissionId, UUID runId) {
+        List<UUID> readingRuns = jdbcTemplate.query("""
+                SELECT reading_run_id FROM marking_runs WHERE submission_id = ? AND id = ?
+                """, (rs, row) -> rs.getObject("reading_run_id", UUID.class), submissionId, runId);
+        if (readingRuns.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Saved marking run not found.");
+        }
+        return transcriptionService.getRun(submissionId, readingRuns.getFirst()).answers();
+    }
+
     private List<byte[]> renderQuestionPaper(byte[] pdfBytes) throws IOException {
         List<byte[]> pages = new ArrayList<>();
         try (PDDocument document = Loader.loadPDF(pdfBytes)) {
@@ -438,37 +451,35 @@ public class MarkingService {
     }
 
     private MarkingRunView findRun(UUID submissionId, UUID runId) {
-        List<MarkingRunView> runs = jdbcTemplate.query(
-                "SELECT id, provider, model_name, started_at, succeeded, run_type, rubric_text, "
-                        + "parsed_marks::text AS parsed_marks_json, unassigned::text AS unassigned_json, error_message "
-                        + "FROM marking_runs "
-                        + "WHERE submission_id = ? AND id = ?",
-                (resultSet, rowNumber) -> {
-                    List<MarkRow> marks = readMarks(resultSet.getString("parsed_marks_json"));
-                    List<String> unassigned = readUnassigned(resultSet.getString("unassigned_json"));
-                    String runType = resultSet.getString("run_type");
-                    String rubricText = resultSet.getString("rubric_text");
-                    return new MarkingRunView(
-                            resultSet.getObject("id", UUID.class),
-                            resultSet.getString("provider"),
-                            resultSet.getString("model_name"),
-                            resultSet.getTimestamp("started_at").toInstant().toString(),
-                            resultSet.getBoolean("succeeded"),
-                            marks,
-                            unassigned,
-                            runType,
-                            rubricText,
-                            questionsWithoutRubric(runType, rubricText, marks),
-                            marks.stream().map(MarkRow::marksAwarded)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add),
-                            resultSet.getString("error_message"));
-                },
-                submissionId,
-                runId);
+        List<MarkingRunRecord> runs = jdbcTemplate.query("""
+                SELECT run.id, run.provider, run.model_name, run.started_at, run.succeeded,
+                       run.run_type, run.rubric_text, run.reading_run_id,
+                       run.parsed_marks::text AS parsed_marks_json,
+                       run.unassigned::text AS unassigned_json, run.error_message, submission.exam_id
+                FROM marking_runs run
+                JOIN answer_submissions submission ON submission.id = run.submission_id
+                WHERE run.submission_id = ? AND run.id = ?
+                """, (rs, row) -> new MarkingRunRecord(
+                rs.getObject("id", UUID.class), rs.getString("provider"), rs.getString("model_name"),
+                rs.getTimestamp("started_at").toInstant().toString(), rs.getBoolean("succeeded"),
+                rs.getString("run_type"), rs.getString("rubric_text"),
+                rs.getObject("reading_run_id", UUID.class), rs.getString("parsed_marks_json"),
+                rs.getString("unassigned_json"), rs.getString("error_message"),
+                rs.getObject("exam_id", UUID.class)), submissionId, runId);
         if (runs.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Saved marking run not found.");
         }
-        return runs.get(0);
+        MarkingRunRecord run = runs.getFirst();
+        List<MarkRow> marks = readMarks(run.parsedMarksJson());
+        List<String> unassigned = readUnassigned(run.unassignedJson());
+        List<Answer> answers = run.readingRunId() == null
+                ? List.of() : transcriptionService.getRun(submissionId, run.readingRunId()).answers();
+        ChoiceRuleService.MarkingTotal total = choiceRuleService.summarize(
+                run.examId(), run.runType(), run.rubricText(), marks, answers);
+        return new MarkingRunView(run.id(), run.provider(), run.modelName(), run.startedAt(), run.succeeded(),
+                marks, unassigned, run.runType(), run.rubricText(),
+                questionsWithoutRubric(run.runType(), run.rubricText(), marks),
+                total.awarded(), total.maximum(), total.items(), run.errorMessage());
     }
 
     private List<String> questionsWithoutRubric(String runType, String rubricText, List<MarkRow> marks) {
@@ -585,10 +596,16 @@ public class MarkingService {
             String rubricText,
             List<String> questionsWithoutRubric,
             BigDecimal totalAwarded,
+            BigDecimal totalMaximum,
+            List<ChoiceRuleService.ScoredItem> scoredItems,
             String errorMessage) {}
 
     private record ParsedMarks(List<MarkRow> marks, List<String> unassigned) {}
     private record RubricSnapshot(String text) {}
+    private record MarkingRunRecord(
+            UUID id, String provider, String modelName, String startedAt, boolean succeeded,
+            String runType, String rubricText, UUID readingRunId, String parsedMarksJson,
+            String unassignedJson, String errorMessage, UUID examId) {}
 
     private static class InvalidModelReplyException extends RuntimeException {
         InvalidModelReplyException(String message) {

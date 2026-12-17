@@ -1,7 +1,7 @@
 {
-  "roll_number": "Reg No",
-  "branch": "Branch",
-  "year": "Year",
-  "section": "Section",
+  "roll_number": "Roll Number",
+  "branch": "branch",
+  "year": "year",
+  "section": "section",
   "name": "Student Name"
 }

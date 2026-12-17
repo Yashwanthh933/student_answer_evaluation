@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
+import com.answerscripts.processing.ProcessingJobType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +22,17 @@ public class SubmissionBrowseService {
     public List<SubmissionListItem> list(
             String scannerUsername, UUID examId, String subject, String branch, Integer year, Integer semester,
             String section, String rollNumberPrefix, String identityStatus) {
+        return list(scannerUsername, examId, subject, branch, year, semester, section, rollNumberPrefix,
+                identityStatus, null, 0);
+    }
+
+    public List<SubmissionListItem> list(
+            String scannerUsername, UUID examId, String subject, String branch, Integer year, Integer semester,
+            String section, String rollNumberPrefix, String identityStatus, Integer limit, long offset) {
+        if (limit != null && (limit < 1 || offset < 0)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST, "Submission page is invalid.");
+        }
         String normalizedPrefix = rollNumberPrefix == null
                 ? "" : rollNumberPrefix.replaceAll("\\s+", "").toUpperCase(Locale.ROOT);
         if (normalizedPrefix.length() > 120) {
@@ -60,7 +72,8 @@ public class SubmissionBrowseService {
                                THEN 'WAITING_FOR_RUBRIC'
                            ELSE latest_job.status
                        END AS processing_state,
-                       latest_job.failure_reason AS processing_failure_reason
+                       latest_job.failure_reason AS processing_failure_reason,
+                       latest_job.job_type AS processing_job_type
                 FROM answer_submissions s
                 JOIN exams e ON e.id = s.exam_id
                 JOIN users scanner ON scanner.id = s.scanner_user_id
@@ -108,6 +121,11 @@ public class SubmissionBrowseService {
         sql.append(" GROUP BY s.id, e.id, scanner.id, student.id, latest_mark.provider, latest_mark.model_name, "
                 + "latest_mark.succeeded, latest_job.id, latest_job.job_type, latest_job.status, "
                 + "latest_job.failure_reason ORDER BY s.created_at DESC, s.id DESC");
+        if (limit != null) {
+            sql.append(" LIMIT ? OFFSET ?");
+            parameters.add(limit);
+            parameters.add(offset);
+        }
 
         return jdbcTemplate.query(sql.toString(), (resultSet, rowNumber) -> new SubmissionListItem(
                 resultSet.getObject("submission_id", UUID.class),
@@ -135,7 +153,9 @@ public class SubmissionBrowseService {
                 SubmissionProcessingStage.valueOf(resultSet.getString("processing_stage")),
                 resultSet.getString("processing_state") == null ? null
                         : SubmissionProcessingState.valueOf(resultSet.getString("processing_state")),
-                resultSet.getString("processing_failure_reason")), parameters.toArray());
+                resultSet.getString("processing_failure_reason"),
+                resultSet.getString("processing_job_type") == null ? null
+                        : ProcessingJobType.valueOf(resultSet.getString("processing_job_type"))), parameters.toArray());
     }
 
     public FilterOptions filterOptions(String scannerUsername) {
@@ -276,7 +296,7 @@ public class SubmissionBrowseService {
             boolean branchYearMismatch, boolean duplicateForExam,
             String evaluatorProvider, String evaluatorModel, Boolean evaluatorSucceeded,
             SubmissionProcessingStage processingStage, SubmissionProcessingState processingState,
-            String processingFailureReason) {
+            String processingFailureReason, ProcessingJobType processingJobType) {
         public ScannerSubmissionListItem forScanner() {
             return new ScannerSubmissionListItem(submissionId, examId, examName, subjectName, branch,
                     year, semester, questionPaperName, scannerName, pageCount, submittedAt, status,

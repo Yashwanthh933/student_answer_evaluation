@@ -53,7 +53,7 @@ class SubmissionProcessingVisibilityTest {
                 "paper.pdf", "Scanner", "scanner-a", 2, Instant.now(), "IDENTIFIED",
                 "R25CS001", "CSE", 1, "A", false, false,
                 "provider", "model", false, SubmissionProcessingStage.READ,
-                SubmissionProcessingState.FAILED, "Plain failure reason");
+                SubmissionProcessingState.FAILED, "Plain failure reason", null);
         when(browseService.list(null, null, null, null, null, null, null, null, null))
                 .thenReturn(List.of(item));
         when(browseService.list("scanner-a", null, null, null, null, null, null, null, null))

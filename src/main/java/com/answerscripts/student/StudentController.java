@@ -1,8 +1,8 @@
 package com.answerscripts.student;
 
-import java.security.Principal;
 import java.util.List;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,17 +21,19 @@ class StudentController {
     }
 
     @GetMapping
-    StudentService.StudentListView students(@RequestParam(required = false) String search) {
-        return studentService.listStudents(search);
+    StudentService.StudentListView students(
+            @RequestParam(required = false) String search, Authentication authentication) {
+        return studentService.listStudents(authentication.getName(), search);
     }
 
     @GetMapping("/imports")
-    List<StudentService.StudentImportView> imports() {
-        return studentService.listImports();
+    List<StudentService.StudentImportView> imports(Authentication authentication) {
+        return studentService.listImports(authentication.getName());
     }
 
     @PostMapping(path = "/imports", consumes = "multipart/form-data")
-    StudentService.StudentImportView importStudents(Principal principal, @RequestParam("file") MultipartFile file) {
-        return studentService.importCsv(principal.getName(), file);
+    StudentService.StudentImportView importStudents(
+            Authentication authentication, @RequestParam("file") MultipartFile file) {
+        return studentService.importCsv(authentication.getName(), file);
     }
 }

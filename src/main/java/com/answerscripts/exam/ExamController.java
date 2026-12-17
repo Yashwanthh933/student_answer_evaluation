@@ -25,21 +25,29 @@ public class ExamController {
     }
 
     @GetMapping("/reference-data")
-    ExamService.ReferenceData referenceData() {
-        return examService.referenceData();
+    ExamService.ReferenceData referenceData(Authentication authentication) {
+        return examService.referenceData(authentication.getName());
+    }
+
+    @GetMapping("/controller-scope")
+    ExamService.ControllerScope controllerScope(Authentication authentication) {
+        return examService.controllerScope(authentication.getName());
     }
 
     @GetMapping("/subject-offerings")
     List<SubjectCatalogService.SubjectOffering> subjectOfferings(
+            @RequestParam(required = false) Regulation regulation,
             @RequestParam(required = false) String branch,
             @RequestParam(required = false) Integer year,
-            @RequestParam(required = false) Integer semester) {
-        return examService.subjectOfferings(branch, year, semester);
+            @RequestParam(required = false) Integer semester,
+            Authentication authentication) {
+        return examService.subjectOfferings(authentication.getName(), regulation, branch, year, semester);
     }
 
     @GetMapping
-    List<ExamService.ExamView> list() {
-        return examService.listExams();
+    List<ExamService.ExamView> list(
+            @RequestParam(required = false) Integer year, Authentication authentication) {
+        return examService.listExams(authentication.getName(), year);
     }
 
     @PostMapping
@@ -49,7 +57,8 @@ public class ExamController {
     }
 
     @PutMapping("/{id}")
-    ExamService.ExamView update(@PathVariable UUID id, @RequestBody ExamService.ExamRequest request) {
-        return examService.update(id, request);
+    ExamService.ExamView update(
+            Authentication authentication, @PathVariable UUID id, @RequestBody ExamService.ExamRequest request) {
+        return examService.update(authentication.getName(), id, request);
     }
 }

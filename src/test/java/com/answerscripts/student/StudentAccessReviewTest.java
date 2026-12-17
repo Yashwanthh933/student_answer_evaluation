@@ -69,8 +69,8 @@ class StudentAccessReviewTest {
                     .andExpect(status().isForbidden());
         }
 
-        when(studentService.listStudents(null)).thenReturn(new StudentService.StudentListView(0, List.of()));
-        when(studentService.listImports()).thenReturn(List.of());
+        when(studentService.listStudents("controller", null)).thenReturn(new StudentService.StudentListView(0, List.of()));
+        when(studentService.listImports("controller")).thenReturn(List.of());
         when(studentService.importCsv(eq("controller"), any())).thenReturn(emptyImport());
         mockMvc.perform(get("/api/students").with(user("controller").roles("EXAM_CONTROLLER")))
                 .andExpect(status().isOk());

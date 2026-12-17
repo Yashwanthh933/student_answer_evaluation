@@ -16,8 +16,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import com.answerscripts.csv.CsvParser;
+import com.answerscripts.csv.CsvParser.CsvRow;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
+import com.answerscripts.auth.BranchScopeService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -34,20 +37,24 @@ public class StudentService {
     private final ObjectMapper objectMapper;
     private final Path columnsFile;
     private final Path referenceDataFile;
+    private final BranchScopeService branchScopeService;
 
     public StudentService(
             JdbcTemplate jdbcTemplate,
             ObjectMapper objectMapper,
+            BranchScopeService branchScopeService,
             @Value("${app.student-list.columns-file:./config/student-list-columns.json}") String columnsFile,
             @Value("${app.exam.reference-data-file:./config/reference-data.json}") String referenceDataFile) {
         this.jdbcTemplate = jdbcTemplate;
         this.objectMapper = objectMapper;
+        this.branchScopeService = branchScopeService;
         this.columnsFile = Path.of(columnsFile);
         this.referenceDataFile = Path.of(referenceDataFile);
     }
 
     @Transactional
     public synchronized StudentImportView importCsv(String username, MultipartFile file) {
+        String branchScope = branchScopeService.branchForController(username);
         if (file == null || file.isEmpty()) throw badRequest("Choose a non-empty CSV file.");
         if (file.getSize() > MAX_FILE_BYTES) throw badRequest("The CSV file must be 15 MB or smaller.");
         String sourceFilename = displayFilename(file.getOriginalFilename());
@@ -56,9 +63,9 @@ public class StudentService {
         }
 
         String csv = decodeUtf8(file);
-        List<StudentCsvParser.CsvRow> rows;
+        List<CsvRow> rows;
         try {
-            rows = StudentCsvParser.parse(csv);
+            rows = CsvParser.parse(csv);
         } catch (IllegalArgumentException exception) {
             throw badRequest(exception.getMessage());
         }
@@ -75,11 +82,11 @@ public class StudentService {
         requireDistinctIndexes(rollIndex, branchIndex, yearIndex, sectionIndex, nameIndex);
 
         Map<String, String> branches = configuredBranches();
-        List<StudentCsvParser.CsvRow> dataRows = rows.subList(1, rows.size());
+        List<CsvRow> dataRows = rows.subList(1, rows.size());
         Map<String, Integer> rollCounts = rollNumberCounts(dataRows, rollIndex);
         MutableResult result = new MutableResult();
 
-        for (StudentCsvParser.CsvRow row : dataRows) {
+        for (CsvRow row : dataRows) {
             if (isBlankRow(row.values())) continue;
             String rollNumber = normalizeRollNumber(valueAt(row, rollIndex));
             if (rollNumber.isEmpty()) {
@@ -92,7 +99,8 @@ public class StudentService {
             }
             StudentData student;
             try {
-                student = parseStudent(row, rollNumber, branchIndex, yearIndex, sectionIndex, nameIndex, branches);
+                student = parseStudent(row, rollNumber, branchIndex, yearIndex, sectionIndex, nameIndex,
+                        branches, branchScope);
             } catch (IllegalArgumentException exception) {
                 result.reject(row.lineNumber(), exception.getMessage(), rollNumber);
                 continue;
@@ -106,46 +114,60 @@ public class StudentService {
         try {
             jdbcTemplate.update("""
                     INSERT INTO student_imports
-                        (id, uploaded_by, source_filename, added_count, updated_count, unchanged_count,
+                        (id, uploaded_by, source_filename, branch_scope, added_count, updated_count, unchanged_count,
                          rejected_count, result_json)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?::jsonb)
-                    """, importId, importerId, sourceFilename, importResult.addedCount(),
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb)
+                    """, importId, importerId, sourceFilename, branchScope, importResult.addedCount(),
                     importResult.updatedCount(), importResult.unchangedCount(), importResult.rejectedCount(),
                     objectMapper.writeValueAsString(importResult));
         } catch (Exception exception) {
             throw new IllegalStateException("Could not save the student import summary.", exception);
         }
-        return findImport(importId);
+        return findImport(importId, branchScope);
     }
 
-    public StudentListView listStudents(String search) {
-        long totalCount = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM students", Long.class);
+    public StudentListView listStudents(String username, String search) {
+        String branchScope = branchScopeService.branchForController(username);
+        long totalCount = branchScope == null
+                ? jdbcTemplate.queryForObject("SELECT COUNT(*) FROM students", Long.class)
+                : jdbcTemplate.queryForObject("SELECT COUNT(*) FROM students WHERE branch = ?", Long.class, branchScope);
         String normalizedSearch = search == null ? "" : normalizeRollNumber(search);
         List<StudentView> students;
         if (normalizedSearch.isEmpty()) {
-            students = queryStudents("SELECT id, roll_number, name, branch, year_of_study, section, created_at, updated_at "
-                    + "FROM students ORDER BY roll_number");
+            students = branchScope == null
+                    ? queryStudents("SELECT id, roll_number, name, branch, year_of_study, section, created_at, updated_at "
+                            + "FROM students ORDER BY roll_number")
+                    : jdbcTemplate.query("SELECT id, roll_number, name, branch, year_of_study, section, created_at, updated_at "
+                                    + "FROM students WHERE branch = ? ORDER BY roll_number",
+                            (rs, row) -> studentView(rs), branchScope);
         } else {
-            students = jdbcTemplate.query("""
+            students = branchScope == null ? jdbcTemplate.query("""
                     SELECT id, roll_number, name, branch, year_of_study, section, created_at, updated_at
                     FROM students WHERE POSITION(? IN roll_number) > 0
                     ORDER BY roll_number
-                    """, (rs, row) -> studentView(rs), normalizedSearch);
+                    """, (rs, row) -> studentView(rs), normalizedSearch)
+                    : jdbcTemplate.query("""
+                    SELECT id, roll_number, name, branch, year_of_study, section, created_at, updated_at
+                    FROM students WHERE branch = ? AND POSITION(? IN roll_number) > 0
+                    ORDER BY roll_number
+                    """, (rs, row) -> studentView(rs), branchScope, normalizedSearch);
         }
         return new StudentListView(totalCount, students);
     }
 
-    public List<StudentImportView> listImports() {
+    public List<StudentImportView> listImports(String username) {
+        String branchScope = branchScopeService.branchForController(username);
         return jdbcTemplate.query("""
                 SELECT i.id, i.source_filename, i.uploaded_at, uploader.username AS uploaded_by,
                        i.result_json::text AS result_json
                 FROM student_imports i
                 JOIN users uploader ON uploader.id = i.uploaded_by
+                WHERE (? IS NULL OR i.branch_scope = ?)
                 ORDER BY i.uploaded_at DESC, i.id DESC
                 """, (rs, row) -> new StudentImportView(
                 rs.getObject("id", UUID.class), rs.getString("uploaded_by"),
                 rs.getTimestamp("uploaded_at").toInstant().toString(), rs.getString("source_filename"),
-                readResult(rs.getString("result_json"))));
+                readResult(rs.getString("result_json"))), branchScope, branchScope);
     }
 
     private void saveStudent(int lineNumber, StudentData student, MutableResult result) {
@@ -183,18 +205,22 @@ public class StudentService {
     }
 
     private StudentData parseStudent(
-            StudentCsvParser.CsvRow row,
+            CsvRow row,
             String rollNumber,
             int branchIndex,
             int yearIndex,
             int sectionIndex,
             int nameIndex,
-            Map<String, String> branches) {
+            Map<String, String> branches,
+            String branchScope) {
         if (rollNumber.length() > 120) throw new IllegalArgumentException("Roll number is longer than 120 characters.");
         String branchInput = valueAt(row, branchIndex).trim();
         if (branchInput.isEmpty()) throw new IllegalArgumentException("Branch is required.");
         String branch = branches.get(branchInput.toUpperCase(Locale.ROOT));
         if (branch == null) throw new IllegalArgumentException("Branch is not in config/reference-data.json.");
+        if (branchScope != null && !branchScope.equalsIgnoreCase(branch)) {
+            throw new IllegalArgumentException("Branch must match the signed-in controller's assigned branch.");
+        }
 
         String yearInput = valueAt(row, yearIndex).trim();
         Integer year = yearInput.isEmpty() ? null : parseYear(yearInput);
@@ -245,16 +271,16 @@ public class StudentService {
         }
     }
 
-    private StudentImportView findImport(UUID importId) {
+    private StudentImportView findImport(UUID importId, String branchScope) {
         return jdbcTemplate.queryForObject("""
                 SELECT i.id, i.source_filename, i.uploaded_at, uploader.username AS uploaded_by,
                        i.result_json::text AS result_json
                 FROM student_imports i JOIN users uploader ON uploader.id = i.uploaded_by
-                WHERE i.id = ?
+                WHERE i.id = ? AND (? IS NULL OR i.branch_scope = ?)
                 """, (rs, row) -> new StudentImportView(
                 rs.getObject("id", UUID.class), rs.getString("uploaded_by"),
                 rs.getTimestamp("uploaded_at").toInstant().toString(), rs.getString("source_filename"),
-                readResult(rs.getString("result_json"))), importId);
+                readResult(rs.getString("result_json"))), importId, branchScope, branchScope);
     }
 
     private StudentImportResult readResult(String json) {
@@ -327,9 +353,9 @@ public class StudentService {
         return indexes;
     }
 
-    private static Map<String, Integer> rollNumberCounts(List<StudentCsvParser.CsvRow> rows, int rollIndex) {
+    private static Map<String, Integer> rollNumberCounts(List<CsvRow> rows, int rollIndex) {
         Map<String, Integer> counts = new HashMap<>();
-        for (StudentCsvParser.CsvRow row : rows) {
+        for (CsvRow row : rows) {
             if (isBlankRow(row.values())) continue;
             String rollNumber = normalizeRollNumber(valueAt(row, rollIndex));
             if (!rollNumber.isEmpty()) counts.merge(rollNumber, 1, Integer::sum);
@@ -341,7 +367,7 @@ public class StudentService {
         return values.stream().allMatch(value -> value == null || value.isBlank());
     }
 
-    private static String valueAt(StudentCsvParser.CsvRow row, int index) {
+    private static String valueAt(CsvRow row, int index) {
         return index < 0 || index >= row.values().size() ? "" : row.values().get(index);
     }
 

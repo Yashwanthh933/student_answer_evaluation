@@ -73,8 +73,15 @@
                 <select id="role" name="role" required>
                     <option value="SUPER_ADMIN">Super Admin</option>
                     <option value="EXAM_CONTROLLER">Exam Controller</option>
+                    <option value="BRANCH_EXAM_CONTROLLER">Branch Examination Controller</option>
+                    <option value="FACULTY">Faculty</option>
                     <option value="SCANNER" selected>Scanner</option>
                 </select>
+            </div>
+            <div id="branch-field" hidden>
+                <label for="branch-scope">Assigned branch</label>
+                <input id="branch-scope" name="branchScope" maxlength="80" placeholder="For example, CSE">
+                <small>Use a branch listed in config/reference-data.json.</small>
             </div>
             <div>
                 <label for="initial-password">Initial password</label>
@@ -103,6 +110,16 @@
     const userList = document.querySelector("#user-list");
     const activityStatus = document.querySelector("#activity-status");
     const activityList = document.querySelector("#activity-list");
+    const branchField = document.querySelector("#branch-field");
+    const branchInput = document.querySelector("#branch-scope");
+    const roleSelect = document.querySelector("#role");
+
+    roleSelect.addEventListener("change", () => {
+        const needsBranch = roleSelect.value === "BRANCH_EXAM_CONTROLLER";
+        branchField.hidden = !needsBranch;
+        branchInput.required = needsBranch;
+        if (!needsBranch) branchInput.value = "";
+    });
 
     function addText(parent, tag, text, className) {
         const element = document.createElement(tag);
@@ -150,7 +167,7 @@
         const table = document.createElement("table");
         const head = document.createElement("thead");
         const headerRow = document.createElement("tr");
-        for (const title of ["Username", "Display name", "Role", "Enabled", "Last login", "Created by", "Actions"]) {
+        for (const title of ["Username", "Display name", "Role", "Branch scope", "Enabled", "Last login", "Created by", "Actions"]) {
             addText(headerRow, "th", title);
         }
         head.append(headerRow);
@@ -160,6 +177,7 @@
             addText(row, "td", user.username);
             addText(row, "td", user.displayName);
             addText(row, "td", user.role.replaceAll("_", " "));
+            addText(row, "td", user.branchScope || "—");
             addText(row, "td", user.enabled ? "Yes" : "No");
             addText(row, "td", displayTime(user.lastLoginAt));
             addText(row, "td", user.createdByUsername || "Development bootstrap");
@@ -264,6 +282,7 @@
                 username: form.get("username"),
                 displayName: form.get("displayName"),
                 role: form.get("role"),
+                branchScope: form.get("branchScope"),
                 initialPassword: form.get("initialPassword")
             });
             createForm.reset();

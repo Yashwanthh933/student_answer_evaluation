@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roll call — Answer Script App</title>
+    <style>
+        :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212b; background: #f3f6f8; }
+        body { margin: 0; padding: 1.5rem 1rem; }
+        main { width: min(76rem, 100% - 2rem); margin: 0 auto; }
+        header, section { margin-bottom: 1rem; padding: 1.5rem; border: 1px solid #dbe3e8; border-radius: 1rem; background: #fff; box-shadow: 0 1rem 3rem #17212b0a; }
+        h1 { margin: .4rem 0; font-size: 1.8rem; } h2 { margin: 0 0 .75rem; font-size: 1.2rem; }
+        p, small { color: #526575; line-height: 1.5; } a { color: #1459a6; } nav { margin-top: 1rem; }
+        label { display: grid; gap: .35rem; max-width: 42rem; font-weight: 650; }
+        select { padding: .6rem; font: inherit; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .65rem; margin-top: 1rem; }
+        .metric { padding: .75rem; border: 1px solid #dbe3e8; border-radius: .5rem; }
+        .metric span { display: block; color: #526575; font-size: .9rem; }
+        .metric strong { display: block; margin-top: .25rem; font-size: 1.4rem; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: .65rem; border-top: 1px solid #dbe3e8; vertical-align: top; }
+        th { color: #526575; font-size: .85rem; }
+        .submission-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+        button { padding: .55rem .8rem; border: 0; border-radius: .4rem; background: #1459a6; color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+        button:disabled { opacity: .5; cursor: default; }
+        .pagination { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; }
+        #status { min-height: 1.5rem; }
+        .error { color: #b42318 !important; }
+        [hidden] { display: none !important; }
+        @media (max-width: 36rem) { header, section { padding: 1rem; } }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <p>Exam roll call</p>
+        <h1 id="title">Roll call</h1>
+        <label for="exam-select">Exam<select id="exam-select"><option value="">Choose an exam</option></select></label>
+        <p>Expected = students on the list with this branch and year.</p>
+        <p id="status" role="status" aria-live="polite">Loading exams…</p>
+        <nav><a href="/submissions.html">Submissions</a> · <a href="/">Home</a></nav>
+    </header>
+    <section id="summary-section" hidden>
+        <h2 id="exam-summary"></h2>
+        <div class="summary" id="summary"></div>
+    </section>
+    <section id="student-detail" hidden aria-labelledby="student-detail-title">
+        <h2 id="student-detail-title">Student details</h2>
+        <p id="student-detail-content"></p>
+        <a id="back-to-roll-call" href="#">Back to roll call</a>
+    </section>
+    <section>
+        <h2>Missing students</h2>
+        <p>Expected students with no linked submission for this exam.</p>
+        <div id="missing-list"></div>
+    </section>
+    <section>
+        <h2>Duplicates</h2>
+        <p>A student appears here when two or more submissions are linked to them for this exam.</p>
+        <div id="duplicates-list"></div>
+    </section>
+    <section>
+        <h2>Submissions not yet linked to a student</h2>
+        <div id="unlinked-list"></div>
+    </section>
+    <section>
+        <h2>Students outside the exam branch or year</h2>
+        <div id="outside-list"></div>
+    </section>
+    <section class="pagination" id="pagination" hidden aria-label="Roll-call pages">
+        <button id="previous-page" type="button">Previous</button>
+        <span id="page-status"></span>
+        <button id="next-page" type="button">Next</button>
+    </section>
+</main>
+<script>
+    const examSelect = document.querySelector("#exam-select");
+    const status = document.querySelector("#status");
+    const summarySection = document.querySelector("#summary-section");
+    const summary = document.querySelector("#summary");
+    const pageQuery = new URLSearchParams(window.location.search);
+    let selectedExamId = pageQuery.get("examId") || "";
+    let selectedStudentId = pageQuery.get("studentId") || "";
+    let currentPage = Number(pageQuery.get("page") || 0);
+
+    async function request(url) {
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) {
+            let message = `Request failed (HTTP ${response.status}).`;
+            try { const body = await response.json(); message = body.detail || body.message || message; } catch (error) { }
+            throw new Error(message);
+        }
+        return response.json();
+    }
+
+    function addText(parent, tag, value, className) {
+        const node = document.createElement(tag);
+        node.textContent = value;
+        if (className) node.className = className;
+        parent.append(node);
+        return node;
+    }
+
+    async function loadExams() {
+        const options = await request("/api/submission-browser/filters");
+        examSelect.replaceChildren(new Option("Choose an exam", ""));
+        for (const exam of options.exams) {
+            const option = new Option(
+                `${exam.name} · ${exam.subjectName} · ${exam.branch} year ${exam.year}`, exam.id);
+            examSelect.append(option);
+        }
+        if (selectedExamId && options.exams.some(exam => exam.id === selectedExamId)) {
+            examSelect.value = selectedExamId;
+            await loadRollCall(currentPage);
+        } else {
+            selectedExamId = "";
+            status.textContent = options.exams.length ? "Choose an exam to see its roll call." : "No exams are available.";
+        }
+    }
+
+    async function loadRollCall(page) {
+        selectedExamId = examSelect.value;
+        if (!selectedExamId) return;
+        status.className = "";
+        status.textContent = "Loading roll call…";
+        try {
+            const result = await request(`/api/roll-call/exams/${encodeURIComponent(selectedExamId)}?page=${page}`);
+            currentPage = page;
+            const query = new URLSearchParams({ examId: selectedExamId, page: String(page) });
+            if (selectedStudentId) query.set("studentId", selectedStudentId);
+            history.replaceState(null, "", `/roll-call.html?${query}`);
+            render(result);
+            if (selectedStudentId) await loadStudentDetail();
+            status.textContent = selectedStudentId ? "Roll call and student details loaded." : "Roll call loaded.";
+        } catch (error) {
+            status.textContent = error.message;
+            status.className = "error";
+        }
+    }
+
+    function render(result) {
+        document.querySelector("#title").textContent = `Roll call · ${result.examName}`;
+        document.querySelector("#exam-summary").textContent = `${result.branch} · Year ${result.year}`;
+        summary.replaceChildren();
+        for (const [label, value] of [
+            ["Expected", result.expectedCount], ["Received submissions", result.receivedCount],
+            ["Missing students", result.missingStudents.totalCount],
+            ["Duplicate students", result.duplicates.totalCount],
+            ["Not linked", result.unlinkedSubmissions.totalCount],
+            ["Outside branch or year", result.outsideStudents.totalCount]
+        ]) {
+            const metric = document.createElement("div");
+            metric.className = "metric";
+            addText(metric, "span", label);
+            addText(metric, "strong", value);
+            summary.append(metric);
+        }
+        summarySection.hidden = false;
+        renderMissing(result.missingStudents);
+        renderDuplicates(result.duplicates);
+        renderUnlinked(result.unlinkedSubmissions);
+        renderOutside(result.outsideStudents);
+
+        const maximumCount = Math.max(result.missingStudents.totalCount, result.duplicates.totalCount,
+            result.unlinkedSubmissions.totalCount, result.outsideStudents.totalCount);
+        const hasNext = (result.page + 1) * result.missingStudents.pageSize < maximumCount;
+        document.querySelector("#pagination").hidden = maximumCount <= result.missingStudents.pageSize;
+        document.querySelector("#previous-page").disabled = result.page === 0;
+        document.querySelector("#next-page").disabled = !hasNext;
+        document.querySelector("#page-status").textContent = `Page ${result.page + 1}`;
+    }
+
+    function studentLink(student) {
+        const link = document.createElement("a");
+        link.href = `/roll-call.html?examId=${encodeURIComponent(selectedExamId)}&page=${currentPage}&studentId=${encodeURIComponent(student.id)}`;
+        link.textContent = `${student.rollNumber} · ${student.name || "Name not recorded"}`;
+        return link;
+    }
+
+    async function loadStudentDetail() {
+        const student = await request(`/api/roll-call/exams/${encodeURIComponent(selectedExamId)}/students/${encodeURIComponent(selectedStudentId)}`);
+        document.querySelector("#student-detail-content").textContent =
+            `${student.rollNumber} · ${student.name || "Name not recorded"} · ${student.branch} · Year ${student.yearOfStudy ?? "not recorded"} · Section ${student.section || "not recorded"}`;
+        document.querySelector("#back-to-roll-call").href =
+            `/roll-call.html?examId=${encodeURIComponent(selectedExamId)}&page=${currentPage}`;
+        document.querySelector("#student-detail").hidden = false;
+    }
+
+    function submissionLink(submissionId, label = `Submission ${submissionId}`) {
+        const link = document.createElement("a");
+        link.href = `/submissions.html?examId=${encodeURIComponent(selectedExamId)}#submission-${encodeURIComponent(submissionId)}`;
+        link.textContent = label;
+        return link;
+    }
+
+    function createTable(container, headers, emptyMessage) {
+        container.replaceChildren();
+        if (!headers.totalCount) {
+            addText(container, "p", emptyMessage);
+            return null;
+        }
+        addText(container, "p", `${headers.totalCount} record${headers.totalCount === 1 ? "" : "s"}.`);
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-wrap";
+        const table = document.createElement("table");
+        const head = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        for (const header of headers.labels) addText(headerRow, "th", header);
+        head.append(headerRow);
+        const body = document.createElement("tbody");
+        table.append(head, body);
+        wrapper.append(table);
+        container.append(wrapper);
+        return body;
+    }
+
+    function renderMissing(page) {
+        const container = document.querySelector("#missing-list");
+        const body = createTable(container, { totalCount: page.totalCount,
+            labels: ["Student", "Branch", "Year", "Section"] }, "No expected students are missing.");
+        if (!body) return;
+        for (const student of page.items) {
+            const row = document.createElement("tr");
+            const studentCell = document.createElement("td");
+            studentCell.append(studentLink(student));
+            row.append(studentCell);
+            addText(row, "td", student.branch);
+            addText(row, "td", student.yearOfStudy ?? "Not recorded");
+            addText(row, "td", student.section || "Not recorded");
+            body.append(row);
+        }
+    }
+
+    function renderDuplicates(page) {
+        const container = document.querySelector("#duplicates-list");
+        const body = createTable(container, { totalCount: page.totalCount,
+            labels: ["Student", "Submission count", "Example submissions"] }, "No duplicate submissions.");
+        if (!body) return;
+        for (const duplicate of page.items) {
+            const row = document.createElement("tr");
+            const studentCell = document.createElement("td");
+            studentCell.append(studentLink(duplicate.student));
+            row.append(studentCell);
+            addText(row, "td", duplicate.submissionCount);
+            const links = document.createElement("td");
+            links.className = "submission-links";
+            links.append(submissionLink(duplicate.firstSubmissionId, "First submission"),
+                submissionLink(duplicate.secondSubmissionId, "Second submission"));
+            row.append(links);
+            body.append(row);
+        }
+    }
+
+    function renderUnlinked(page) {
+        const container = document.querySelector("#unlinked-list");
+        const body = createTable(container, { totalCount: page.totalCount,
+            labels: ["Submission", "Submitted"] }, "No submissions are waiting for a student link.");
+        if (!body) return;
+        for (const submission of page.items) {
+            const row = document.createElement("tr");
+            const number = document.createElement("td");
+            number.append(submissionLink(submission.submissionId));
+            row.append(number);
+            addText(row, "td", new Date(submission.submittedAt).toLocaleString());
+            body.append(row);
+        }
+    }
+
+    function renderOutside(page) {
+        const container = document.querySelector("#outside-list");
+        const body = createTable(container, { totalCount: page.totalCount,
+            labels: ["Student", "Branch", "Year", "Linked submissions"] }, "No linked students are outside this exam's branch or year.");
+        if (!body) return;
+        for (const outside of page.items) {
+            const row = document.createElement("tr");
+            const studentCell = document.createElement("td");
+            studentCell.append(studentLink(outside.student));
+            row.append(studentCell);
+            addText(row, "td", outside.student.branch);
+            addText(row, "td", outside.student.yearOfStudy ?? "Not recorded");
+            const submissions = document.createElement("td");
+            submissions.append(submissionLink(outside.firstSubmissionId,
+                `${outside.submissionCount} submission${outside.submissionCount === 1 ? "" : "s"} · view one`));
+            row.append(submissions);
+            body.append(row);
+        }
+    }
+
+    examSelect.addEventListener("change", () => {
+        selectedStudentId = "";
+        document.querySelector("#student-detail").hidden = true;
+        loadRollCall(0);
+    });
+    document.querySelector("#previous-page").addEventListener("click", () => loadRollCall(currentPage - 1));
+    document.querySelector("#next-page").addEventListener("click", () => loadRollCall(currentPage + 1));
+    loadExams().catch(error => {
+        status.textContent = error.message;
+        status.className = "error";
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+CREATE TABLE exam_choice_rules (
+    exam_id UUID PRIMARY KEY REFERENCES exams(id) ON DELETE CASCADE,
+    rules_text TEXT NOT NULL,
+    created_by UUID NOT NULL REFERENCES users(id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_by UUID NOT NULL REFERENCES users(id),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

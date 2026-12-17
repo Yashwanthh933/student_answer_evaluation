@@ -1,6 +1,6 @@
 # Answer Script App
 
-The app is built one phase at a time. Phases 1–27 and 29–37 are implemented; optional Phase 28 is deferred until Phase 27 has been used on real scripts.
+The app is built one phase at a time. Phases 1–27, 29–45 are implemented; Phase 28 is deferred until Phase 27 has been used on real scripts.
 
 ## Requirements on macOS
 
@@ -56,11 +56,13 @@ echo
 mvn spring-boot:run
 ```
 
-Keep this Terminal window open while using the app. Press `Control-C` to stop it.
+Keep this Terminal window open while using the app. Press `Control-C` to stop it. The Super Admin creates each Branch Examination Controller in Users and assigns one configured branch. A branch controller imports faculty from `username,display_name,department` CSV; each new faculty account receives a unique temporary password in the import response and must change it at first login.
 
 ## Current status
 
 Each implemented phase's checks and boundaries are kept in a separate file:
+
+Manual checks still pending are listed in [UNVERIFIED.md](docs/UNVERIFIED.md).
 
 - [Phase 01 checks and boundaries](docs/checks/phase-01.md)
 - [Phase 02 checks and boundaries](docs/checks/phase-02.md)
@@ -98,6 +100,14 @@ Each implemented phase's checks and boundaries are kept in a separate file:
 - [Phase 35 checks and boundaries](docs/checks/phase-35.md)
 - [Phase 36 checks and boundaries](docs/checks/phase-36.md)
 - [Phase 37 checks and boundaries](docs/checks/phase-37.md)
+- [Phase 38 checks and boundaries](docs/checks/phase-38.md)
+- [Phase 39 checks and boundaries](docs/checks/phase-39.md)
+- [Phase 40 checks and boundaries](docs/checks/phase-40.md)
+- [Phase 41 checks and boundaries](docs/checks/phase-41.md)
+- [Phase 42 checks and boundaries](docs/checks/phase-42.md)
+- [Phase 43 checks and boundaries](docs/checks/phase-43.md)
+- [Phase 44 checks and boundaries](docs/checks/phase-44.md)
+- [Phase 45 checks and boundaries](docs/checks/phase-45.md)
 
 ## Endpoint access review
 
@@ -106,16 +116,25 @@ All authenticated access below requires an enabled account. Unlisted routes requ
 | Page or endpoint | Allowed role(s) | Extra check |
 |---|---|---|
 | `/`, `/actuator/health`, `/login` | Public | Health reports application and PostgreSQL status. |
-| `/csrf` | SCANNER, EXAM_CONTROLLER, SUPER_ADMIN | Requires an authenticated session. |
+| `/csrf` | SCANNER, EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER, SUPER_ADMIN, FACULTY | Requires an authenticated session. |
 | `/upload.html`, `GET /api/submissions/open-exams`, `GET /api/submissions/exam-filters`, `POST /api/submissions` | SCANNER | Upload stores the authenticated scanner user ID; open exams and exact exam/paper pairing are rechecked. A successful upload opens student confirmation. |
 | `/confirm-student.html`, `/api/submissions/{id}/student-confirmation/**` | SCANNER | Submission lookup and first-page access require the owning scanner; confirmation stores the student, confirmer, time, and acknowledged warnings. |
 | `GET /api/submissions`, `/submissions.html`, and `/api/submissions/{id}/pages/{page}/image` | SCANNER | Returns own submissions only; unconfirmed submissions link to confirmation; page lookup checks submission, page, and scanner ownership. |
 | `/submissions.html`, `/browse.html`, `/api/submission-browser/**` | SCANNER, EXAM_CONTROLLER, SUPER_ADMIN | Supports combined exam and identity filters; student details and counts follow scanner ownership. Processing stage, job state, and failure reason are returned only to Exam Controllers and Super Admins. Student-link history reads are scoped for scanners. |
 | `POST /api/submission-browser/submissions/{id}/student-link/**` | EXAM_CONTROLLER | Corrections recheck the roll number and required warnings; every changed link records old/new students, actor, and time. |
-| `/exams.html`, `/api/exams/**` (including exam paper-upload route) | EXAM_CONTROLLER | Exam changes record the authenticated creator/updater. |
-| `/question-paper.html`, `/api/question-papers/**` | EXAM_CONTROLLER | Paper rows are tied to their exam and uploader; no direct PDF download route. |
-| `/rubric.html`, `/api/rubrics/**` | EXAM_CONTROLLER | Rubric changes record the authenticated editor. |
-| `/students.html`, `GET /api/students`, `GET /api/students/imports`, `POST /api/students/imports` | EXAM_CONTROLLER | Scanner and Super Admin are refused; import history records uploader, timestamp, filename, counts, and row outcomes. Imports never delete students. |
+| `/exams.html`, basic `/api/exams` routes | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch controller can create and update exams only in the account's assigned branch; lists, reference data, and subject offerings are branch-filtered. Global Exam Controller retains all-branch access. |
+| `/api/exams/{examId}/question-papers` | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Upload checks the exam's branch in the service. |
+| `/api/exams/{examId}/choice-rules`, `/api/exams/*/final-marks.csv`, `/api/exams/final-marks/**`, `/api/review-assignments/**` | EXAM_CONTROLLER | Choice rules, assignments, corrections and final-mark exports remain in the existing global Exam Controller workflow. |
+| `/roll-call.html`, `GET /api/roll-call/exams/{examId}` and `/api/roll-call/exams/{examId}/students/{studentId}` | EXAM_CONTROLLER, SUPER_ADMIN | Exam Controller can review and follow exam-scoped roll-call links; Super Admin is read-only. SCANNER and other roles are refused. Lists are paginated. |
+| `/my-reviews.html`, `GET /api/my-reviews` | FACULTY | Lists only the signed-in faculty member's active assignments, without student identity. |
+| `/my-review.html`, `GET /api/my-reviews/{submissionId}`, `GET /api/my-reviews/{submissionId}/pages/{page}/image`, `POST /api/my-reviews/{submissionId}/marks`, `POST /api/my-reviews/{submissionId}/approve` | FACULTY | Requires an active assignment for the signed-in faculty member. First open snapshots the latest successful marking run. Mark edits and approval are refused after finalization; changes require a reason and are recorded in `mark_changes`. |
+| `/review-result.html`, `GET /api/review-results/{submissionId}` | FACULTY, EXAM_CONTROLLER, SUPER_ADMIN | Faculty must own the active assignment. The Exam Controller and Super Admin can read finalized results; only the Exam Controller can correct marks. Results contain no student identity. |
+| `POST /api/review-results/{submissionId}/marks` | EXAM_CONTROLLER | Requires approved final marks and a reason; correction updates `final_marks`, recalculates totals, and appends to `mark_changes`. |
+| `/question-paper.html`, `/api/question-papers/**` | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch controller sees papers only for assigned-branch exams; upload checks branch scope. Paper rows are tied to their exam; no direct PDF download route. |
+| `/rubric.html`, `/api/rubrics/**` | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch controller lists, views, and edits rubrics only for assigned-branch exams; the service checks exam scope. |
+| `/students.html`, `GET /api/students`, `GET /api/students/imports`, `POST /api/students/imports` | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch controller sees and imports only the assigned branch; CSV rows for another branch are rejected. Imports never delete students. |
+| `/faculty.html`, `/api/faculty/**` | BRANCH_EXAM_CONTROLLER | Faculty profiles are branch-filtered. CSV-created accounts receive a unique one-time temporary password and must change it before using the app. |
+| `/branch-submissions.html`, `/api/branch-submissions/**` | BRANCH_EXAM_CONTROLLER | Exam and submission lookups are restricted to the signed-in account's branch; the dashboard shows year → exam, roster counts, missing/unlinked counts and paginated submission/processing statuses. |
 | `/settings.html`, `/api/settings/**`, `/api/admin/**` | SUPER_ADMIN | Provider keys remain in environment configuration. Admin system status reports current JVM values. |
 | `/users.html`, `/api/users/**` | SUPER_ADMIN | Includes the latest 50 user-management audit entries; last enabled Super Admin cannot be disabled. |
 | `/processing.html`, `GET /api/processing/dashboard`, `GET /api/processing/jobs` | EXAM_CONTROLLER, SUPER_ADMIN | Processing counts, paginated job history, and exam progress; retry capability is shown only to the Exam Controller. |

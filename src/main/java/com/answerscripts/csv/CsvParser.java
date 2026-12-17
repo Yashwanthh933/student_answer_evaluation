@@ -1,13 +1,13 @@
-package com.answerscripts.student;
+package com.answerscripts.csv;
 
 import java.util.ArrayList;
 import java.util.List;
 
-final class StudentCsvParser {
+public final class CsvParser {
 
-    private StudentCsvParser() {}
+    private CsvParser() {}
 
-    static List<CsvRow> parse(String csv) {
+    public static List<CsvRow> parse(String csv) {
         List<CsvRow> rows = new ArrayList<>();
         List<String> fields = new ArrayList<>();
         StringBuilder field = new StringBuilder();
@@ -46,7 +46,6 @@ final class StudentCsvParser {
                 if (Character.isWhitespace(current)) continue;
                 throw new IllegalArgumentException("Unexpected text after a quoted CSV value on line " + line + ".");
             }
-
             if (current == '"') {
                 if (field.length() != 0 || quoteClosed) {
                     throw new IllegalArgumentException("Unexpected quote in CSV value on line " + line + ".");
@@ -78,5 +77,5 @@ final class StudentCsvParser {
         return List.copyOf(rows);
     }
 
-    record CsvRow(int lineNumber, List<String> values) {}
+    public record CsvRow(int lineNumber, List<String> values) {}
 }

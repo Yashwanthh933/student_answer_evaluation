@@ -7,6 +7,7 @@ import java.io.PushbackInputStream;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import com.answerscripts.auth.BranchScopeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -22,14 +23,18 @@ public class QuestionPaperUploadService {
 
     private final FileStorage fileStorage;
     private final JdbcTemplate jdbcTemplate;
+    private final BranchScopeService branchScopeService;
 
-    public QuestionPaperUploadService(FileStorage fileStorage, JdbcTemplate jdbcTemplate) {
+    public QuestionPaperUploadService(
+            FileStorage fileStorage, JdbcTemplate jdbcTemplate, BranchScopeService branchScopeService) {
         this.fileStorage = fileStorage;
         this.jdbcTemplate = jdbcTemplate;
+        this.branchScopeService = branchScopeService;
     }
 
     @Transactional
     public UUID upload(MultipartFile paper, String uploaderUsername, UUID examId) {
+        branchScopeService.requireExamAccess(uploaderUsername, examId);
         if (paper == null || paper.isEmpty()) throw badRequest("Choose a PDF before uploading.");
         if (paper.getSize() > MAX_FILE_SIZE) throw badRequest("The PDF must be 15 MB or smaller.");
         List<UUID> exams = jdbcTemplate.query(

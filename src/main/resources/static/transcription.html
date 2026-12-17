@@ -88,6 +88,7 @@
             <p id="message">Choose a submission to see its pages.</p>
             <div id="review-content" hidden>
                 <h2 id="submission-title"></h2>
+                <p><a id="final-result-link" hidden>View approved final marks</a></p>
                 <button id="read-pages" class="read" type="button">Read pages</button>
                 <p id="run-status" role="status"></p>
                 <section id="run-history-box" aria-label="Previous readings" hidden>
@@ -221,6 +222,16 @@
                 getJson(`/api/marking/submissions/${submissionId}/runs`)
             ]);
             document.querySelector("#submission-title").textContent = `Submission ${submission.submissionId}`;
+            const finalResultLink = document.querySelector("#final-result-link");
+            finalResultLink.href = `/review-result.html?submissionId=${encodeURIComponent(submissionId)}`;
+            try {
+                const finalResponse = await fetch(`/api/review-results/${encodeURIComponent(submissionId)}`, {
+                    cache: "no-store"
+                });
+                finalResultLink.hidden = !finalResponse.ok;
+            } catch {
+                finalResultLink.hidden = true;
+            }
             const pagesElement = document.querySelector("#pages");
             pagesElement.replaceChildren();
             for (const page of submission.pages) {
@@ -469,7 +480,27 @@
             table.append(head, body);
             markingResult.append(table);
         }
-        addText(markingResult, "p", `Total awarded (computed): ${run.totalAwarded}`);
+        if (run.scoredItems?.length) {
+            const choiceHeading = addText(markingResult, "h3", "Items counted toward the total");
+            choiceHeading.id = "marking-choice-title";
+            const choiceTable = document.createElement("table");
+            choiceTable.setAttribute("aria-labelledby", choiceHeading.id);
+            const choiceHead = document.createElement("thead");
+            const choiceHeaderRow = document.createElement("tr");
+            for (const title of ["Item", "Marks", "Status"]) addText(choiceHeaderRow, "th", title);
+            choiceHead.append(choiceHeaderRow);
+            const choiceBody = document.createElement("tbody");
+            for (const item of run.scoredItems) {
+                const row = document.createElement("tr");
+                addText(row, "td", item.label);
+                addText(row, "td", `${item.awarded} / ${item.maximum}`);
+                addText(row, "td", item.counted ? "Counted" : "Not counted");
+                choiceBody.append(row);
+            }
+            choiceTable.append(choiceHead, choiceBody);
+            markingResult.append(choiceTable);
+        }
+        addText(markingResult, "p", `Total ${run.totalAwarded} out of ${run.totalMaximum}`);
         if (run.unassigned.length > 0) {
             const unassigned = document.createElement("section");
             unassigned.className = "unassigned";

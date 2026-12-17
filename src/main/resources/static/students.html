@@ -18,10 +18,10 @@
 </head>
 <body><main>
     <header>
-        <p><strong>Exam Controller · Phase 26</strong></p>
+        <p><strong id="page-role">Exam Controller</strong></p>
         <h1>Students</h1>
-        <p>Import a mixed CSV. Each row provides its own branch and optional year and section. Imports add or update records; they never remove students.</p>
-        <nav><a href="/exams.html">Exams</a> · <a href="/question-paper.html">Question papers</a> · <a href="/rubric.html">Rubrics</a> · <a href="/submissions.html">Submissions</a> · <a href="/">Home</a></nav>
+        <p id="description">Import a mixed CSV. Each row provides its own branch and optional year and section. Imports add or update records; they never remove students.</p>
+        <nav><a href="/exams.html">Exams</a> · <a id="faculty-link" href="/faculty.html" hidden>Faculty</a><span id="faculty-separator" hidden> · </span><a id="branch-submissions-link" href="/branch-submissions.html" hidden>Branch submissions</a><span id="branch-submissions-separator" hidden> · </span><a href="/question-paper.html">Question papers</a> · <a href="/rubric.html">Rubrics</a> · <a id="global-submissions-link" href="/submissions.html">Submissions</a> · <a href="/">Home</a></nav>
     </header>
     <section>
         <h2>Import CSV</h2>
@@ -43,10 +43,23 @@
     const $ = (selector) => document.querySelector(selector);
     async function request(url, options = {}) {
         const response = await fetch(url, { cache: "no-store", ...options });
+        const contentType = (response.headers.get("content-type") || "").toLowerCase();
+        const responseUrl = new URL(response.url, location.href);
+        if (response.redirected && responseUrl.pathname === "/login") {
+            throw new Error("Your sign-in session has expired. Sign in as an Exam Controller, then reload the Students page.");
+        }
         if (!response.ok) {
+            if (response.status === 401 || response.status === 403) {
+                throw new Error("This request requires an authorized Examination Controller session. Sign in with that account, then reload the Students page.");
+            }
             let message = `Request failed (HTTP ${response.status}).`;
-            try { const body = await response.json(); message = body.detail || body.message || message; } catch (error) { }
+            if (contentType.includes("json")) {
+                try { const body = await response.json(); message = body.detail || body.message || message; } catch (error) { }
+            }
             throw new Error(message);
+        }
+        if (!contentType.includes("json")) {
+            throw new Error("The student API returned an HTML page instead of JSON. Reload and sign in with an Examination Controller account if prompted.");
         }
         return response.status === 204 ? null : response.json();
     }
@@ -99,5 +112,17 @@
         try { await loadStudents(); } catch (error) { $("#student-count").textContent = error.message; }
     });
     $("#clear-search").addEventListener("click", () => { $("#search").value = ""; $("#search-form").requestSubmit(); });
-    (async () => { try { await Promise.all([loadStudents(), loadHistory()]); } catch (error) { $("#history-status").textContent = error.message; } })();
+    (async () => {
+        try {
+            const context = await request("/api/exams/controller-scope");
+            if (context.branchScoped) {
+                $("#page-role").textContent = `Branch Examination Controller · ${context.branch}`;
+                $("#description").textContent = `Import a CSV for ${context.branch} only. Rows for other branches are rejected. Imports add or update records; they never remove students.`;
+                $("#faculty-link").hidden = false; $("#faculty-separator").hidden = false;
+                $("#branch-submissions-link").hidden = false; $("#branch-submissions-separator").hidden = false;
+                $("#global-submissions-link").hidden = true;
+            }
+            await Promise.all([loadStudents(), loadHistory()]);
+        } catch (error) { $("#history-status").textContent = error.message; }
+    })();
 </script></body></html>
