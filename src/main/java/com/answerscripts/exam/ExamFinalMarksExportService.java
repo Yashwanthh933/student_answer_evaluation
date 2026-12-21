@@ -94,9 +94,22 @@ public class ExamFinalMarksExportService {
     private static void appendRow(StringBuilder csv, List<String> fields) {
         for (int index = 0; index < fields.size(); index++) {
             if (index > 0) csv.append(',');
-            csv.append('"').append(nullToEmpty(fields.get(index)).replace("\"", "\"\"")).append('"');
+            csv.append('"').append(safeSpreadsheetCell(fields.get(index)).replace("\"", "\"\"")).append('"');
         }
         csv.append("\r\n");
+    }
+
+    static String safeSpreadsheetCell(String value) {
+        String cell = nullToEmpty(value);
+        int first = 0;
+        while (first < cell.length() && (cell.charAt(first) == ' ' || cell.charAt(first) == '\t')) {
+            first++;
+        }
+        if (cell.startsWith("\t") || first < cell.length()
+                && "=+-@\r\n".indexOf(cell.charAt(first)) >= 0) {
+            return "'" + cell;
+        }
+        return cell;
     }
 
     private static String decimal(BigDecimal value) {

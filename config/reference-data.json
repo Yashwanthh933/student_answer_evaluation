@@ -1,5 +1,5 @@
 {
-  "branches": ["CSE", "Data Science", "AIML", "CS-AI", "Cyber Security", "EEE", "ECE", "Mechanical", "Civil"],
+  "branches": ["CSE", "Data Science", "AIML", "CS-AI", "Cyber Security", "EEE", "ECE", "Mechanical", "Civil", "CST", "Networks"],
   "years": [1, 2, 3, 4],
   "semesters": [1, 2]
 }

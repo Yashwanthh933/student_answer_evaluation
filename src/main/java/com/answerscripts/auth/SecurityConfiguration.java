@@ -6,10 +6,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.SecurityContextHolderFilter;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 
 @Configuration
 public class SecurityConfiguration {
@@ -19,6 +21,7 @@ public class SecurityConfiguration {
         return http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/actuator/health").permitAll()
+                        .requestMatchers("/api/auth/session").permitAll()
                         .requestMatchers("/csrf").hasAnyRole(
                                 "SCANNER", "EXAM_CONTROLLER", "BRANCH_EXAM_CONTROLLER", "SUPER_ADMIN", "FACULTY")
                         .requestMatchers(HttpMethod.POST, "/api/submission-browser/submissions/*/student-link/**")
@@ -76,28 +79,21 @@ public class SecurityConfiguration {
                         .requestMatchers("/change-password.html", "/api/auth/change-password")
                         .authenticated()
                         .anyRequest().authenticated())
+                .exceptionHandling(exceptions -> exceptions
+                        .defaultAuthenticationEntryPointFor(
+                                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
+                                request -> request.getServletPath().startsWith("/api/")
+                                        || request.getServletPath().equals("/csrf")))
                 .formLogin(form -> form
                         .successHandler((request, response, authentication) -> {
                             userAccountService.recordSuccessfulLogin(authentication.getName());
                             UserAccountService.AccountState account =
                                     userAccountService.accountState(authentication.getName());
                             if (account != null && account.mustChangePassword()) {
-                                response.sendRedirect("/change-password.html");
+                                response.sendRedirect("/app/#/change-password");
                                 return;
                             }
-                            boolean superAdmin = authentication.getAuthorities().stream()
-                                    .anyMatch(authority -> authority.getAuthority().equals("ROLE_SUPER_ADMIN"));
-                            boolean examController = authentication.getAuthorities().stream()
-                                    .anyMatch(authority -> authority.getAuthority().equals("ROLE_EXAM_CONTROLLER"));
-                            boolean branchExamController = authentication.getAuthorities().stream()
-                                    .anyMatch(authority -> authority.getAuthority().equals("ROLE_BRANCH_EXAM_CONTROLLER"));
-                            boolean faculty = authentication.getAuthorities().stream()
-                                    .anyMatch(authority -> authority.getAuthority().equals("ROLE_FACULTY"));
-                            String destination = superAdmin ? "/settings.html"
-                                    : branchExamController ? "/branch-submissions.html"
-                                    : examController ? "/question-paper.html"
-                                    : faculty ? "/my-reviews.html" : "/upload.html";
-                            response.sendRedirect(destination);
+                            response.sendRedirect("/app/");
                         })
                         .permitAll())
                 .addFilterAfter(new AccountStateFilter(userAccountService), SecurityContextHolderFilter.class)

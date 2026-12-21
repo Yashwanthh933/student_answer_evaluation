@@ -10,14 +10,15 @@ Install Homebrew if it is not already installed:
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Install Java 25, PostgreSQL 18, and Maven:
+Install Java 25, PostgreSQL 18, Maven, and Node.js with npm:
 
 ```sh
-brew install openjdk@25 postgresql@18 maven
+brew install openjdk@25 postgresql@18 maven node
 export JAVA_HOME="$(brew --prefix openjdk@25)/libexec/openjdk.jdk/Contents/Home"
 export PATH="$JAVA_HOME/bin:$(brew --prefix postgresql@18)/bin:$PATH"
 java -version
 mvn -version
+npm --version
 ```
 
 ## One-time local database setup
@@ -34,11 +35,14 @@ If `answer_app` already exists, set or change its password with `psql -d postgre
 
 ## Run
 
-In each new Terminal window, set the database password and the three demo passwords before the first app startup. If the users table is empty, the app creates whichever of the accounts `scanner`, `paper_uploader`, and `super_admin` have a supplied password, storing BCrypt hashes. This one-time bootstrap is for development; restarting with existing users does not change passwords or create duplicates. The `paper_uploader` account now has the `EXAM_CONTROLLER` role and keeps the existing question-paper page. Flyway applies database migrations at startup.
+In each new development Terminal window, activate the `local` profile and set the database password and the three demo passwords before the first app startup. Only the `dev` and `local` profiles create demo users. If the users table is empty, the app creates whichever of the accounts `scanner`, `paper_uploader`, and `super_admin` have a supplied password, storing BCrypt hashes. This one-time bootstrap does not run in the default or production profile; restarting with existing users does not change passwords or create duplicates. The `paper_uploader` account has the `EXAM_CONTROLLER` role. Flyway applies database migrations at startup.
+
+`mvn package` runs `npm ci` and `npm run build` before Maven copies resources, so a clean checkout packages the React application in `src/main/resources/static/app`.
 
 ```sh
 export JAVA_HOME="$(brew --prefix openjdk@25)/libexec/openjdk.jdk/Contents/Home"
 export PATH="$JAVA_HOME/bin:$(brew --prefix postgresql@18)/bin:$PATH"
+export SPRING_PROFILES_ACTIVE=local
 export DB_URL=jdbc:postgresql://localhost:5432/answer_scripts
 export DB_USERNAME=answer_app
 read -s DB_PASSWORD
@@ -120,9 +124,9 @@ All authenticated access below requires an enabled account. Unlisted routes requ
 | `/upload.html`, `GET /api/submissions/open-exams`, `GET /api/submissions/exam-filters`, `POST /api/submissions` | SCANNER | Upload stores the authenticated scanner user ID; open exams and exact exam/paper pairing are rechecked. A successful upload opens student confirmation. |
 | `/confirm-student.html`, `/api/submissions/{id}/student-confirmation/**` | SCANNER | Submission lookup and first-page access require the owning scanner; confirmation stores the student, confirmer, time, and acknowledged warnings. |
 | `GET /api/submissions`, `/submissions.html`, and `/api/submissions/{id}/pages/{page}/image` | SCANNER | Returns own submissions only; unconfirmed submissions link to confirmation; page lookup checks submission, page, and scanner ownership. |
-| `/submissions.html`, `/browse.html`, `/api/submission-browser/**` | SCANNER, EXAM_CONTROLLER, SUPER_ADMIN | Supports combined exam and identity filters; student details and counts follow scanner ownership. Processing stage, job state, and failure reason are returned only to Exam Controllers and Super Admins. Student-link history reads are scoped for scanners. |
+| `/submissions.html`, `/browse.html`, `/api/submission-browser/**` | SCANNER, EXAM_CONTROLLER, SUPER_ADMIN | Submission browsing accepts `page` (default 0) and `size` (default 50, maximum 200) with server-side limits. Student details and counts follow scanner ownership. Processing stage, job state, and failure reason are returned only to Exam Controllers and Super Admins. |
 | `POST /api/submission-browser/submissions/{id}/student-link/**` | EXAM_CONTROLLER | Corrections recheck the roll number and required warnings; every changed link records old/new students, actor, and time. |
-| `/exams.html`, basic `/api/exams` routes | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch controller can create and update exams only in the account's assigned branch; lists, reference data, and subject offerings are branch-filtered. Global Exam Controller retains all-branch access. |
+| `/app/#/workspace/exams` (`/exams.html` redirects), basic `/api/exams` routes | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch controller can create and update exams only in the account's assigned branch; lists, reference data, and subject offerings are branch-filtered. Global Exam Controller retains all-branch access. |
 | `/api/exams/{examId}/question-papers` | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Upload checks the exam's branch in the service. |
 | `/api/exams/{examId}/choice-rules`, `/api/exams/*/final-marks.csv`, `/api/exams/final-marks/**`, `/api/review-assignments/**` | EXAM_CONTROLLER | Choice rules, assignments, corrections and final-mark exports remain in the existing global Exam Controller workflow. |
 | `/roll-call.html`, `GET /api/roll-call/exams/{examId}` and `/api/roll-call/exams/{examId}/students/{studentId}` | EXAM_CONTROLLER, SUPER_ADMIN | Exam Controller can review and follow exam-scoped roll-call links; Super Admin is read-only. SCANNER and other roles are refused. Lists are paginated. |
@@ -133,16 +137,17 @@ All authenticated access below requires an enabled account. Unlisted routes requ
 | `/question-paper.html`, `/api/question-papers/**` | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch controller sees papers only for assigned-branch exams; upload checks branch scope. Paper rows are tied to their exam; no direct PDF download route. |
 | `/rubric.html`, `/api/rubrics/**` | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch controller lists, views, and edits rubrics only for assigned-branch exams; the service checks exam scope. |
 | `/students.html`, `GET /api/students`, `GET /api/students/imports`, `POST /api/students/imports` | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch controller sees and imports only the assigned branch; CSV rows for another branch are rejected. Imports never delete students. |
-| `/faculty.html`, `/api/faculty/**` | BRANCH_EXAM_CONTROLLER | Faculty profiles are branch-filtered. CSV-created accounts receive a unique one-time temporary password and must change it before using the app. |
+| `GET /api/students/groups`, `GET /api/students/roster`, `PUT /api/students/{id}`, `DELETE /api/students/{id}` | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch scope applies to browsing and changes. Updates check the last change time; deletion is limited to records without submission or correction links. Changes are recorded. |
+| `/app/#/workspace/faculty` (`/faculty.html` redirects), `/api/faculty/**` | BRANCH_EXAM_CONTROLLER | Faculty profiles are branch-filtered. CSV-created accounts receive a unique one-time temporary password and must change it before using the app. |
 | `/branch-submissions.html`, `/api/branch-submissions/**` | BRANCH_EXAM_CONTROLLER | Exam and submission lookups are restricted to the signed-in account's branch; the dashboard shows year → exam, roster counts, missing/unlinked counts and paginated submission/processing statuses. |
-| `/settings.html`, `/api/settings/**`, `/api/admin/**` | SUPER_ADMIN | Provider keys remain in environment configuration. Admin system status reports current JVM values. |
-| `/users.html`, `/api/users/**` | SUPER_ADMIN | Includes the latest 50 user-management audit entries; last enabled Super Admin cannot be disabled. |
+| `/app/#/workspace/system` (`/settings.html` redirects), `/api/settings/**`, `/api/admin/**` | SUPER_ADMIN | Provider keys remain in environment configuration. Admin system status reports current JVM values. |
+| `/app/#/workspace/users` (`/users.html` redirects), `/api/users/**` | SUPER_ADMIN | Includes the latest 50 user-management audit entries; last enabled Super Admin cannot be disabled. |
 | `/processing.html`, `GET /api/processing/dashboard`, `GET /api/processing/jobs` | EXAM_CONTROLLER, SUPER_ADMIN | Processing counts, paginated job history, and exam progress; retry capability is shown only to the Exam Controller. |
 | `GET /api/transcriptions/jobs/{jobId}` | EXAM_CONTROLLER, SUPER_ADMIN | Read-only job status; SCANNER is refused. |
 | `POST /api/processing/jobs/{jobId}/retry` | EXAM_CONTROLLER | Only failed jobs can be retried; each failed job has at most one retry row, and history is retained. |
-| `/transcription.html`, `GET /api/transcriptions/**`, `GET /api/marking/**` | EXAM_CONTROLLER, SUPER_ADMIN | Super Admin is read-only; Exam Controller can review saved results and inputs. |
+| `/app/#/workspace/read-mark` for EXAM_CONTROLLER and `/app/#/workspace/saved-results` for SUPER_ADMIN (`/transcription.html` redirects by role), `GET /api/transcriptions/**`, `GET /api/marking/**` | EXAM_CONTROLLER, SUPER_ADMIN | Super Admin is read-only; Exam Controller can review saved results and inputs. |
 | `POST /api/transcriptions/submissions/{submissionId}/read`, `POST /api/marking/submissions/{submissionId}/runs`, `POST /api/marking/submissions/{submissionId}/rubric-runs` | EXAM_CONTROLLER | Queues reading or either marking mode; SUPER_ADMIN and SCANNER are refused. |
-| `/change-password.html`, `POST /api/auth/change-password` | All authenticated roles | Verifies the current password and password rules. |
+| `/app/#/change-password` (`/change-password.html` redirects), `POST /api/auth/change-password` | All authenticated roles | Verifies the current password and password rules. |
 | `POST /login`, `POST /logout` | Public login; authenticated users may log out | Disabled accounts cannot authenticate; disabled sessions are invalidated on their next request. |
 
 Student roster records are not sent to an AI provider. Reading requests contain the submitted page images and reading instructions; marking requests contain saved answer text, question-paper pages, and (when used) the saved rubric. AI roll-number suggestions are deferred with optional Phase 28.

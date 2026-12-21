@@ -53,8 +53,31 @@ public class UserAccountService implements UserDetailsService {
         return accounts.isEmpty() ? null : accounts.get(0);
     }
 
+    public SessionAccount sessionAccount(String username) {
+        List<SessionAccount> accounts = jdbcTemplate.query(
+                "SELECT username, display_name, role, branch_scope, enabled, must_change_password "
+                        + "FROM users WHERE username = ?",
+                (resultSet, rowNumber) -> new SessionAccount(
+                        resultSet.getString("username"),
+                        resultSet.getString("display_name"),
+                        resultSet.getString("role"),
+                        resultSet.getString("branch_scope"),
+                        resultSet.getBoolean("enabled"),
+                        resultSet.getBoolean("must_change_password")),
+                username);
+        return accounts.isEmpty() ? null : accounts.get(0);
+    }
+
     private record AccountLogin(
             String username, String passwordHash, String role, boolean enabled, boolean mustChangePassword) {}
 
     public record AccountState(boolean enabled, boolean mustChangePassword) {}
+
+    public record SessionAccount(
+            String username,
+            String displayName,
+            String role,
+            String branchScope,
+            boolean enabled,
+            boolean mustChangePassword) {}
 }

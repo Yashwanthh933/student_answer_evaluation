@@ -54,23 +54,28 @@ class SubmissionProcessingVisibilityTest {
                 "R25CS001", "CSE", 1, "A", false, false,
                 "provider", "model", false, SubmissionProcessingStage.READ,
                 SubmissionProcessingState.FAILED, "Plain failure reason", null);
-        when(browseService.list(null, null, null, null, null, null, null, null, null))
-                .thenReturn(List.of(item));
-        when(browseService.list("scanner-a", null, null, null, null, null, null, null, null))
-                .thenReturn(List.of(item));
+        when(browseService.listPage(null, null, null, null, null, null, null, null, null, 0, 50))
+                .thenReturn(new SubmissionBrowseService.SubmissionPage(0, 50, true, List.of(item)));
+        when(browseService.listPage("scanner-a", null, null, null, null, null, null, null, null, 0, 50))
+                .thenReturn(new SubmissionBrowseService.SubmissionPage(0, 50, true, List.of(item)));
 
         mockMvc.perform(get("/api/submission-browser/submissions")
                         .with(user("controller").roles("EXAM_CONTROLLER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.submissions[0].processingStage").value("READ"))
                 .andExpect(jsonPath("$.submissions[0].processingState").value("FAILED"))
-                .andExpect(jsonPath("$.submissions[0].processingFailureReason").value("Plain failure reason"));
+                .andExpect(jsonPath("$.submissions[0].processingFailureReason").value("Plain failure reason"))
+                .andExpect(jsonPath("$.page").value(0))
+                .andExpect(jsonPath("$.size").value(50))
+                .andExpect(jsonPath("$.hasNext").value(true));
 
         mockMvc.perform(get("/api/submission-browser/submissions")
                         .with(user("scanner-a").roles("SCANNER")))
                 .andExpect(status().isOk())
                 .andExpect(content().string(not(containsString("Plain failure reason"))))
                 .andExpect(content().string(not(containsString("WAITING_FOR_RUBRIC"))))
-                .andExpect(content().string(not(containsString("processingStage"))));
+                .andExpect(content().string(not(containsString("processingStage"))))
+                .andExpect(jsonPath("$.page").value(0))
+                .andExpect(jsonPath("$.size").value(50));
     }
 }

@@ -48,6 +48,11 @@ public class AccountStateFilter extends OncePerRequestFilter {
 
     private boolean allowedDuringPasswordChange(String path) {
         return path.equals("/change-password.html")
+                || path.equals("/app")
+                || path.equals("/app/")
+                || path.equals("/app/index.html")
+                || path.startsWith("/app/assets/")
+                || path.equals("/api/auth/session")
                 || path.equals("/api/auth/change-password")
                 || path.equals("/csrf")
                 || path.equals("/logout");

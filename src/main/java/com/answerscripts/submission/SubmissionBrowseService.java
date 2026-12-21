@@ -13,6 +13,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class SubmissionBrowseService {
 
+    public static final int DEFAULT_PAGE_SIZE = 50;
+    public static final int MAX_PAGE_SIZE = 200;
+
     private final JdbcTemplate jdbcTemplate;
 
     public SubmissionBrowseService(JdbcTemplate jdbcTemplate) {
@@ -22,17 +25,43 @@ public class SubmissionBrowseService {
     public List<SubmissionListItem> list(
             String scannerUsername, UUID examId, String subject, String branch, Integer year, Integer semester,
             String section, String rollNumberPrefix, String identityStatus) {
-        return list(scannerUsername, examId, subject, branch, year, semester, section, rollNumberPrefix,
-                identityStatus, null, 0);
+        return listPage(scannerUsername, examId, subject, branch, year, semester, section, rollNumberPrefix,
+                identityStatus, 0, DEFAULT_PAGE_SIZE).submissions();
     }
 
     public List<SubmissionListItem> list(
             String scannerUsername, UUID examId, String subject, String branch, Integer year, Integer semester,
             String section, String rollNumberPrefix, String identityStatus, Integer limit, long offset) {
-        if (limit != null && (limit < 1 || offset < 0)) {
-            throw new org.springframework.web.server.ResponseStatusException(
-                    org.springframework.http.HttpStatus.BAD_REQUEST, "Submission page is invalid.");
+        int pageSize = limit == null ? DEFAULT_PAGE_SIZE : limit;
+        validatePageSize(pageSize);
+        if (offset < 0) throw badRequest("Submission page is invalid.");
+        return query(scannerUsername, examId, subject, branch, year, semester, section, rollNumberPrefix,
+                identityStatus, pageSize, offset);
+    }
+
+    public SubmissionPage listPage(
+            String scannerUsername, UUID examId, String subject, String branch, Integer year, Integer semester,
+            String section, String rollNumberPrefix, String identityStatus, int page, int size) {
+        if (page < 0) throw badRequest("Page must be zero or greater.");
+        validatePageSize(size);
+
+        long offset;
+        try {
+            offset = Math.multiplyExact((long) page, size);
+        } catch (ArithmeticException exception) {
+            throw badRequest("Submission page is too large.");
         }
+
+        List<SubmissionListItem> fetched = query(scannerUsername, examId, subject, branch, year, semester,
+                section, rollNumberPrefix, identityStatus, size + 1, offset);
+        boolean hasNext = fetched.size() > size;
+        List<SubmissionListItem> submissions = hasNext ? List.copyOf(fetched.subList(0, size)) : fetched;
+        return new SubmissionPage(page, size, hasNext, submissions);
+    }
+
+    private List<SubmissionListItem> query(
+            String scannerUsername, UUID examId, String subject, String branch, Integer year, Integer semester,
+            String section, String rollNumberPrefix, String identityStatus, int limit, long offset) {
         String normalizedPrefix = rollNumberPrefix == null
                 ? "" : rollNumberPrefix.replaceAll("\\s+", "").toUpperCase(Locale.ROOT);
         if (normalizedPrefix.length() > 120) {
@@ -121,11 +150,9 @@ public class SubmissionBrowseService {
         sql.append(" GROUP BY s.id, e.id, scanner.id, student.id, latest_mark.provider, latest_mark.model_name, "
                 + "latest_mark.succeeded, latest_job.id, latest_job.job_type, latest_job.status, "
                 + "latest_job.failure_reason ORDER BY s.created_at DESC, s.id DESC");
-        if (limit != null) {
-            sql.append(" LIMIT ? OFFSET ?");
-            parameters.add(limit);
-            parameters.add(offset);
-        }
+        sql.append(" LIMIT ? OFFSET ?");
+        parameters.add(limit);
+        parameters.add(offset);
 
         return jdbcTemplate.query(sql.toString(), (resultSet, rowNumber) -> new SubmissionListItem(
                 resultSet.getObject("submission_id", UUID.class),
@@ -156,6 +183,17 @@ public class SubmissionBrowseService {
                 resultSet.getString("processing_failure_reason"),
                 resultSet.getString("processing_job_type") == null ? null
                         : ProcessingJobType.valueOf(resultSet.getString("processing_job_type"))), parameters.toArray());
+    }
+
+    private void validatePageSize(int size) {
+        if (size < 1 || size > MAX_PAGE_SIZE) {
+            throw badRequest("Page size must be between 1 and " + MAX_PAGE_SIZE + ".");
+        }
+    }
+
+    private org.springframework.web.server.ResponseStatusException badRequest(String message) {
+        return new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.BAD_REQUEST, message);
     }
 
     public FilterOptions filterOptions(String scannerUsername) {
@@ -311,6 +349,8 @@ public class SubmissionBrowseService {
             int pageCount, Instant submittedAt, String status, String studentRollNumber,
             String studentBranch, Integer studentYear, String studentSection,
             boolean branchYearMismatch, boolean duplicateForExam) {}
+
+    public record SubmissionPage(int page, int size, boolean hasNext, List<SubmissionListItem> submissions) {}
 
     public record SubmissionPageItem(int pageNumber, String storedFilename, String contentType) {}
 

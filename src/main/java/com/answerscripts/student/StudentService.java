@@ -74,20 +74,26 @@ public class StudentService {
         ColumnMapping mapping = loadColumnMapping();
         List<String> headers = cleanHeaders(rows.get(0).values());
         Map<String, Integer> headerIndexes = headerIndexes(headers);
-        int rollIndex = requiredColumn(mapping.rollNumber(), "roll_number", headerIndexes);
-        int branchIndex = requiredColumn(mapping.branch(), "branch", headerIndexes);
-        int yearIndex = optionalColumn(mapping.year(), headerIndexes);
-        int sectionIndex = optionalColumn(mapping.section(), headerIndexes);
-        int nameIndex = optionalColumn(mapping.name(), headerIndexes);
-        requireDistinctIndexes(rollIndex, branchIndex, yearIndex, sectionIndex, nameIndex);
+        int rollIndex = findColumn(mapping.rollNumber(), "roll number", headerIndexes, true, "roll no");
+        int branchIndex = findColumn(mapping.branch(), "branch", headerIndexes, true);
+        int yearIndex = findColumn(mapping.year(), "year", headerIndexes, false, "year of study");
+        int sectionIndex = findColumn(mapping.section(), "section", headerIndexes, false);
+        int nameIndex = findColumn(mapping.name(), "name", headerIndexes, false, "student name");
+        int regulationIndex = findColumn(mapping.regulation(), "regulation", headerIndexes, false);
+        requireDistinctIndexes(rollIndex, branchIndex, yearIndex, sectionIndex, nameIndex, regulationIndex);
 
         Map<String, String> branches = configuredBranches();
         List<CsvRow> dataRows = rows.subList(1, rows.size());
         Map<String, Integer> rollCounts = rollNumberCounts(dataRows, rollIndex);
         MutableResult result = new MutableResult();
+        UUID importerId = userId(username);
 
         for (CsvRow row : dataRows) {
             if (isBlankRow(row.values())) continue;
+            if (row.values().size() != headers.size()) {
+                result.reject(row.lineNumber(), "The number of fields does not match the header.", "");
+                continue;
+            }
             String rollNumber = normalizeRollNumber(valueAt(row, rollIndex));
             if (rollNumber.isEmpty()) {
                 result.reject(row.lineNumber(), "Roll number is required.", rollNumber);
@@ -99,17 +105,16 @@ public class StudentService {
             }
             StudentData student;
             try {
-                student = parseStudent(row, rollNumber, branchIndex, yearIndex, sectionIndex, nameIndex,
+                student = parseStudent(row, rollNumber, branchIndex, yearIndex, sectionIndex, nameIndex, regulationIndex,
                         branches, branchScope);
             } catch (IllegalArgumentException exception) {
                 result.reject(row.lineNumber(), exception.getMessage(), rollNumber);
                 continue;
             }
-            saveStudent(row.lineNumber(), student, result);
+            saveStudent(row.lineNumber(), student, importerId, result);
         }
 
         StudentImportResult importResult = result.toResult();
-        UUID importerId = userId(username);
         UUID importId = UUID.randomUUID();
         try {
             jdbcTemplate.update("""
@@ -135,19 +140,19 @@ public class StudentService {
         List<StudentView> students;
         if (normalizedSearch.isEmpty()) {
             students = branchScope == null
-                    ? queryStudents("SELECT id, roll_number, name, branch, year_of_study, section, created_at, updated_at "
+                    ? queryStudents("SELECT id, roll_number, name, branch, year_of_study, section, regulation, created_at, updated_at "
                             + "FROM students ORDER BY roll_number")
-                    : jdbcTemplate.query("SELECT id, roll_number, name, branch, year_of_study, section, created_at, updated_at "
+                    : jdbcTemplate.query("SELECT id, roll_number, name, branch, year_of_study, section, regulation, created_at, updated_at "
                                     + "FROM students WHERE branch = ? ORDER BY roll_number",
                             (rs, row) -> studentView(rs), branchScope);
         } else {
             students = branchScope == null ? jdbcTemplate.query("""
-                    SELECT id, roll_number, name, branch, year_of_study, section, created_at, updated_at
+                    SELECT id, roll_number, name, branch, year_of_study, section, regulation, created_at, updated_at
                     FROM students WHERE POSITION(? IN roll_number) > 0
                     ORDER BY roll_number
                     """, (rs, row) -> studentView(rs), normalizedSearch)
                     : jdbcTemplate.query("""
-                    SELECT id, roll_number, name, branch, year_of_study, section, created_at, updated_at
+                    SELECT id, roll_number, name, branch, year_of_study, section, regulation, created_at, updated_at
                     FROM students WHERE branch = ? AND POSITION(? IN roll_number) > 0
                     ORDER BY roll_number
                     """, (rs, row) -> studentView(rs), branchScope, normalizedSearch);
@@ -162,7 +167,7 @@ public class StudentService {
                        i.result_json::text AS result_json
                 FROM student_imports i
                 JOIN users uploader ON uploader.id = i.uploaded_by
-                WHERE (? IS NULL OR i.branch_scope = ?)
+                WHERE (CAST(? AS text) IS NULL OR i.branch_scope = ?)
                 ORDER BY i.uploaded_at DESC, i.id DESC
                 """, (rs, row) -> new StudentImportView(
                 rs.getObject("id", UUID.class), rs.getString("uploaded_by"),
@@ -170,19 +175,24 @@ public class StudentService {
                 readResult(rs.getString("result_json"))), branchScope, branchScope);
     }
 
-    private void saveStudent(int lineNumber, StudentData student, MutableResult result) {
-        List<StudentView> existing = jdbcTemplate.query("""
-                SELECT id, roll_number, name, branch, year_of_study, section, created_at, updated_at
-                FROM students WHERE roll_number = ? FOR UPDATE
-                """, (rs, row) -> studentView(rs), student.rollNumber());
+    private void saveStudent(int lineNumber, StudentData student, UUID importerId, MutableResult result) {
+        List<StudentView> existing = lockedByRollNumber(student.rollNumber());
         if (existing.isEmpty()) {
-            jdbcTemplate.update("""
-                    INSERT INTO students (id, roll_number, name, branch, year_of_study, section)
-                    VALUES (?, ?, ?, ?, ?, ?)
+            int inserted = jdbcTemplate.update("""
+                    INSERT INTO students (id, roll_number, name, branch, year_of_study, section, regulation, created_by)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT (roll_number) DO NOTHING
                     """, UUID.randomUUID(), student.rollNumber(), student.name(), student.branch(),
-                    student.yearOfStudy(), student.section());
-            result.addedCount++;
-            return;
+                    student.yearOfStudy(), student.section(), student.regulation(), importerId);
+            if (inserted == 1) {
+                result.addedCount++;
+                return;
+            }
+            existing = lockedByRollNumber(student.rollNumber());
+            if (existing.isEmpty()) {
+                result.reject(lineNumber, "This record changed during the import. Please retry.", student.rollNumber());
+                return;
+            }
         }
 
         StudentView old = existing.get(0);
@@ -190,6 +200,11 @@ public class StudentService {
             result.reject(lineNumber, "This roll number already belongs to a different branch.", student.rollNumber());
             return;
         }
+        // An omitted or blank optional CSV field must not erase a saved value.
+        student = new StudentData(student.rollNumber(), student.name() == null ? old.name() : student.name(),
+                student.branch(), student.yearOfStudy() == null ? old.yearOfStudy() : student.yearOfStudy(),
+                student.section() == null ? old.section() : student.section(),
+                student.regulation() == null ? old.regulation() : student.regulation());
         StudentSnapshot oldValues = snapshot(old);
         StudentSnapshot newValues = snapshot(student);
         if (oldValues.equals(newValues)) {
@@ -197,11 +212,18 @@ public class StudentService {
             return;
         }
         jdbcTemplate.update("""
-                UPDATE students SET name = ?, year_of_study = ?, section = ?, updated_at = CURRENT_TIMESTAMP
+                UPDATE students SET name = ?, year_of_study = ?, section = ?, regulation = ?, updated_at = CURRENT_TIMESTAMP
                 WHERE id = ?
-                """, student.name(), student.yearOfStudy(), student.section(), old.id());
+                """, student.name(), student.yearOfStudy(), student.section(), student.regulation(), old.id());
         result.updatedCount++;
         result.updated.add(new UpdatedStudent(lineNumber, student.rollNumber(), oldValues, newValues));
+    }
+
+    private List<StudentView> lockedByRollNumber(String rollNumber) {
+        return jdbcTemplate.query("""
+                SELECT id, roll_number, name, branch, year_of_study, section, regulation, created_at, updated_at
+                FROM students WHERE roll_number = ? FOR UPDATE
+                """, (rs, row) -> studentView(rs), rollNumber);
     }
 
     private StudentData parseStudent(
@@ -211,6 +233,7 @@ public class StudentService {
             int yearIndex,
             int sectionIndex,
             int nameIndex,
+            int regulationIndex,
             Map<String, String> branches,
             String branchScope) {
         if (rollNumber.length() > 120) throw new IllegalArgumentException("Roll number is longer than 120 characters.");
@@ -233,7 +256,8 @@ public class StudentService {
         String name = nameInput.isEmpty() ? null : nameInput;
         if (section != null && section.length() > 80) throw new IllegalArgumentException("Section is longer than 80 characters.");
         if (name != null && name.length() > 200) throw new IllegalArgumentException("Name is longer than 200 characters.");
-        return new StudentData(rollNumber, name, branch, year, section);
+        String regulation = normalizeRegulation(valueAt(row, regulationIndex));
+        return new StudentData(rollNumber, name, branch, year, section, regulation);
     }
 
     private ColumnMapping loadColumnMapping() {
@@ -242,7 +266,7 @@ public class StudentService {
             ColumnMapping mapping = new ColumnMapping(
                     configuredHeader(root, "roll_number"), configuredHeader(root, "branch"),
                     configuredHeader(root, "year"), configuredHeader(root, "section"),
-                    configuredHeader(root, "name"));
+                    configuredHeader(root, "name"), configuredHeader(root, "regulation"));
             if (mapping.rollNumber() == null || mapping.branch() == null) {
                 throw new IllegalArgumentException("Required roll_number and branch mappings are missing.");
             }
@@ -253,7 +277,7 @@ public class StudentService {
         }
     }
 
-    private Map<String, String> configuredBranches() {
+    Map<String, String> configuredBranches() {
         try (var input = Files.newInputStream(referenceDataFile)) {
             JsonNode root = objectMapper.readTree(input);
             JsonNode branchValues = root.get("branches");
@@ -276,7 +300,7 @@ public class StudentService {
                 SELECT i.id, i.source_filename, i.uploaded_at, uploader.username AS uploaded_by,
                        i.result_json::text AS result_json
                 FROM student_imports i JOIN users uploader ON uploader.id = i.uploaded_by
-                WHERE i.id = ? AND (? IS NULL OR i.branch_scope = ?)
+                WHERE i.id = ? AND (CAST(? AS text) IS NULL OR i.branch_scope = ?)
                 """, (rs, row) -> new StudentImportView(
                 rs.getObject("id", UUID.class), rs.getString("uploaded_by"),
                 rs.getTimestamp("uploaded_at").toInstant().toString(), rs.getString("source_filename"),
@@ -295,14 +319,14 @@ public class StudentService {
         return jdbcTemplate.query(sql, (rs, row) -> studentView(rs));
     }
 
-    private static StudentView studentView(java.sql.ResultSet rs) throws java.sql.SQLException {
+    static StudentView studentView(java.sql.ResultSet rs) throws java.sql.SQLException {
         return new StudentView(rs.getObject("id", UUID.class), rs.getString("roll_number"),
                 rs.getString("name"), rs.getString("branch"), rs.getObject("year_of_study", Integer.class),
-                rs.getString("section"), rs.getTimestamp("created_at").toInstant().toString(),
+                rs.getString("section"), rs.getString("regulation"), rs.getTimestamp("created_at").toInstant().toString(),
                 rs.getTimestamp("updated_at").toInstant().toString());
     }
 
-    private UUID userId(String username) {
+    UUID userId(String username) {
         List<UUID> ids = jdbcTemplate.query("SELECT id FROM users WHERE username = ? AND enabled = TRUE",
                 (rs, row) -> rs.getObject("id", UUID.class), username);
         if (ids.isEmpty()) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "The signed-in account is not enabled.");
@@ -316,14 +340,21 @@ public class StudentService {
         return text.isEmpty() ? null : text;
     }
 
-    private static int requiredColumn(String name, String field, Map<String, Integer> headers) {
-        Integer index = headers.get(name);
-        if (index == null) throw badRequest("The CSV is missing the mapped " + field + " column named '" + name + "'.");
-        return index;
-    }
-
-    private static int optionalColumn(String name, Map<String, Integer> headers) {
-        return name == null ? -1 : headers.getOrDefault(name, -1);
+    private static int findColumn(String configured, String field, Map<String, Integer> headers,
+                                  boolean required, String... aliases) {
+        Set<Integer> matches = new HashSet<>();
+        if (configured != null && headers.containsKey(headerKey(configured))) {
+            matches.add(headers.get(headerKey(configured)));
+        }
+        List<String> names = new ArrayList<>(List.of(aliases));
+        names.add(field);
+        for (String name : names) {
+            Integer index = headers.get(headerKey(name));
+            if (index != null) matches.add(index);
+        }
+        if (matches.size() > 1) throw badRequest("More than one CSV column matches " + field + ".");
+        if (matches.isEmpty() && required) throw badRequest("The CSV is missing the " + field + " column.");
+        return matches.isEmpty() ? -1 : matches.iterator().next();
     }
 
     private static void requireDistinctIndexes(int... indexes) {
@@ -346,11 +377,26 @@ public class StudentService {
     private static Map<String, Integer> headerIndexes(List<String> headers) {
         Map<String, Integer> indexes = new HashMap<>();
         for (int i = 0; i < headers.size(); i++) {
-            if (indexes.putIfAbsent(headers.get(i), i) != null) {
+            String key = headerKey(headers.get(i));
+            if (key.isEmpty()) continue;
+            if (indexes.putIfAbsent(key, i) != null) {
                 throw badRequest("The CSV contains a duplicate column heading: " + headers.get(i) + ".");
             }
         }
         return indexes;
+    }
+
+    private static String headerKey(String value) {
+        return value.toLowerCase(Locale.ROOT).replaceAll("[\\s_\\-]+", "");
+    }
+
+    static String normalizeRegulation(String value) {
+        String regulation = value == null ? "" : value.trim().toUpperCase(Locale.ROOT);
+        if (regulation.isEmpty()) return null;
+        if (!regulation.matches("R[0-9]{2}")) {
+            throw new IllegalArgumentException("Regulation must have the form R23 or R26.");
+        }
+        return regulation;
     }
 
     private static Map<String, Integer> rollNumberCounts(List<CsvRow> rows, int rollIndex) {
@@ -371,7 +417,7 @@ public class StudentService {
         return index < 0 || index >= row.values().size() ? "" : row.values().get(index);
     }
 
-    private static String normalizeRollNumber(String value) {
+    static String normalizeRollNumber(String value) {
         return value == null ? "" : value.replaceAll("\\s+", "").toUpperCase(Locale.ROOT);
     }
 
@@ -390,11 +436,11 @@ public class StudentService {
     }
 
     private static StudentSnapshot snapshot(StudentView student) {
-        return new StudentSnapshot(student.rollNumber(), student.name(), student.branch(), student.yearOfStudy(), student.section());
+        return new StudentSnapshot(student.rollNumber(), student.name(), student.branch(), student.yearOfStudy(), student.section(), student.regulation());
     }
 
     private static StudentSnapshot snapshot(StudentData student) {
-        return new StudentSnapshot(student.rollNumber(), student.name(), student.branch(), student.yearOfStudy(), student.section());
+        return new StudentSnapshot(student.rollNumber(), student.name(), student.branch(), student.yearOfStudy(), student.section(), student.regulation());
     }
 
     private static String displayFilename(String originalFilename) {
@@ -423,9 +469,9 @@ public class StudentService {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
     }
 
-    private record ColumnMapping(String rollNumber, String branch, String year, String section, String name) {}
+    private record ColumnMapping(String rollNumber, String branch, String year, String section, String name, String regulation) {}
 
-    private record StudentData(String rollNumber, String name, String branch, Integer yearOfStudy, String section) {}
+    private record StudentData(String rollNumber, String name, String branch, Integer yearOfStudy, String section, String regulation) {}
 
     private static class MutableResult {
         int addedCount;
@@ -447,10 +493,10 @@ public class StudentService {
     }
 
     public record StudentView(
-            UUID id, String rollNumber, String name, String branch, Integer yearOfStudy, String section,
+            UUID id, String rollNumber, String name, String branch, Integer yearOfStudy, String section, String regulation,
             String createdAt, String updatedAt) {}
 
-    public record StudentSnapshot(String rollNumber, String name, String branch, Integer yearOfStudy, String section) {}
+    public record StudentSnapshot(String rollNumber, String name, String branch, Integer yearOfStudy, String section, String regulation) {}
 
     public record UpdatedStudent(int lineNumber, String rollNumber, StudentSnapshot oldValues, StudentSnapshot newValues) {}
 

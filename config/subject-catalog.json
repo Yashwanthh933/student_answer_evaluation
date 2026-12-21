@@ -4625,6 +4625,4956 @@
       "semester": 2,
       "subjectName": "Project Work",
       "courseCode": "23CSE704"
+    },
+    {
+      "id": "R23-CIVIL-Y1S1-23ENG101",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Communicative English",
+      "courseCode": "23ENG101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S1-23MAT101",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Linear Algebra and Calculus",
+      "courseCode": "23MAT101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S1-23CHE101",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Chemistry",
+      "courseCode": "23CHE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S1-23CME101",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Basic Civil and Mechanical Engineering",
+      "courseCode": "23CME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S1-23CSE101",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Programming",
+      "courseCode": "23CSE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S1-23ENG201",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Communicative English Laboratory",
+      "courseCode": "23ENG201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S1-23CHE201",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Chemistry Laboratory",
+      "courseCode": "23CHE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S1-23CSE201",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Computer Programming Laboratory",
+      "courseCode": "23CSE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S1-23ME201",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Workshop",
+      "courseCode": "23ME201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S1-23HUM201",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Health and Wellness, Yoga and Sports",
+      "courseCode": "23HUM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S2-23MAT102",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Differential Equations and Vector Calculus",
+      "courseCode": "23MAT102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S2-23PHY101",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Physics",
+      "courseCode": "23PHY101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S2-23EEE101",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "23EEE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S2-23ME101",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "23ME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S2-23CE101",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Mechanics",
+      "courseCode": "23CE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S2-23PHY201",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Physics Laboratory",
+      "courseCode": "23PHY201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S2-23EEE201",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Electrical and Electronics Engineering Workshop",
+      "courseCode": "23EEE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S2-23CSE202",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "IT Workshop",
+      "courseCode": "23CSE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S2-23CE201",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Mechanics and Building Practices Laboratory",
+      "courseCode": "23CE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y1S2-23HUM202",
+      "branch": "Civil",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "NSS / NCC / Scouts and Guides / Community Service",
+      "courseCode": "23HUM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S1-23HUM101",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Universal Human Values",
+      "courseCode": "23HUM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S1-23MAT103",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Probability and Statistics for Engineers",
+      "courseCode": "23MAT103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S1-23CE102",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Strength of Materials",
+      "courseCode": "23CE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S1-23CE103",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Surveying",
+      "courseCode": "23CE103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S1-23CE104",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Fluid Mechanics and Hydraulics",
+      "courseCode": "23CE104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S1-23CE202",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Surveying Laboratory",
+      "courseCode": "23CE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S1-23CE203",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Strength of Materials Laboratory",
+      "courseCode": "23CE203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S1-23CHE901",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Environmental Science",
+      "courseCode": "23CHE901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S2-23HUM102",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Economics and Financial Accounting For Engineers",
+      "courseCode": "23HUM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S2-23CE105",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Engineering Hydrology",
+      "courseCode": "23CE105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S2-23CE106",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Concrete Technology",
+      "courseCode": "23CE106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S2-23CE107",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Structural Analysis",
+      "courseCode": "23CE107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S2-23CE108",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Environmental Engineering",
+      "courseCode": "23CE108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S2-23CE204",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Concrete Technology Laboratory",
+      "courseCode": "23CE204",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y2S2-23CE205",
+      "branch": "Civil",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Fluid Mechanics and Hydraulics Laboratory",
+      "courseCode": "23CE205",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S1-23CE109",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Water Resources and Irrigation",
+      "courseCode": "23CE109",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S1-23CE110",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Design of Reinforced Concrete Structures",
+      "courseCode": "23CE110",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S1-23CE111",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Geotechnical Engineering",
+      "courseCode": "23CE111",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S1-23PHY102",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Quantum Technologies and Applications",
+      "courseCode": "23PHY102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S1-23CE206",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Geotechnical Engineering Laboratory",
+      "courseCode": "23CE206",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S1-23CE207",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Environmental Engineering Laboratory",
+      "courseCode": "23CE207",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S1-23ECE501",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Tinkering Laboratory",
+      "courseCode": "23ECE501",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S1-23CE701",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship I",
+      "courseCode": "23CE701",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S2-23CE112",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Design of Steel Structures",
+      "courseCode": "23CE112",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S2-23CE113",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Highway Engineering",
+      "courseCode": "23CE113",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S2-23CE114",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Construction Planning and Management",
+      "courseCode": "23CE114",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S2-23CE208",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Highway Engineering Laboratory",
+      "courseCode": "23CE208",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S2-23CE209",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "IOT in Civil Engineering Laboratory",
+      "courseCode": "23CE209",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S2-23ENG901",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Technical paper writing and IPR",
+      "courseCode": "23ENG901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y3S2-23CE801",
+      "branch": "Civil",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Workshop",
+      "courseCode": "23CE801",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y4S1-23CE115",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Finite Element Methods",
+      "courseCode": "23CE115",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y4S1-23HUM901",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Gender Sensitization",
+      "courseCode": "23HUM901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y4S1-23CE702",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship II",
+      "courseCode": "23CE702",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y4S2-23CE703",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Internship",
+      "courseCode": "23CE703",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CIVIL-Y4S2-23CE704",
+      "branch": "Civil",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Project Work",
+      "courseCode": "23CE704",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S1-23MAT101",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Linear Algebra and Calculus",
+      "courseCode": "23MAT101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S1-23PHY101",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics",
+      "courseCode": "23PHY101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S1-23EEE101",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "23EEE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S1-23CSE101",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Programming",
+      "courseCode": "23CSE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S1-23ME101",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "23ME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S1-23PHY201",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics Laboratory",
+      "courseCode": "23PHY201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S1-23EEE201",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Electrical and Electronics Engineering Workshop",
+      "courseCode": "23EEE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S1-23CSE201",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Computer Programming Laboratory",
+      "courseCode": "23CSE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S1-23CSE202",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "IT Workshop",
+      "courseCode": "23CSE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S1-23HUM202",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "NSS / NCC / Scouts and Guides / Community Service",
+      "courseCode": "23HUM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S2-23ENG101",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Communicative English",
+      "courseCode": "23ENG101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S2-23MAT102",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Differential Equations and Vector Calculus",
+      "courseCode": "23MAT102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S2-23CHE102",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry",
+      "courseCode": "23CHE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S2-23CME101",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Civil and Mechanical Engineering",
+      "courseCode": "23CME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S2-23EEE102",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Electrical Circuits Analysis - I",
+      "courseCode": "23EEE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S2-23ENG201",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Communicative English Laboratory",
+      "courseCode": "23ENG201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S2-23CHE202",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "23CHE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S2-23ME201",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Workshop",
+      "courseCode": "23ME201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S2-23EEE202",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Electrical Circuits Laboratory",
+      "courseCode": "23EEE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y1S2-23HUM201",
+      "branch": "EEE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Health and Wellness, Yoga and Sports",
+      "courseCode": "23HUM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S1-23HUM101",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Universal Human Values",
+      "courseCode": "23HUM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S1-23MAT104",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Complex Variables and Transforms",
+      "courseCode": "23MAT104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S1-23EEE103",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Electromagnetic Field Theory",
+      "courseCode": "23EEE103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S1-23EEE104",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Electrical Circuit Analysis - II",
+      "courseCode": "23EEE104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S1-23EEE105",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "DC Machines and Transformers",
+      "courseCode": "23EEE105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S1-23EEE203",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Electrical Circuit Analysis and Simulation Laboratory",
+      "courseCode": "23EEE203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S1-23EEE204",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "DC Machines and Transformers Laboratory",
+      "courseCode": "23EEE204",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S1-23CHE901",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Environmental Science",
+      "courseCode": "23CHE901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S2-23HUM102",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Economics and Financial Accounting For Engineers",
+      "courseCode": "23HUM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S2-23EEE106",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Analog Circuits",
+      "courseCode": "23EEE106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S2-23EEE107",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Power Systems I",
+      "courseCode": "23EEE107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S2-23EEE108",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Induction and Synchronous Machines",
+      "courseCode": "23EEE108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S2-23EEE109",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Control Systems",
+      "courseCode": "23EEE109",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S2-23EEE205",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Induction and Synchronous Machines Laboratory",
+      "courseCode": "23EEE205",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y2S2-23EEE206",
+      "branch": "EEE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Control Systems Laboratory",
+      "courseCode": "23EEE206",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S1-23EEE110",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Power Electronics",
+      "courseCode": "23EEE110",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S1-23EEE111",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Digital Circuits",
+      "courseCode": "23EEE111",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S1-23EEE112",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Power Systems II",
+      "courseCode": "23EEE112",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S1-23PHY102",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Quantum Technologies and Applications",
+      "courseCode": "23PHY102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S1-23EEE207",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Power Electronics Laboratory",
+      "courseCode": "23EEE207",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S1-23EEE208",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Analog and Digital Circuits Laboratory",
+      "courseCode": "23EEE208",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S1-23ECE501",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Tinkering Laboratory",
+      "courseCode": "23ECE501",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S1-23EEE701",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship I",
+      "courseCode": "23EEE701",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S2-23EEE113",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Electrical Measurements and Instrumentation",
+      "courseCode": "23EEE113",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S2-23EEE114",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Microprocessors and Microcontrollers",
+      "courseCode": "23EEE114",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S2-23EEE115",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Power System Analysis",
+      "courseCode": "23EEE115",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S2-23EEE209",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Electrical Measurements and Instrumentation Laboratory",
+      "courseCode": "23EEE209",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S2-23EEE210",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Microprocessors and Microcontrollers Laboratory",
+      "courseCode": "23EEE210",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S2-23ENG901",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Technical Paper Writing and IPR",
+      "courseCode": "23ENG901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y3S2-23EEE801",
+      "branch": "EEE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Workshop",
+      "courseCode": "23EEE801",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y4S1-23EEE116",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Power System Operation and Control",
+      "courseCode": "23EEE116",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y4S1-23HUM901",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Gender Sensitization",
+      "courseCode": "23HUM901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y4S1-23EEE702",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship II",
+      "courseCode": "23EEE702",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y4S2-23EEE703",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Internship",
+      "courseCode": "23EEE703",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-EEE-Y4S2-23EEE704",
+      "branch": "EEE",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Project Work",
+      "courseCode": "23EEE704",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S1-23ENG101",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Communicative English",
+      "courseCode": "23ENG101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S1-23MAT101",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Linear Algebra and Calculus",
+      "courseCode": "23MAT101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S1-23CHE101",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Chemistry",
+      "courseCode": "23CHE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S1-23CME101",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Basic Civil and Mechanical Engineering",
+      "courseCode": "23CME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S1-23CSE101",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Programming",
+      "courseCode": "23CSE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S1-23ENG201",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Communicative English Laboratory",
+      "courseCode": "23ENG201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S1-23CHE201",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Chemistry Laboratory",
+      "courseCode": "23CHE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S1-23CSE201",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Computer Programming Laboratory",
+      "courseCode": "23CSE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S1-23ME201",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Workshop",
+      "courseCode": "23ME201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S1-23HUM201",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Health and Wellness, Yoga and Sports",
+      "courseCode": "23HUM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S2-23MAT102",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Differential Equations and Vector Calculus",
+      "courseCode": "23MAT102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S2-23PHY101",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Physics",
+      "courseCode": "23PHY101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S2-23EEE101",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "23EEE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S2-23ME101",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "23ME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S2-23ME102",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Mechanics",
+      "courseCode": "23ME102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S2-23PHY201",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Physics Laboratory",
+      "courseCode": "23PHY201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S2-23EEE201",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Electrical and Electronics Engineering Workshop",
+      "courseCode": "23EEE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S2-23CSE202",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "IT Workshop",
+      "courseCode": "23CSE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S2-23ME202",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Mechanics Laboratory",
+      "courseCode": "23ME202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y1S2-23HUM202",
+      "branch": "Mechanical",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "NSS / NCC / Scouts and Guides / Community Service",
+      "courseCode": "23HUM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S1-23HUM101",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Universal Human Values",
+      "courseCode": "23HUM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S1-23MAT105",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Numerical Methods",
+      "courseCode": "23MAT105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S1-23ME103",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Thermodynamics",
+      "courseCode": "23ME103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S1-23ME104",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Mechanics of Solids",
+      "courseCode": "23ME104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S1-23ME105",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Materials Science and Engineering",
+      "courseCode": "23ME105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S1-23ME203",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Mechanics of Solids and Materials Science Laboratory",
+      "courseCode": "23ME203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S1-23ME204",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Computer Aided Machine Drawing Laboratory",
+      "courseCode": "23ME204",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S1-23CHE901",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Environmental Science",
+      "courseCode": "23CHE901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S2-23HUM102",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Economics and Financial Accounting For Engineers",
+      "courseCode": "23HUM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S2-23MAT103",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Probability and Statistics for Engineers",
+      "courseCode": "23MAT103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S2-23ME106",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Manufacturing Technology I",
+      "courseCode": "23ME106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S2-23ME107",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Fluid Mechanics and Hydraulic Machines",
+      "courseCode": "23ME107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S2-23ME108",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Theory of Machines",
+      "courseCode": "23ME108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S2-23ME205",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Fluid Mechanics and Hydraulic Machines Laboratory",
+      "courseCode": "23ME205",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y2S2-23ME206",
+      "branch": "Mechanical",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Manufacturing Technology Laboratory",
+      "courseCode": "23ME206",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S1-23ME109",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Manufacturing Technology II",
+      "courseCode": "23ME109",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S1-23ME110",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Heat Transfer",
+      "courseCode": "23ME110",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S1-23ME111",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Metrology and Measurements",
+      "courseCode": "23ME111",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S1-23PHY102",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Quantum Technologies and Applications",
+      "courseCode": "23PHY102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S1-23ME207",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Heat Transfer Laboratory",
+      "courseCode": "23ME207",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S1-23ME208",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Machine Tools and Metrology Laboratory",
+      "courseCode": "23ME208",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S1-23ECE501",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Tinkering Laboratory",
+      "courseCode": "23ECE501",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S1-23ME701",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship I",
+      "courseCode": "23ME701",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S2-23ME112",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Thermal Engineering",
+      "courseCode": "23ME112",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S2-23ME113",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "CAD/CAM",
+      "courseCode": "23ME113",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S2-23ME114",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Design of Machine Elements",
+      "courseCode": "23ME114",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S2-23ME209",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Thermal Engineering Laboratory",
+      "courseCode": "23ME209",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S2-23ME210",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "CAD/CAM Laboratory",
+      "courseCode": "23ME210",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S2-23ENG901",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Technical Paper Writing and IPR",
+      "courseCode": "23ENG901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y3S2-23ME801",
+      "branch": "Mechanical",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Workshop",
+      "courseCode": "23ME801",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y4S1-23ME115",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "AI and ML for Mechanical Engineering",
+      "courseCode": "23ME115",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y4S1-23HUM901",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Gender Sensitization",
+      "courseCode": "23HUM901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y4S1-23ME702",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship II",
+      "courseCode": "23ME702",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y4S2-23ME703",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Internship",
+      "courseCode": "23ME703",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-MECHANICAL-Y4S2-23ME704",
+      "branch": "Mechanical",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Project Work",
+      "courseCode": "23ME704",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S1-23MAT101",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Linear Algebra and Calculus",
+      "courseCode": "23MAT101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S1-23PHY101",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics",
+      "courseCode": "23PHY101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S1-23EEE101",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "23EEE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S1-23CSE101",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Programming",
+      "courseCode": "23CSE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S1-23ME101",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "23ME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S1-23PHY201",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics Laboratory",
+      "courseCode": "23PHY201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S1-23EEE201",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Electrical and Electronics Engineering Workshop",
+      "courseCode": "23EEE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S1-23CSE201",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Computer Programming Laboratory",
+      "courseCode": "23CSE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S1-23CSE202",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "IT Workshop",
+      "courseCode": "23CSE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S1-23HUM202",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "NSS / NCC / Scouts and Guides / Community Service",
+      "courseCode": "23HUM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S2-23ENG101",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Communicative English",
+      "courseCode": "23ENG101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S2-23MAT102",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Differential Equations and Vector Calculus",
+      "courseCode": "23MAT102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S2-23CHE102",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry",
+      "courseCode": "23CHE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S2-23CME101",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Civil and Mechanical Engineering",
+      "courseCode": "23CME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S2-23ECE101",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Network Analysis",
+      "courseCode": "23ECE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S2-23ENG201",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Communicative English Laboratory",
+      "courseCode": "23ENG201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S2-23CHE202",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "23CHE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S2-23ME201",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Workshop",
+      "courseCode": "23ME201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S2-23ECE201",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Network Analysis and Simulation Laboratory",
+      "courseCode": "23ECE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y1S2-23HUM201",
+      "branch": "ECE",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Health and Wellness, Yoga and Sports",
+      "courseCode": "23HUM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S1-23HUM101",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Universal Human Values",
+      "courseCode": "23HUM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S1-23MAT106",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Complex Variables and Probability Theory",
+      "courseCode": "23MAT106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S1-23ECE102",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Signals and Systems",
+      "courseCode": "23ECE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S1-23ECE103",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Electronic Devices and Circuits",
+      "courseCode": "23ECE103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S1-23ECE104",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Digital Circuits Design",
+      "courseCode": "23ECE104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S1-23ECE202",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Electronic Devices and Circuits Laboratory",
+      "courseCode": "23ECE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S1-23ECE203",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Digital Circuits and Signal Simulation Laboratory",
+      "courseCode": "23ECE203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S1-23CHE901",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Environmental Science",
+      "courseCode": "23CHE901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S2-23HUM102",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Economics and Financial Accounting For Engineers",
+      "courseCode": "23HUM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S2-23ECE105",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Linear Control Systems",
+      "courseCode": "23ECE105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S2-23ECE106",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "EM Waves and Transmission Lines",
+      "courseCode": "23ECE106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S2-23ECE107",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Analog Circuits",
+      "courseCode": "23ECE107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S2-23ECE108",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Analog Communication",
+      "courseCode": "23ECE108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S2-23ECE204",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Analog Circuits Laboratory",
+      "courseCode": "23ECE204",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y2S2-23ECE205",
+      "branch": "ECE",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Analog Communication Laboratory",
+      "courseCode": "23ECE205",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S1-23ECE109",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Analog and Digital IC Applications",
+      "courseCode": "23ECE109",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S1-23ECE110",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Digital Communication",
+      "courseCode": "23ECE110",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S1-23ECE111",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Microprocessors and Microcontrollers",
+      "courseCode": "23ECE111",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S1-23PHY102",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Quantum Technologies and Applications",
+      "courseCode": "23PHY102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S1-23ECE206",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Digital Communication Laboratory",
+      "courseCode": "23ECE206",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S1-23ECE207",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Microprocessors and Microcontrollers Laboratory",
+      "courseCode": "23ECE207",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S1-23ECE501",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Tinkering Laboratory",
+      "courseCode": "23ECE501",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S1-23ECE701",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship I",
+      "courseCode": "23ECE701",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S2-23ECE112",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Digital Signal Processing",
+      "courseCode": "23ECE112",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S2-23ECE113",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Microwave and Optical Communications",
+      "courseCode": "23ECE113",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S2-23ECE114",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "VLSI Design",
+      "courseCode": "23ECE114",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S2-23ECE208",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Microwave and Optical Communications Laboratory",
+      "courseCode": "23ECE208",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S2-23ECE209",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "VLSI Design Laboratory",
+      "courseCode": "23ECE209",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S2-23ENG901",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Technical Paper Writing and IPR",
+      "courseCode": "23ENG901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y3S2-23ECE801",
+      "branch": "ECE",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Workshop",
+      "courseCode": "23ECE801",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y4S1-23ECE115",
+      "branch": "ECE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Antennas and Wave Propagation",
+      "courseCode": "23ECE115",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y4S1-23HUM901",
+      "branch": "ECE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Gender Sensitization",
+      "courseCode": "23HUM901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y4S1-23ECE702",
+      "branch": "ECE",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship II",
+      "courseCode": "23ECE702",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y4S2-23ECE703",
+      "branch": "ECE",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Internship",
+      "courseCode": "23ECE703",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-ECE-Y4S2-23ECE704",
+      "branch": "ECE",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Project Work",
+      "courseCode": "23ECE704",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S1-23ENG101",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Communicative English",
+      "courseCode": "23ENG101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S1-23MAT101",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Linear Algebra and Calculus",
+      "courseCode": "23MAT101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S1-23CHE102",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Chemistry",
+      "courseCode": "23CHE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S1-23CME101",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Basic Civil and Mechanical Engineering",
+      "courseCode": "23CME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S1-23CSE101",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Programming",
+      "courseCode": "23CSE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S1-23ENG201",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Communicative English Laboratory",
+      "courseCode": "23ENG201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S1-23CHE202",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "23CHE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S1-23CSE201",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Computer Programming Laboratory",
+      "courseCode": "23CSE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S1-23ME201",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Workshop",
+      "courseCode": "23ME201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S1-23HUM201",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Health and Wellness, Yoga and Sports",
+      "courseCode": "23HUM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S2-23MAT102",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Differential Equations and Vector Calculus",
+      "courseCode": "23MAT102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S2-23PHY101",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Physics",
+      "courseCode": "23PHY101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S2-23EEE101",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "23EEE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S2-23ME101",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "23ME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S2-23CSE102",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures",
+      "courseCode": "23CSE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S2-23PHY201",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Physics Laboratory",
+      "courseCode": "23PHY201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S2-23EEE201",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Electrical and Electronics Engineering Workshop",
+      "courseCode": "23EEE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S2-23CSE202",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "IT Workshop",
+      "courseCode": "23CSE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S2-23CSE203",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures Laboratory",
+      "courseCode": "23CSE203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y1S2-23HUM202",
+      "branch": "CS-AI",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "NSS / NCC / Scouts and Guides / Community Service",
+      "courseCode": "23HUM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S1-23HUM101",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Universal Human Values",
+      "courseCode": "23HUM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S1-23HUM102",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Economics and Financial Accounting For Engineers",
+      "courseCode": "23HUM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S1-23MAT107",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "23MAT107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S1-23CAI101",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Principles of Artificial Intelligence",
+      "courseCode": "23CAI101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S1-23CAI102",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Advanced Data Structures and Algorithms Analysis",
+      "courseCode": "23CAI102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S1-23CAI104",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Management Systems",
+      "courseCode": "23CAI104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S1-23CAI201",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Advanced Data Structures and Algorithms Analysis Laboratory",
+      "courseCode": "23CAI201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S1-23CAI202",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Management Systems Laboratory",
+      "courseCode": "23CAI202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S2-23MAT108",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "23MAT108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S2-23CAI103",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Digital Logic and Computer Organization",
+      "courseCode": "23CAI103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S2-23CAI105",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Machine Learning",
+      "courseCode": "23CAI105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S2-23CAI106",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Object-Oriented Programming Through JAVA",
+      "courseCode": "23CAI106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S2-23CAI203",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Artificial Intelligence and Machine Learning Laboratory",
+      "courseCode": "23CAI203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S2-23CAI204",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Object-Oriented Programming Through JAVA Laboratory",
+      "courseCode": "23CAI204",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y2S2-23CHE901",
+      "branch": "CS-AI",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Environmental Science",
+      "courseCode": "23CHE901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S1-23CAI107",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Big Data Analytics and AI Applications",
+      "courseCode": "23CAI107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S1-23CAI108",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Cloud Computing for AI",
+      "courseCode": "23CAI108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S1-23CAI109",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Deep Learning",
+      "courseCode": "23CAI109",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S1-23PHY102",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Quantum Technologies and Applications",
+      "courseCode": "23PHY102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S1-23CAI205",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Big Data Analytics Laboratory",
+      "courseCode": "23CAI205",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S1-23CAI206",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Deep Learning Laboratory",
+      "courseCode": "23CAI206",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S1-23ENG901",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Technical Paper Writing and IPR",
+      "courseCode": "23ENG901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S1-23CAI701",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship I",
+      "courseCode": "23CAI701",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S2-23CAI110",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Computer Vision and Image Processing",
+      "courseCode": "23CAI110",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S2-23CAI111",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Natural Language Processing",
+      "courseCode": "23CAI111",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S2-23CAI112",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Exploratory Data Analysis with Python",
+      "courseCode": "23CAI112",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S2-23CAI207",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Computer Vision Laboratory",
+      "courseCode": "23CAI207",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S2-23CAI208",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Natural Language Processing Laboratory",
+      "courseCode": "23CAI208",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S2-23ECE501",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Tinkering Laboratory",
+      "courseCode": "23ECE501",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y3S2-23CAI801",
+      "branch": "CS-AI",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Workshop",
+      "courseCode": "23CAI801",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y4S1-23CAI113",
+      "branch": "CS-AI",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Generative AI",
+      "courseCode": "23CAI113",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y4S1-23HUM901",
+      "branch": "CS-AI",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Gender Sensitization",
+      "courseCode": "23HUM901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y4S1-23CAI702",
+      "branch": "CS-AI",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship II",
+      "courseCode": "23CAI702",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y4S2-23CAI703",
+      "branch": "CS-AI",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Internship",
+      "courseCode": "23CAI703",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CS-AI-Y4S2-23CAI704",
+      "branch": "CS-AI",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Project Work",
+      "courseCode": "23CAI704",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S1-23ENG101",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Communicative English",
+      "courseCode": "23ENG101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S1-23MAT101",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Linear Algebra and Calculus",
+      "courseCode": "23MAT101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S1-23CHE102",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Chemistry",
+      "courseCode": "23CHE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S1-23CME101",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Basic Civil and Mechanical Engineering",
+      "courseCode": "23CME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S1-23CSE101",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Programming",
+      "courseCode": "23CSE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S1-23ENG201",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Communicative English Laboratory",
+      "courseCode": "23ENG201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S1-23CHE202",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "23CHE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S1-23CSE201",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Computer Programming Laboratory",
+      "courseCode": "23CSE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S1-23ME201",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Workshop",
+      "courseCode": "23ME201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S1-23HUM201",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Health and Wellness, Yoga and Sports",
+      "courseCode": "23HUM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S2-23MAT102",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Differential Equations and Vector Calculus",
+      "courseCode": "23MAT102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S2-23PHY101",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Physics",
+      "courseCode": "23PHY101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S2-23EEE101",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "23EEE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S2-23ME101",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "23ME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S2-23CSE102",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures",
+      "courseCode": "23CSE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S2-23PHY201",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Physics Laboratory",
+      "courseCode": "23PHY201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S2-23EEE201",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Electrical and Electronics Engineering Workshop",
+      "courseCode": "23EEE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S2-23CSE202",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "IT Workshop",
+      "courseCode": "23CSE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S2-23CSE203",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures Laboratory",
+      "courseCode": "23CSE203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y1S2-23HUM202",
+      "branch": "Data Science",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "NSS / NCC / Scouts and Guides / Community Service",
+      "courseCode": "23HUM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S1-23HUM101",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Universal Human Values",
+      "courseCode": "23HUM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S1-23HUM102",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Economics and Financial Accounting For Engineers",
+      "courseCode": "23HUM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S1-23MAT107",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "23MAT107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S1-23CSD101",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Systems",
+      "courseCode": "23CSD101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S1-23CSD102",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Design and Analysis of Algorithms",
+      "courseCode": "23CSD102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S1-23CSD104",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "JAVA Programming",
+      "courseCode": "23CSD104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S1-23CSD201",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Systems Laboratory",
+      "courseCode": "23CSD201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S1-23CSD202",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "JAVA Programming Laboratory",
+      "courseCode": "23CSD202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S2-23MAT108",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "23MAT108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S2-23CSD103",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Digital Logic and Computer Organization",
+      "courseCode": "23CSD103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S2-23CSD105",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Introduction to Data Science",
+      "courseCode": "23CSD105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S2-23CSD106",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Data Engineering",
+      "courseCode": "23CSD106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S2-23CSD203",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Data Science Laboratory",
+      "courseCode": "23CSD203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S2-23CSD204",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Data Engineering Laboratory",
+      "courseCode": "23CSD204",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y2S2-23CHE901",
+      "branch": "Data Science",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Environmental Science",
+      "courseCode": "23CHE901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S1-23CSD107",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Machine Learning",
+      "courseCode": "23CSD107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S1-23CSD108",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Big Data Analytics",
+      "courseCode": "23CSD108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S1-23CSD109",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Software Engineering",
+      "courseCode": "23CSD109",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S1-23PHY102",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Quantum Technologies and Applications",
+      "courseCode": "23PHY102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S1-23CSD205",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Machine Learning Laboratory",
+      "courseCode": "23CSD205",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S1-23CSD206",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Big Data Analytics Laboratory",
+      "courseCode": "23CSD206",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S1-23ENG901",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Technical Paper Writing and IPR",
+      "courseCode": "23ENG901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S1-23CSD701",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship I",
+      "courseCode": "23CSD701",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S2-23CSD110",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Deep Learning",
+      "courseCode": "23CSD110",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S2-23CSD111",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Predictive Analytics",
+      "courseCode": "23CSD111",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S2-23CSD112",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Data Visualization",
+      "courseCode": "23CSD112",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S2-23CSD207",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Deep Learning Laboratory",
+      "courseCode": "23CSD207",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S2-23CSD208",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Predictive Analytics and Visualization Laboratory",
+      "courseCode": "23CSD208",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S2-23ECE501",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Tinkering Laboratory",
+      "courseCode": "23ECE501",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y3S2-23CSD801",
+      "branch": "Data Science",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Workshop",
+      "courseCode": "23CSD801",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y4S1-23CSD113",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Data and Information Security",
+      "courseCode": "23CSD113",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y4S1-23HUM901",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Gender Sensitization",
+      "courseCode": "23HUM901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y4S1-23CSD702",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship II",
+      "courseCode": "23CSD702",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y4S2-23CSD703",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Internship",
+      "courseCode": "23CSD703",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-DATA-SCIENCE-Y4S2-23CSD704",
+      "branch": "Data Science",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Project Work",
+      "courseCode": "23CSD704",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S1-23MAT101",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Linear Algebra and Calculus",
+      "courseCode": "23MAT101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S1-23PHY101",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics",
+      "courseCode": "23PHY101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S1-23EEE101",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "23EEE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S1-23CSE101",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Programming",
+      "courseCode": "23CSE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S1-23ME101",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "23ME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S1-23PHY201",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics Laboratory",
+      "courseCode": "23PHY201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S1-23EEE201",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Electrical and Electronics Engineering Workshop",
+      "courseCode": "23EEE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S1-23CSE201",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Computer Programming Laboratory",
+      "courseCode": "23CSE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S1-23CSE202",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "IT Workshop",
+      "courseCode": "23CSE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S1-23HUM202",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "NSS / NCC / Scouts and Guides / Community Service",
+      "courseCode": "23HUM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S2-23ENG101",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Communicative English",
+      "courseCode": "23ENG101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S2-23MAT102",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Differential Equations and Vector Calculus",
+      "courseCode": "23MAT102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S2-23CHE102",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry",
+      "courseCode": "23CHE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S2-23CME101",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Civil and Mechanical Engineering",
+      "courseCode": "23CME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S2-23CSE102",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures",
+      "courseCode": "23CSE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S2-23ENG201",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Communicative English Laboratory",
+      "courseCode": "23ENG201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S2-23CHE202",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "23CHE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S2-23ME201",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Workshop",
+      "courseCode": "23ME201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S2-23CSE203",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures Laboratory",
+      "courseCode": "23CSE203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y1S2-23HUM201",
+      "branch": "Networks",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Health and Wellness, Yoga and Sports",
+      "courseCode": "23HUM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S1-23HUM101",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Universal Human Values",
+      "courseCode": "23HUM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S1-23HUM102",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Economics and Financial Accounting For Engineers",
+      "courseCode": "23HUM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S1-23MAT107",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "23MAT107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S1-23CSN103",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Digital Logic and Computer Organization",
+      "courseCode": "23CSN103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S1-23CSN101",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Object-Oriented Programming Through JAVA",
+      "courseCode": "23CSN101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S1-23CSN102",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Operating Systems",
+      "courseCode": "23CSN102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S1-23CSN201",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Object-Oriented Programming Through JAVA Laboratory",
+      "courseCode": "23CSN201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S1-23CSN202",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Operating Systems Laboratory",
+      "courseCode": "23CSN202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S2-23MAT108",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "23MAT108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S2-23CSN104",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Data Communications and Computer Networks",
+      "courseCode": "23CSN104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S2-23CSN105",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Automata Theory and Compiler Design",
+      "courseCode": "23CSN105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S2-23CSN106",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Advanced Data Structures and Algorithms Analysis",
+      "courseCode": "23CSN106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S2-23CSN203",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Computer Networks Laboratory",
+      "courseCode": "23CSN203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S2-23CSN204",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Advanced Data Structures and Algorithms Analysis Laboratory",
+      "courseCode": "23CSN204",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y2S2-23CHE901",
+      "branch": "Networks",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Environmental Science",
+      "courseCode": "23CHE901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S1-23CSN107",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Cryptography and Network Security",
+      "courseCode": "23CSN107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S1-23CSN108",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Database Management Systems",
+      "courseCode": "23CSN108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S1-23CSN109",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Network Programming",
+      "courseCode": "23CSN109",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S1-23PHY102",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Quantum Technologies and Applications",
+      "courseCode": "23PHY102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S1-23CSN205",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Database Management Systems Laboratory",
+      "courseCode": "23CSN205",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S1-23CSN206",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Network Programming Laboratory",
+      "courseCode": "23CSN206",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S1-23ENG901",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Technical Paper Writing and IPR",
+      "courseCode": "23ENG901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S1-23CSN701",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship I",
+      "courseCode": "23CSN701",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S2-23CSN110",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Software Engineering",
+      "courseCode": "23CSN110",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S2-23CSN111",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Internetworking with TCP/IP",
+      "courseCode": "23CSN111",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S2-23CSN112",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cloud Computing",
+      "courseCode": "23CSN112",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S2-23CSN207",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Internetworking with TCP/IP Laboratory",
+      "courseCode": "23CSN207",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S2-23CSN208",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cloud Computing Laboratory",
+      "courseCode": "23CSN208",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S2-23ECE501",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Tinkering Laboratory",
+      "courseCode": "23ECE501",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y3S2-23CSN801",
+      "branch": "Networks",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Workshop",
+      "courseCode": "23CSN801",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y4S1-23CSN113",
+      "branch": "Networks",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Blockchain Technology",
+      "courseCode": "23CSN113",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y4S1-23HUM901",
+      "branch": "Networks",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Gender Sensitization",
+      "courseCode": "23HUM901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y4S1-23CSN702",
+      "branch": "Networks",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship II",
+      "courseCode": "23CSN702",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y4S2-23CSN703",
+      "branch": "Networks",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Internship",
+      "courseCode": "23CSN703",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-NETWORKS-Y4S2-23CSN704",
+      "branch": "Networks",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Project Work",
+      "courseCode": "23CSN704",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S1-23MAT101",
+      "branch": "CST",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Linear Algebra and Calculus",
+      "courseCode": "23MAT101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S1-23PHY101",
+      "branch": "CST",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics",
+      "courseCode": "23PHY101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S1-23EEE101",
+      "branch": "CST",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "23EEE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S1-23CSE101",
+      "branch": "CST",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Programming",
+      "courseCode": "23CSE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S1-23ME101",
+      "branch": "CST",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "23ME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S1-23PHY201",
+      "branch": "CST",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics Laboratory",
+      "courseCode": "23PHY201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S1-23EEE201",
+      "branch": "CST",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Electrical and Electronics Engineering Workshop",
+      "courseCode": "23EEE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S1-23CSE201",
+      "branch": "CST",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Computer Programming Laboratory",
+      "courseCode": "23CSE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S1-23CSE202",
+      "branch": "CST",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "IT Workshop",
+      "courseCode": "23CSE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S1-23HUM202",
+      "branch": "CST",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "NSS / NCC / Scouts and Guides / Community Service",
+      "courseCode": "23HUM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S2-23ENG101",
+      "branch": "CST",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Communicative English",
+      "courseCode": "23ENG101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S2-23MAT102",
+      "branch": "CST",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Differential Equations and Vector Calculus",
+      "courseCode": "23MAT102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S2-23CHE102",
+      "branch": "CST",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry",
+      "courseCode": "23CHE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S2-23CME101",
+      "branch": "CST",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Civil and Mechanical Engineering",
+      "courseCode": "23CME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S2-23CSE102",
+      "branch": "CST",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures",
+      "courseCode": "23CSE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S2-23ENG201",
+      "branch": "CST",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Communicative English Laboratory",
+      "courseCode": "23ENG201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S2-23CHE202",
+      "branch": "CST",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "23CHE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S2-23ME201",
+      "branch": "CST",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Workshop",
+      "courseCode": "23ME201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S2-23CSE203",
+      "branch": "CST",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures Laboratory",
+      "courseCode": "23CSE203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y1S2-23HUM201",
+      "branch": "CST",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Health and Wellness, Yoga and Sports",
+      "courseCode": "23HUM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S1-23HUM101",
+      "branch": "CST",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Universal Human Values",
+      "courseCode": "23HUM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S1-23HUM102",
+      "branch": "CST",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Economics and Financial Accounting For Engineers",
+      "courseCode": "23HUM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S1-23MAT108",
+      "branch": "CST",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "23MAT108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S1-23CST103",
+      "branch": "CST",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Digital Logic and Computer Organization",
+      "courseCode": "23CST103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S1-23CST101",
+      "branch": "CST",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Object-Oriented Programming Through JAVA",
+      "courseCode": "23CST101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S1-23CST102",
+      "branch": "CST",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Management Systems",
+      "courseCode": "23CST102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S1-23CST201",
+      "branch": "CST",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Object-Oriented Programming Through JAVA Laboratory",
+      "courseCode": "23CST201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S1-23CST202",
+      "branch": "CST",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Management Systems Laboratory",
+      "courseCode": "23CST202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S2-23MAT107",
+      "branch": "CST",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "23MAT107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S2-23CST104",
+      "branch": "CST",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Design and Analysis of Algorithms",
+      "courseCode": "23CST104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S2-23CST105",
+      "branch": "CST",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Operating Systems",
+      "courseCode": "23CST105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S2-23CST106",
+      "branch": "CST",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Computer Networks",
+      "courseCode": "23CST106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S2-23CST203",
+      "branch": "CST",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Design and Analysis of Algorithms Laboratory",
+      "courseCode": "23CST203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S2-23CST204",
+      "branch": "CST",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Computer Networks Laboratory",
+      "courseCode": "23CST204",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y2S2-23CHE901",
+      "branch": "CST",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Environmental Science",
+      "courseCode": "23CHE901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S1-23CST107",
+      "branch": "CST",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Automata Theory and Compiler Design",
+      "courseCode": "23CST107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S1-23CST108",
+      "branch": "CST",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Artificial Intelligence",
+      "courseCode": "23CST108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S1-23CST109",
+      "branch": "CST",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Software Engineering",
+      "courseCode": "23CST109",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S1-23PHY102",
+      "branch": "CST",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Quantum Technologies and Applications",
+      "courseCode": "23PHY102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S1-23CST205",
+      "branch": "CST",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Artificial Intelligence Laboratory",
+      "courseCode": "23CST205",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S1-23CST206",
+      "branch": "CST",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Software Engineering Laboratory",
+      "courseCode": "23CST206",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S1-23ENG901",
+      "branch": "CST",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Technical Paper Writing and IPR",
+      "courseCode": "23ENG901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S1-23CST701",
+      "branch": "CST",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship I",
+      "courseCode": "23CST701",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S2-23CST110",
+      "branch": "CST",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cryptography and Network Security",
+      "courseCode": "23CST110",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S2-23CST111",
+      "branch": "CST",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cloud Computing",
+      "courseCode": "23CST111",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S2-23CST112",
+      "branch": "CST",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Introduction to Machine Learning",
+      "courseCode": "23CST112",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S2-23CST207",
+      "branch": "CST",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cloud Computing Laboratory",
+      "courseCode": "23CST207",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S2-23CST208",
+      "branch": "CST",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Machine Learning Laboratory",
+      "courseCode": "23CST208",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S2-23ECE501",
+      "branch": "CST",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Tinkering Laboratory",
+      "courseCode": "23ECE501",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y3S2-23CST801",
+      "branch": "CST",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Workshop",
+      "courseCode": "23CST801",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y4S1-23CST113",
+      "branch": "CST",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Deep Learning",
+      "courseCode": "23CST113",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y4S1-23HUM901",
+      "branch": "CST",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Gender Sensitization",
+      "courseCode": "23HUM901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y4S1-23CST702",
+      "branch": "CST",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship II",
+      "courseCode": "23CST702",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y4S2-23CST703",
+      "branch": "CST",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Internship",
+      "courseCode": "23CST703",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CST-Y4S2-23CST704",
+      "branch": "CST",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Project Work",
+      "courseCode": "23CST704",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S1-23MAT101",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Linear Algebra and Calculus",
+      "courseCode": "23MAT101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S1-23PHY101",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics",
+      "courseCode": "23PHY101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S1-23EEE101",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "23EEE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S1-23CSE101",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Programming",
+      "courseCode": "23CSE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S1-23ME101",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "23ME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S1-23PHY201",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Physics Laboratory",
+      "courseCode": "23PHY201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S1-23EEE201",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Electrical and Electronics Engineering Workshop",
+      "courseCode": "23EEE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S1-23CSE201",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Computer Programming Laboratory",
+      "courseCode": "23CSE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S1-23CSE202",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "IT Workshop",
+      "courseCode": "23CSE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S1-23HUM202",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "NSS / NCC / Scouts and Guides / Community Service",
+      "courseCode": "23HUM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S2-23ENG101",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Communicative English",
+      "courseCode": "23ENG101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S2-23MAT102",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Differential Equations and Vector Calculus",
+      "courseCode": "23MAT102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S2-23CHE102",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry",
+      "courseCode": "23CHE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S2-23CME101",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Civil and Mechanical Engineering",
+      "courseCode": "23CME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S2-23CSE102",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures",
+      "courseCode": "23CSE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S2-23ENG201",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Communicative English Laboratory",
+      "courseCode": "23ENG201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S2-23CHE202",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "23CHE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S2-23ME201",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Workshop",
+      "courseCode": "23ME201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S2-23CSE203",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures Laboratory",
+      "courseCode": "23CSE203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y1S2-23HUM201",
+      "branch": "Cyber Security",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Health and Wellness, Yoga and Sports",
+      "courseCode": "23HUM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S1-23HUM101",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Universal Human Values",
+      "courseCode": "23HUM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S1-23HUM102",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Economics and Financial Accounting For Engineers",
+      "courseCode": "23HUM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S1-23MAT108",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "23MAT108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S1-23CSC103",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Digital Logic and Computer Organization",
+      "courseCode": "23CSC103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S1-23CSC101",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Advanced Data Structures and Algorithm Analysis",
+      "courseCode": "23CSC101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S1-23CSC102",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Management Systems",
+      "courseCode": "23CSC102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S1-23CSC201",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Advanced Data Structures and Algorithm Analysis Laboratory",
+      "courseCode": "23CSC201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S1-23CSC202",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Management Systems Laboratory",
+      "courseCode": "23CSC202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S2-23MAT107",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "23MAT107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S2-23CSC104",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Object Oriented Programming Through JAVA",
+      "courseCode": "23CSC104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S2-23CSC105",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Operating Systems",
+      "courseCode": "23CSC105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S2-23CSC106",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Computer Networks",
+      "courseCode": "23CSC106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S2-23CSC203",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Object Oriented Programming Through JAVA Laboratory",
+      "courseCode": "23CSC203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S2-23CSC204",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Computer Networks Laboratory",
+      "courseCode": "23CSC204",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y2S2-23CHE901",
+      "branch": "Cyber Security",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Environmental Science",
+      "courseCode": "23CHE901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S1-23CSC107",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Cloud Computing",
+      "courseCode": "23CSC107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S1-23CSC108",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Cyber Security",
+      "courseCode": "23CSC108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S1-23CSC109",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Automata Theory and Compiler Design",
+      "courseCode": "23CSC109",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S1-23PHY102",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Quantum Technologies and Applications",
+      "courseCode": "23PHY102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S1-23CSC205",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Cloud Computing Laboratory",
+      "courseCode": "23CSC205",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S1-23CSC206",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Cyber Security Laboratory",
+      "courseCode": "23CSC206",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S1-23ENG901",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Technical Paper Writing and IPR",
+      "courseCode": "23ENG901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S1-23CSC701",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship I",
+      "courseCode": "23CSC701",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S2-23CSC110",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cyber Crimes and Digital Forensics",
+      "courseCode": "23CSC110",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S2-23CSC111",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cryptography and Network Security",
+      "courseCode": "23CSC111",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S2-23CSC112",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Machine Learning",
+      "courseCode": "23CSC112",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S2-23CSC207",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cryptography and Network Security Laboratory",
+      "courseCode": "23CSC207",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S2-23CSC208",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cyber Crimes and Digital Forensics Laboratory",
+      "courseCode": "23CSC208",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S2-23ECE501",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Tinkering Laboratory",
+      "courseCode": "23ECE501",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y3S2-23CSC801",
+      "branch": "Cyber Security",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Workshop",
+      "courseCode": "23CSC801",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y4S1-23CSC113",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Blockchain Technology",
+      "courseCode": "23CSC113",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y4S1-23HUM901",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Gender Sensitization",
+      "courseCode": "23HUM901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y4S1-23CSC702",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship II",
+      "courseCode": "23CSC702",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y4S2-23CSC703",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Internship",
+      "courseCode": "23CSC703",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-CYBER-SECURITY-Y4S2-23CSC704",
+      "branch": "Cyber Security",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Project Work",
+      "courseCode": "23CSC704",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S1-23ENG101",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Communicative English",
+      "courseCode": "23ENG101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S1-23MAT101",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Linear Algebra and Calculus",
+      "courseCode": "23MAT101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S1-23CHE102",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Chemistry",
+      "courseCode": "23CHE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S1-23CME101",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Basic Civil and Mechanical Engineering",
+      "courseCode": "23CME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S1-23CSE101",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Introduction to Programming",
+      "courseCode": "23CSE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S1-23ENG201",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Communicative English Laboratory",
+      "courseCode": "23ENG201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S1-23CHE202",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Chemistry Laboratory",
+      "courseCode": "23CHE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S1-23CSE201",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Computer Programming Laboratory",
+      "courseCode": "23CSE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S1-23ME201",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Engineering Workshop",
+      "courseCode": "23ME201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S1-23HUM201",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 1,
+      "subjectName": "Health and Wellness, Yoga and Sports",
+      "courseCode": "23HUM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S2-23MAT102",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Differential Equations and Vector Calculus",
+      "courseCode": "23MAT102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S2-23PHY101",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Physics",
+      "courseCode": "23PHY101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S2-23EEE101",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Basic Electrical and Electronics Engineering",
+      "courseCode": "23EEE101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S2-23ME101",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Graphics",
+      "courseCode": "23ME101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S2-23CSE102",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures",
+      "courseCode": "23CSE102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S2-23PHY201",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Engineering Physics Laboratory",
+      "courseCode": "23PHY201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S2-23EEE201",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Electrical and Electronics Engineering Workshop",
+      "courseCode": "23EEE201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S2-23CSE202",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "IT Workshop",
+      "courseCode": "23CSE202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S2-23CSE203",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "Data Structures Laboratory",
+      "courseCode": "23CSE203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y1S2-23HUM202",
+      "branch": "AIML",
+      "year": 1,
+      "semester": 2,
+      "subjectName": "NSS / NCC / Scouts and Guides / Community Service",
+      "courseCode": "23HUM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S1-23HUM101",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Universal Human Values",
+      "courseCode": "23HUM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S1-23HUM102",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Economics and Financial Accounting For Engineers",
+      "courseCode": "23HUM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S1-23MAT107",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Probability and Statistics for Computer Science",
+      "courseCode": "23MAT107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S1-23CSM103",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Digital Logic and Computer Organization",
+      "courseCode": "23CSM103",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S1-23CSM101",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Python Programming",
+      "courseCode": "23CSM101",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S1-23CSM102",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Management Systems",
+      "courseCode": "23CSM102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S1-23CSM201",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Python Programming Laboratory",
+      "courseCode": "23CSM201",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S1-23CSM202",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 1,
+      "subjectName": "Database Management Systems Laboratory",
+      "courseCode": "23CSM202",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S2-23MAT108",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Discrete Mathematical Structures",
+      "courseCode": "23MAT108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S2-23CSM104",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Machine Learning",
+      "courseCode": "23CSM104",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S2-23CSM105",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Principles of Artificial Intelligence",
+      "courseCode": "23CSM105",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S2-23CSM106",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Advanced Data Structures and Algorithms Analysis",
+      "courseCode": "23CSM106",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S2-23CSM203",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Artificial Intelligence and Machine Learning Laboratory",
+      "courseCode": "23CSM203",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S2-23CSM204",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Advanced Data Structures and Algorithms Analysis Laboratory",
+      "courseCode": "23CSM204",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y2S2-23CHE901",
+      "branch": "AIML",
+      "year": 2,
+      "semester": 2,
+      "subjectName": "Environmental Science",
+      "courseCode": "23CHE901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S1-23CSM107",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Operating Systems",
+      "courseCode": "23CSM107",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S1-23CSM108",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Computer Networks",
+      "courseCode": "23CSM108",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S1-23CSM109",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Computer Vision and Image Processing",
+      "courseCode": "23CSM109",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S1-23PHY102",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Introduction to Quantum Technologies and Applications",
+      "courseCode": "23PHY102",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S1-23CSM205",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Computer Networks Laboratory",
+      "courseCode": "23CSM205",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S1-23CSM206",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Computer Vision Laboratory",
+      "courseCode": "23CSM206",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S1-23ENG901",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Technical Paper Writing and IPR",
+      "courseCode": "23ENG901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S1-23CSM701",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 1,
+      "subjectName": "Summer Internship I",
+      "courseCode": "23CSM701",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S2-23CSM110",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Big Data Analytics",
+      "courseCode": "23CSM110",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S2-23CSM111",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Cloud Computing for AI",
+      "courseCode": "23CSM111",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S2-23CSM112",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Deep Learning",
+      "courseCode": "23CSM112",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S2-23CSM207",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Big Data and Cloud Computing Laboratory",
+      "courseCode": "23CSM207",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S2-23CSM208",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Deep Learning Laboratory",
+      "courseCode": "23CSM208",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S2-23ECE501",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Tinkering Laboratory",
+      "courseCode": "23ECE501",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y3S2-23CSM801",
+      "branch": "AIML",
+      "year": 3,
+      "semester": 2,
+      "subjectName": "Workshop",
+      "courseCode": "23CSM801",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y4S1-23CSM113",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Generative AI",
+      "courseCode": "23CSM113",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y4S1-23HUM901",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Gender Sensitization",
+      "courseCode": "23HUM901",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y4S1-23CSM702",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 1,
+      "subjectName": "Summer Internship II",
+      "courseCode": "23CSM702",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y4S2-23CSM703",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Internship",
+      "courseCode": "23CSM703",
+      "regulation": "R23"
+    },
+    {
+      "id": "R23-AIML-Y4S2-23CSM704",
+      "branch": "AIML",
+      "year": 4,
+      "semester": 2,
+      "subjectName": "Project Work",
+      "courseCode": "23CSM704",
+      "regulation": "R23"
     }
   ]
 }

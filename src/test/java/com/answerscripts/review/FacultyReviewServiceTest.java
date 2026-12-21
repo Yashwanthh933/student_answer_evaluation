@@ -15,6 +15,8 @@ import com.answerscripts.marking.ChoiceRuleService;
 import com.answerscripts.marking.MarkingService;
 import com.answerscripts.marking.MarkingService.MarkingRunView;
 import com.answerscripts.marking.MarkingService.MarkRow;
+import com.answerscripts.review.FacultyReviewRepository.InitialReviewMark;
+import com.answerscripts.rubric.RubricService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -34,6 +36,7 @@ class FacultyReviewServiceTest {
     @Mock private com.answerscripts.storage.FileStorage fileStorage;
 
     private FacultyReviewService service;
+    private RubricService rubricService;
     private final UUID submissionId = UUID.randomUUID();
     private final UUID facultyId = UUID.randomUUID();
     private final UUID examId = UUID.randomUUID();
@@ -42,8 +45,9 @@ class FacultyReviewServiceTest {
 
     @BeforeEach
     void setUp() {
+        rubricService = new RubricService(org.mockito.Mockito.mock(org.springframework.jdbc.core.JdbcTemplate.class));
         service = new FacultyReviewService(assignmentRepository, repository, finalMarksRepository, markingService,
-                choiceRuleService, fileStorage);
+                choiceRuleService, rubricService, fileStorage);
     }
 
     @Test
@@ -53,6 +57,7 @@ class FacultyReviewServiceTest {
         when(repository.lockActiveAssignment(submissionId, facultyId)).thenReturn(assignment);
         when(repository.latestSuccessfulMarkingRun(submissionId)).thenReturn(runId);
         when(markingService.getRun(submissionId, runId)).thenReturn(run);
+        when(choiceRuleService.sameLabel("Q1", "Q1")).thenReturn(true);
         when(repository.setInitialMarkingRun(assignment.id(), runId)).thenReturn(true);
         when(repository.reviewMarks(submissionId)).thenReturn(List.of(mark("Q1", "2", "AI")));
         when(repository.pages(submissionId)).thenReturn(List.of());
@@ -67,7 +72,8 @@ class FacultyReviewServiceTest {
         assertEquals(submissionId.toString(), detail.submissionNumber());
         assertEquals(bd("2"), detail.questions().getFirst().currentMarks());
         assertEquals(bd("2"), detail.totalAwarded());
-        verify(repository).insertInitialMarks(submissionId, facultyId, run.marks());
+        verify(repository).insertInitialMarks(submissionId, facultyId,
+                List.of(new InitialReviewMark("Q1", bd("2"), bd("5"))));
         verify(repository).setInitialMarkingRun(assignment.id(), runId);
     }
 
@@ -95,7 +101,9 @@ class FacultyReviewServiceTest {
         assertEquals(MarkSource.FACULTY, detail.questions().getFirst().source());
         assertEquals(true, detail.newerAiResultExists());
         verify(repository, never()).latestSuccessfulMarkingRun(submissionId);
-        verify(repository, never()).insertInitialMarks(submissionId, facultyId, original.marks());
+        verify(repository, never()).insertInitialMarks(
+                org.mockito.ArgumentMatchers.eq(submissionId), org.mockito.ArgumentMatchers.eq(facultyId),
+                org.mockito.ArgumentMatchers.anyList());
     }
 
     @Test
@@ -188,8 +196,8 @@ class FacultyReviewServiceTest {
 
     private MarkingService.MarkingRunView run() {
         return new MarkingService.MarkingRunView(runId, "test", "model", "now", true,
-                List.of(new MarkRow("Q1", bd("5"), bd("2"), "Correct")), List.of(),
-                "rubric", "Q1 (5 marks)", List.of(), bd("2"), bd("5"), List.of(), null);
+                List.of(new MarkRow("Q1", bd("80"), bd("2"), "Correct")), List.of(),
+                "rubric", "Q1 (5 marks)", List.of(), bd("2"), bd("80"), List.of(), null);
     }
 
     private FacultyReviewRepository.ReviewMark mark(String question, String marks, String source) {

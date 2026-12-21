@@ -46,18 +46,21 @@ public class SubmissionBrowseController {
             @RequestParam(required = false) String section,
             @RequestParam(required = false) String rollNumberPrefix,
             @RequestParam(required = false) String identityStatus,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "50") int size,
             Authentication authentication) {
         String scannerUsername = scannerUsername(authentication);
         boolean examController = authentication.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .anyMatch("ROLE_EXAM_CONTROLLER"::equals);
-        List<?> submissions =
-                browseService.list(scannerUsername, examId, subject, branch, year, semester,
-                                section, rollNumberPrefix, identityStatus).stream()
+        SubmissionBrowseService.SubmissionPage result = browseService.listPage(
+                scannerUsername, examId, subject, branch, year, semester,
+                section, rollNumberPrefix, identityStatus, page, size);
+        List<?> submissions = result.submissions().stream()
                         .map(item -> scannerUsername == null ? item : item.forScanner())
                         .toList();
         return new SubmissionListResponse(scannerUsername != null, examController,
-                submissions);
+                submissions, result.page(), result.size(), result.hasNext());
     }
 
     @GetMapping("/filters")
@@ -110,7 +113,7 @@ public class SubmissionBrowseController {
 
     public record SubmissionListResponse(
             boolean scanner, boolean examController,
-            List<?> submissions) {}
+            List<?> submissions, int page, int size, boolean hasNext) {}
 
     public record PageResponse(int pageNumber, String imageUrl) {}
 

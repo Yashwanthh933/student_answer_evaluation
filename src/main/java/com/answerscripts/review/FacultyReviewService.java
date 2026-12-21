@@ -16,6 +16,9 @@ import com.answerscripts.marking.MarkingService.MarkRow;
 import com.answerscripts.review.FacultyReviewRepository.ReviewAssignment;
 import com.answerscripts.review.FacultyReviewRepository.ReviewMark;
 import com.answerscripts.review.FacultyReviewRepository.StoredPage;
+import com.answerscripts.review.FacultyReviewRepository.InitialReviewMark;
+import com.answerscripts.rubric.RubricService;
+import com.answerscripts.rubric.RubricService.RubricUnit;
 import com.answerscripts.storage.FileStorage;
 import com.answerscripts.transcription.TranscriptionService.Answer;
 import org.springframework.core.io.Resource;
@@ -34,6 +37,7 @@ public class FacultyReviewService {
     private final FinalMarksRepository finalMarksRepository;
     private final MarkingService markingService;
     private final ChoiceRuleService choiceRuleService;
+    private final RubricService rubricService;
     private final FileStorage fileStorage;
 
     public FacultyReviewService(
@@ -42,12 +46,14 @@ public class FacultyReviewService {
             FinalMarksRepository finalMarksRepository,
             MarkingService markingService,
             ChoiceRuleService choiceRuleService,
+            RubricService rubricService,
             FileStorage fileStorage) {
         this.assignmentRepository = assignmentRepository;
         this.repository = repository;
         this.finalMarksRepository = finalMarksRepository;
         this.markingService = markingService;
         this.choiceRuleService = choiceRuleService;
+        this.rubricService = rubricService;
         this.fileStorage = fileStorage;
     }
 
@@ -65,7 +71,7 @@ public class FacultyReviewService {
             if (!latestRun.succeeded()) {
                 throw conflict("The latest successful AI marking result is unavailable.");
             }
-            repository.insertInitialMarks(submissionId, facultyId, latestRun.marks());
+            repository.insertInitialMarks(submissionId, facultyId, initialReviewMarks(latestRun));
             if (!repository.setInitialMarkingRun(assignment.id(), latestRunId)) {
                 throw conflict("The review assignment changed. Reload and try again.");
             }
@@ -140,7 +146,7 @@ public class FacultyReviewService {
         for (MarkRow aiMark : run.marks()) {
             ReviewMark saved = savedMarks.get(aiMark.q());
             if (saved == null) throw conflict("The saved review marks could not be loaded.");
-            currentRows.add(new MarkRow(aiMark.q(), aiMark.maxMarks(), saved.currentMarks(), aiMark.explanation()));
+            currentRows.add(new MarkRow(aiMark.q(), saved.maximumMarks(), saved.currentMarks(), aiMark.explanation()));
         }
 
         List<Answer> answers = markingService.answersForRun(assignment.submissionId(), run.id());
@@ -163,6 +169,39 @@ public class FacultyReviewService {
         boolean newerResult = repository.hasNewerSuccessfulRun(assignment.submissionId(), run.id());
         return new ReviewDetail(assignment.submissionId().toString(), pages, List.copyOf(questions),
                 total.awarded(), total.maximum(), newerResult, status);
+    }
+
+    private List<InitialReviewMark> initialReviewMarks(MarkingRunView run) {
+        if (run.rubricText() == null || run.rubricText().isBlank()) {
+            return run.marks().stream()
+                    .map(mark -> new InitialReviewMark(mark.q(), mark.marksAwarded(), mark.maxMarks()))
+                    .toList();
+        }
+
+        List<RubricUnit> rubricUnits = rubricService.analyzeRubric(run.rubricText()).units();
+        if (rubricUnits.isEmpty()) {
+            throw conflict("The saved rubric has no question maximum marks for this review.");
+        }
+        List<InitialReviewMark> initialMarks = new ArrayList<>();
+        for (MarkRow mark : run.marks()) {
+            RubricUnit rubricUnit = rubricUnits.stream()
+                    .filter(unit -> choiceRuleService.sameLabel(unit.label(), mark.q()))
+                    .findFirst()
+                    .orElse(null);
+            BigDecimal maximumMarks;
+            if (rubricUnit != null) {
+                maximumMarks = rubricUnit.maximumMarks();
+            } else if (mark.explanation() != null && mark.explanation().startsWith("No rubric:")) {
+                maximumMarks = mark.maxMarks();
+            } else {
+                throw conflict("The saved rubric does not define a maximum for " + mark.q() + ".");
+            }
+            if (mark.marksAwarded().compareTo(maximumMarks) > 0) {
+                throw conflict("The saved AI marks for " + mark.q() + " exceed its saved rubric maximum.");
+            }
+            initialMarks.add(new InitialReviewMark(mark.q(), mark.marksAwarded(), maximumMarks));
+        }
+        return List.copyOf(initialMarks);
     }
 
     private String answerText(String questionLabel, List<Answer> answers) {

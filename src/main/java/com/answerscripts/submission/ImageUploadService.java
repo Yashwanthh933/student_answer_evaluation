@@ -5,6 +5,7 @@ import com.answerscripts.exam.ExamService;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Iterator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -12,6 +13,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -27,6 +31,8 @@ public class ImageUploadService {
     private static final byte[] PNG_SIGNATURE = {
             (byte) 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a
     };
+    private static final int MAX_IMAGE_WIDTH = 4000;
+    private static final int MAX_IMAGE_HEIGHT = 4000;
     private static final Pattern FILE_PART_PATTERN = Pattern.compile("image-[0-9a-f]{32}");
 
     private final FileStorage fileStorage;
@@ -133,24 +139,45 @@ public class ImageUploadService {
     }
 
     private ImageFormat detectFormat(MultipartFile image) {
+        ImageFormat format;
         try (InputStream input = image.getInputStream()) {
             byte[] signature = input.readNBytes(PNG_SIGNATURE.length);
 
-            // Check only the file signature; the uploaded image is not inspected or analyzed.
             if (Arrays.equals(signature, PNG_SIGNATURE)) {
-                return ImageFormat.PNG;
-            }
-            if (signature.length >= 3
+                format = ImageFormat.PNG;
+            } else if (signature.length >= 3
                     && signature[0] == (byte) 0xff
                     && signature[1] == (byte) 0xd8
                     && signature[2] == (byte) 0xff) {
-                return ImageFormat.JPEG;
+                format = ImageFormat.JPEG;
+            } else {
+                throw badRequest("Upload JPEG or PNG images.");
             }
         } catch (IOException exception) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Could not read an uploaded image.", exception);
         }
 
-        throw badRequest("Upload JPEG or PNG images.");
+        try (InputStream input = image.getInputStream();
+                ImageInputStream imageInput = ImageIO.createImageInputStream(input)) {
+            if (imageInput == null) throw badRequest("Could not inspect the uploaded image.");
+            Iterator<ImageReader> readers = ImageIO.getImageReaders(imageInput);
+            if (!readers.hasNext()) throw badRequest("Upload a readable JPEG or PNG image.");
+
+            ImageReader reader = readers.next();
+            try {
+                reader.setInput(imageInput, true, true);
+                int width = reader.getWidth(0);
+                int height = reader.getHeight(0);
+                if (width < 1 || height < 1 || width > MAX_IMAGE_WIDTH || height > MAX_IMAGE_HEIGHT) {
+                    throw badRequest("Each image must be no larger than 4000 by 4000 pixels.");
+                }
+            } finally {
+                reader.dispose();
+            }
+        } catch (IOException exception) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Could not inspect the uploaded image.", exception);
+        }
+        return format;
     }
 
     private void deleteStoredFiles(List<StoredPage> pages, Exception originalException) {

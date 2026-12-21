@@ -29,14 +29,11 @@ public class SubjectCatalogService {
 
     public List<SubjectOffering> options(Regulation regulation, String branch, Integer year, Integer semester) {
         Regulation selectedRegulation = regulation == null ? Regulation.R25 : regulation;
-        List<SubjectOffering> offerings = loadOfferings();
-        if (branch == null || branch.isBlank() || year == null || semester == null) {
-            return offerings.stream().filter(offering -> offering.regulation() == selectedRegulation).toList();
-        }
-        return offerings.stream()
-                .filter(offering -> offering.regulation() == selectedRegulation
-                        && offering.branch().equals(branch)
-                        && offering.year() == year && offering.semester() == semester)
+        return loadOfferings().stream()
+                .filter(offering -> offering.regulation() == selectedRegulation)
+                .filter(offering -> branch == null || branch.isBlank() || offering.branch().equals(branch))
+                .filter(offering -> year == null || offering.year() == year)
+                .filter(offering -> semester == null || offering.semester() == semester)
                 .toList();
     }
 

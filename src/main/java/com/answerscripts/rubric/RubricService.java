@@ -51,7 +51,7 @@ public class RubricService {
         String branch = branchScopeService.branchForController(username);
         return jdbcTemplate.query("""
                 SELECT id, name, subject_name, branch, year, status
-                FROM exams WHERE (? IS NULL OR branch = ?)
+                FROM exams WHERE (CAST(? AS text) IS NULL OR branch = ?)
                 ORDER BY exam_date DESC, name, branch, year
                 """, (rs, row) -> new ExamOption(rs.getObject("id", UUID.class), rs.getString("name"),
                 rs.getString("subject_name"), rs.getString("branch"), rs.getInt("year"), rs.getString("status")),

@@ -19,3 +19,20 @@ unset PGPASSWORD
 ```
 
 The `stored_filename` value should match a file in `storage/`. A one-image submission has page number 1.
+
+## Phase 3 build and bootstrap checks
+
+From the project root, build the application from Maven. This must install the frontend from its lockfile, typecheck and build it, then include `static/app` in the packaged application:
+
+```sh
+mvn -DskipTests package
+jar tf target/answer-script-app-0.1.0-SNAPSHOT.jar | rg 'BOOT-INF/classes/static/app/index.html'
+```
+
+Check that the development bootstrap is not registered by default and is registered for `dev` and `local`:
+
+```sh
+mvn -q -Dtest=DevelopmentUserBootstrapProfileTest test
+```
+
+For a local run, set `SPRING_PROFILES_ACTIVE=local` and the demo passwords listed in README. Without `dev` or `local`, starting with an empty users table must not create demo accounts.

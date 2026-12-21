@@ -3,11 +3,15 @@ package com.answerscripts.questionpaper;
 import com.answerscripts.storage.FileStorage;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.PushbackInputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import com.answerscripts.auth.BranchScopeService;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -20,6 +24,7 @@ public class QuestionPaperUploadService {
 
     private static final byte[] PDF_HEADER = { '%', 'P', 'D', 'F', '-' };
     private static final long MAX_FILE_SIZE = 15L * 1024 * 1024;
+    private static final int MAX_PAGE_COUNT = 50;
 
     private final FileStorage fileStorage;
     private final JdbcTemplate jdbcTemplate;
@@ -37,6 +42,7 @@ public class QuestionPaperUploadService {
         branchScopeService.requireExamAccess(uploaderUsername, examId);
         if (paper == null || paper.isEmpty()) throw badRequest("Choose a PDF before uploading.");
         if (paper.getSize() > MAX_FILE_SIZE) throw badRequest("The PDF must be 15 MB or smaller.");
+        validatePdf(paper);
         List<UUID> exams = jdbcTemplate.query(
                 "SELECT id FROM exams WHERE id = ? FOR UPDATE",
                 (rs, row) -> rs.getObject("id", UUID.class), examId);
@@ -47,11 +53,7 @@ public class QuestionPaperUploadService {
         UUID paperId = UUID.randomUUID();
         String displayFilename = displayFilename(paper.getOriginalFilename());
         String storedFilename = null;
-        try (PushbackInputStream input = new PushbackInputStream(paper.getInputStream(), PDF_HEADER.length)) {
-            byte[] signature = input.readNBytes(PDF_HEADER.length);
-            if (!Arrays.equals(signature, PDF_HEADER)) throw badRequest("Upload a valid PDF file.");
-            input.unread(signature);
-
+        try (InputStream input = paper.getInputStream()) {
             storedFilename = fileStorage.store(input, ".pdf");
             jdbcTemplate.update("UPDATE question_papers SET replaced = TRUE WHERE exam_id = ? AND replaced = FALSE", examId);
             jdbcTemplate.update("""
@@ -67,6 +69,46 @@ public class QuestionPaperUploadService {
             throw exception;
         }
         return paperId;
+    }
+
+    private void validatePdf(MultipartFile paper) {
+        Path temporaryPdf;
+        try {
+            temporaryPdf = Files.createTempFile("answer-question-paper-", ".pdf");
+        } catch (IOException exception) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Could not inspect the PDF upload.", exception);
+        }
+
+        try {
+            try (InputStream input = paper.getInputStream()) {
+                Files.copy(input, temporaryPdf, StandardCopyOption.REPLACE_EXISTING);
+            }
+            try (InputStream input = Files.newInputStream(temporaryPdf)) {
+                if (!Arrays.equals(input.readNBytes(PDF_HEADER.length), PDF_HEADER)) {
+                    throw badRequest("Upload a valid PDF file.");
+                }
+            }
+            try (PDDocument document = Loader.loadPDF(temporaryPdf.toFile())) {
+                int pageCount = document.getNumberOfPages();
+                if (pageCount < 1) throw badRequest("The PDF must contain at least one page.");
+                if (pageCount > MAX_PAGE_COUNT) {
+                    throw badRequest("The PDF must have 50 pages or fewer.");
+                }
+            } catch (IOException exception) {
+                throw badRequest("Upload a readable PDF file.");
+            }
+        } catch (IOException exception) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Could not inspect the PDF upload.", exception);
+        } finally {
+            try {
+                Files.deleteIfExists(temporaryPdf);
+            } catch (IOException exception) {
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                        "Could not clean up the temporary PDF upload.", exception);
+            }
+        }
     }
 
     public List<QuestionPaperOption> listForExam(UUID examId) {

@@ -1,7 +1,8 @@
 {
-  "roll_number": "Roll Number",
+  "roll_number": "roll number",
   "branch": "branch",
   "year": "year",
   "section": "section",
-  "name": "Student Name"
+  "name": "Student Name",
+  "regulation": "regulation"
 }

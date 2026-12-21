@@ -78,7 +78,9 @@ public class ExamService {
     public List<SubjectCatalogService.SubjectOffering> subjectOfferings(
             String username, Regulation regulation, String branch, Integer year, Integer semester) {
         String assignedBranch = branchScopeService.branchForController(username);
-        branchScopeService.requireBranch(username, branch);
+        if (assignedBranch != null && branch != null) {
+            branchScopeService.requireBranch(username, branch);
+        }
         return subjectCatalogService.options(regulation, assignedBranch == null ? branch : assignedBranch, year, semester);
     }
 
@@ -93,7 +95,8 @@ public class ExamService {
                        e.year, e.semester, e.exam_date, e.status,
                        creator.username AS created_by_username, e.created_at
                 FROM exams e JOIN users creator ON creator.id = e.created_by
-                WHERE (? IS NULL OR e.branch = ?) AND (? IS NULL OR e.year = ?)
+                WHERE (CAST(? AS text) IS NULL OR e.branch = ?)
+                  AND (CAST(? AS integer) IS NULL OR e.year = ?)
                 ORDER BY e.exam_date DESC, e.name, e.branch, e.year, e.semester, e.created_at DESC
                 """, (rs, row) -> new ExamView(
                 rs.getObject("id", UUID.class), rs.getString("name"), ExamType.valueOf(rs.getString("exam_type")),

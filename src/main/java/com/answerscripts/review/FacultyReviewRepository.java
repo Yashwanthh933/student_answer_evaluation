@@ -4,7 +4,6 @@ import java.sql.Timestamp;
 import java.util.List;
 import java.util.UUID;
 
-import com.answerscripts.marking.MarkingService;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -51,14 +50,14 @@ class FacultyReviewRepository {
                 """, markingRunId, assignmentId) == 1;
     }
 
-    void insertInitialMarks(UUID submissionId, UUID facultyId, List<MarkingService.MarkRow> marks) {
-        for (MarkingService.MarkRow mark : marks) {
+    void insertInitialMarks(UUID submissionId, UUID facultyId, List<InitialReviewMark> marks) {
+        for (InitialReviewMark mark : marks) {
             jdbc.update("""
                     INSERT INTO review_marks
                         (submission_id, question_label, current_marks, maximum_marks, source, created_by, updated_by)
                     VALUES (?, ?, ?, ?, 'AI', ?, ?)
                     ON CONFLICT (submission_id, question_label) DO NOTHING
-                    """, submissionId, mark.q(), mark.marksAwarded(), mark.maxMarks(), facultyId, facultyId);
+                    """, submissionId, mark.questionLabel(), mark.currentMarks(), mark.maximumMarks(), facultyId, facultyId);
         }
     }
 
@@ -139,6 +138,9 @@ class FacultyReviewRepository {
 
     record ReviewMark(String questionLabel, java.math.BigDecimal currentMarks,
                       java.math.BigDecimal maximumMarks, MarkSource source) {}
+
+    record InitialReviewMark(String questionLabel, java.math.BigDecimal currentMarks,
+                             java.math.BigDecimal maximumMarks) {}
 
     record StoredPage(int pageNumber, String storedFilename, String contentType) {}
 }

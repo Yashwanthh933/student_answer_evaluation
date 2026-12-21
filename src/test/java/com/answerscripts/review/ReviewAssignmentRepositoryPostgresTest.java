@@ -82,8 +82,8 @@ class ReviewAssignmentRepositoryPostgresTest {
             // Exercise the Phase 40 current marks and audit tables against PostgreSQL.
             FacultyReviewRepository facultyReviewRepository = new FacultyReviewRepository(jdbc);
             facultyReviewRepository.insertInitialMarks(readyAssigned, facultyA,
-                    List.of(new MarkingService.MarkRow("Q1", new java.math.BigDecimal("5"),
-                            new java.math.BigDecimal("2"), "Correct")));
+                    List.of(new FacultyReviewRepository.InitialReviewMark("Q1",
+                            new java.math.BigDecimal("2"), new java.math.BigDecimal("5"))));
             facultyReviewRepository.updateReviewMark(readyAssigned, "Q1", new java.math.BigDecimal("3"), facultyA);
             facultyReviewRepository.insertMarkChange(readyAssigned, "Q1",
                     new java.math.BigDecimal("2"), new java.math.BigDecimal("3"), new java.math.BigDecimal("5"),
