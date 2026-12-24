@@ -60,6 +60,7 @@ export interface ExamRequest {
   semester: number | null;
   examDate: string;
   status: ExamStatus;
+  academicYear: string | null;
 }
 
 export interface ExportSummary {

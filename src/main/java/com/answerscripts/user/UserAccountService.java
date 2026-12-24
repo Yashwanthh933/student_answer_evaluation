@@ -20,15 +20,22 @@ public class UserAccountService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         List<AccountLogin> accounts = jdbcTemplate.query(
-                "SELECT username, password_hash, role, enabled, must_change_password FROM users WHERE username = ?",
+                """
+                SELECT account.username, account.password_hash, account.role,
+                       account.enabled, account.must_change_password
+                FROM users account
+                LEFT JOIN faculty_profiles profile ON profile.user_id = account.id
+                WHERE account.username = ?
+                   OR (account.role = 'FACULTY' AND LOWER(profile.email) = LOWER(?))
+                """,
                 (resultSet, rowNumber) -> new AccountLogin(
                         resultSet.getString("username"),
                         resultSet.getString("password_hash"),
                         resultSet.getString("role"),
                         resultSet.getBoolean("enabled"),
                         resultSet.getBoolean("must_change_password")),
-                username);
-        if (accounts.isEmpty()) {
+                username, username);
+        if (accounts.size() != 1) {
             throw new UsernameNotFoundException("User not found.");
         }
 

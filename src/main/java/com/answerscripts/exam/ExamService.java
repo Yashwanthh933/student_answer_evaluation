@@ -5,13 +5,16 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import com.answerscripts.marking.ChoiceRuleService;
 import com.answerscripts.auth.BranchScopeService;
+import com.answerscripts.exception.DuplicateResourceException;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -20,6 +23,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class ExamService {
+
+    private static final String DUPLICATE_EXAM_MESSAGE =
+            "An exam already exists for this subject and academic year.";
 
     private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper objectMapper;
@@ -166,17 +172,22 @@ public class ExamService {
     @Transactional
     public ExamView create(String username, ExamRequest request) {
         String branchScope = branchScopeService.branchForController(username);
-        ExamFields fields = validate(request, null, branchScope);
+        ExamFields fields = validate(request, null, branchScope, null);
+        requireUniqueExam(fields, null);
         UUID creatorId = userId(username);
         UUID id = UUID.randomUUID();
-        jdbcTemplate.update("""
-                INSERT INTO exams (id, name, exam_type, regulation, subject_name, subject_mapping_id, course_code,
-                                   branch, year, semester, exam_date, status, created_by)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """, id, fields.name(), fields.examType().name(), fields.regulation().name(),
-                fields.subjectName(), fields.subjectMappingId(), fields.courseCode(),
-                fields.branch(), fields.year(), fields.semester(), Date.valueOf(fields.examDate()),
-                fields.status(), creatorId);
+        try {
+            jdbcTemplate.update("""
+                    INSERT INTO exams (id, name, exam_type, regulation, subject_name, subject_mapping_id, course_code,
+                                       branch, year, semester, academic_year, exam_date, status, created_by)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """, id, fields.name(), fields.examType().name(), fields.regulation().name(),
+                    fields.subjectName(), fields.subjectMappingId(), fields.courseCode(),
+                    fields.branch(), fields.year(), fields.semester(), fields.academicYear(),
+                    Date.valueOf(fields.examDate()), fields.status(), creatorId);
+        } catch (DuplicateKeyException exception) {
+            throw duplicateExam(exception);
+        }
         return find(id);
     }
 
@@ -184,6 +195,7 @@ public class ExamService {
     public ExamView update(String username, UUID id, ExamRequest request) {
         branchScopeService.requireExamAccess(username, id);
         ExamView existing = find(id);
+        String existingAcademicYear = academicYearFor(id);
         String branchScope = branchScopeService.branchForController(username);
         ExamFields fields;
         if (request.subjectMappingId() == null || request.subjectMappingId().isBlank()) {
@@ -191,19 +203,24 @@ public class ExamService {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                         "Choose a catalog subject mapping before saving this exam.");
             }
-            fields = validateLegacyUpdate(request, existing, branchScope);
+            fields = validateLegacyUpdate(request, existing, branchScope, existingAcademicYear);
         } else {
-            fields = validate(request, existing, branchScope);
+            fields = validate(request, existing, branchScope, existingAcademicYear);
         }
-        jdbcTemplate.update("""
-                UPDATE exams SET name = ?, exam_type = ?, regulation = ?, subject_name = ?,
-                                 subject_mapping_id = ?, course_code = ?, branch = ?, year = ?,
-                                 semester = ?, exam_date = ?, status = ?
-                WHERE id = ?
-                """, fields.name(), fields.examType().name(), fields.regulation().name(),
-                fields.subjectName(), fields.subjectMappingId(), fields.courseCode(),
-                fields.branch(), fields.year(), fields.semester(), Date.valueOf(fields.examDate()),
-                fields.status(), id);
+        requireUniqueExam(fields, id);
+        try {
+            jdbcTemplate.update("""
+                    UPDATE exams SET name = ?, exam_type = ?, regulation = ?, subject_name = ?,
+                                     subject_mapping_id = ?, course_code = ?, branch = ?, year = ?,
+                                     semester = ?, academic_year = ?, exam_date = ?, status = ?
+                    WHERE id = ?
+                    """, fields.name(), fields.examType().name(), fields.regulation().name(),
+                    fields.subjectName(), fields.subjectMappingId(), fields.courseCode(),
+                    fields.branch(), fields.year(), fields.semester(), fields.academicYear(),
+                    Date.valueOf(fields.examDate()), fields.status(), id);
+        } catch (DuplicateKeyException exception) {
+            throw duplicateExam(exception);
+        }
         return find(id);
     }
 
@@ -224,7 +241,8 @@ public class ExamService {
         return found.getFirst().withMarkingStructure(choiceRuleService.examStructure(id));
     }
 
-    private ExamFields validate(ExamRequest request, ExamView existing, String branchScope) {
+    private ExamFields validate(
+            ExamRequest request, ExamView existing, String branchScope, String existingAcademicYear) {
         if (request == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Exam details are required.");
         ExamType examType = request.examType();
         if (examType == null) {
@@ -257,12 +275,15 @@ public class ExamService {
         SubjectCatalogService.SubjectOffering offering = subjectCatalogService.require(
                 request.subjectMappingId(), regulation, branch, request.year(), request.semester());
         String name = examType == ExamType.LEGACY ? existing.name() : examType.displayName();
+        String examDate = requiredDate(request.examDate());
         return new ExamFields(name, examType, regulation, offering.subjectName(), offering.id(), offering.courseCode(),
-                branch, request.year(), request.semester(), requiredDate(request.examDate()),
-                validStatus(request.status()));
+                branch, request.year(), request.semester(), examDate, validStatus(request.status()),
+                validAcademicYear(request.academicYear(),
+                        existingAcademicYear == null ? academicYearForDate(examDate) : existingAcademicYear));
     }
 
-    private ExamFields validateLegacyUpdate(ExamRequest request, ExamView existing, String branchScope) {
+    private ExamFields validateLegacyUpdate(
+            ExamRequest request, ExamView existing, String branchScope, String existingAcademicYear) {
         if (request == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Exam details are required.");
         ExamType examType = request.examType() == null ? existing.examType() : request.examType();
         if (examType == ExamType.LEGACY) {
@@ -274,9 +295,65 @@ public class ExamService {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN,
                     "This account can manage only its assigned branch.");
         }
+        String examDate = requiredDate(request.examDate());
         return new ExamFields(name, examType, regulation, existing.subjectName(), null,
                 existing.courseCode(), existing.branch(), existing.year(), existing.semester(),
-                requiredDate(request.examDate()), validStatus(request.status()));
+                examDate, validStatus(request.status()),
+                validAcademicYear(request.academicYear(), existingAcademicYear));
+    }
+
+    private void requireUniqueExam(ExamFields fields, UUID currentId) {
+        if (fields.subjectMappingId() == null || fields.semester() == null) return;
+
+        String sql = """
+                SELECT EXISTS (
+                    SELECT 1 FROM exams
+                    WHERE name = ? AND branch = ? AND regulation = ? AND year = ? AND semester = ?
+                      AND academic_year = ? AND subject_mapping_id = ?
+                """;
+        Object[] parameters = {
+            fields.name(), fields.branch(), fields.regulation().name(), fields.year(), fields.semester(),
+            fields.academicYear(), fields.subjectMappingId()
+        };
+        if (currentId != null) {
+            sql += " AND id <> ?";
+            parameters = java.util.Arrays.copyOf(parameters, parameters.length + 1);
+            parameters[parameters.length - 1] = currentId;
+        }
+        sql += ")";
+
+        if (Boolean.TRUE.equals(jdbcTemplate.queryForObject(sql, Boolean.class, parameters))) {
+            throw new DuplicateResourceException(DUPLICATE_EXAM_MESSAGE);
+        }
+    }
+
+    private String academicYearFor(UUID id) {
+        return jdbcTemplate.queryForObject(
+                "SELECT academic_year FROM exams WHERE id = ?", String.class, id);
+    }
+
+    private static String academicYearForDate(String examDate) {
+        int startYear = LocalDate.parse(examDate).getYear();
+        return String.format(java.util.Locale.ROOT, "%04d-%04d", startYear, startYear + 1);
+    }
+
+    private String validAcademicYear(String requested, String fallback) {
+        String value = requested == null || requested.isBlank() ? fallback : requested.trim();
+        if (value == null || !value.matches("[0-9]{4}-[0-9]{4}")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Academic year must use the YYYY-YYYY format, for example 2026-2027.");
+        }
+        int startYear = Integer.parseInt(value.substring(0, 4));
+        int endYear = Integer.parseInt(value.substring(5));
+        if (endYear != startYear + 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Academic year must contain two consecutive years, for example 2026-2027.");
+        }
+        return value;
+    }
+
+    private static DuplicateResourceException duplicateExam(DuplicateKeyException cause) {
+        return new DuplicateResourceException(DUPLICATE_EXAM_MESSAGE, cause);
     }
 
     private String requiredDate(String date) {
@@ -331,7 +408,8 @@ public class ExamService {
 
     public record ExamRequest(ExamType examType, Regulation regulation, String subjectName,
                               String subjectMappingId, String courseCode, String branch,
-                              Integer year, Integer semester, String examDate, String status) {}
+                              Integer year, Integer semester, String examDate, String status,
+                              String academicYear) {}
 
     public record ExamView(UUID id, String name, ExamType examType, Regulation regulation,
                            String subjectName, String subjectMappingId, String courseCode,
@@ -346,5 +424,6 @@ public class ExamService {
 
     private record ExamFields(String name, ExamType examType, Regulation regulation,
                               String subjectName, String subjectMappingId, String courseCode,
-                              String branch, int year, Integer semester, String examDate, String status) {}
+                              String branch, int year, Integer semester, String examDate, String status,
+                              String academicYear) {}
 }

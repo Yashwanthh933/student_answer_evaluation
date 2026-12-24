@@ -70,7 +70,7 @@ class FinalMarksServiceTest {
         when(markingService.answersForRun(submissionId, runId)).thenReturn(List.of());
         when(choiceRuleService.summarize(eq(examId), eq("rubric"), eq("rubric body"), anyList(), anyList()))
                 .thenReturn(new ChoiceRuleService.MarkingTotal(bd("3"), bd("5"), List.of(
-                        new ChoiceRuleService.ScoredItem("Q1", bd("3"), bd("5"), true, true))));
+                        new ChoiceRuleService.ScoredItem("Q1", bd("3"), bd("5"), true, true)), false));
         when(choiceRuleService.questionCounts("Q1", List.of(
                 new ChoiceRuleService.ScoredItem("Q1", bd("3"), bd("5"), true, true)))).thenReturn(true);
         when(repository.result(submissionId)).thenReturn(new FinalMarksRepository.FinalResultRecord(
@@ -122,7 +122,7 @@ class FinalMarksServiceTest {
         when(markingService.answersForRun(submissionId, runId)).thenReturn(List.of());
         when(repository.finalMarks(submissionId)).thenReturn(List.of(finalMark("4", true)));
         when(choiceRuleService.summarize(eq(examId), eq("rubric"), eq("rubric body"), anyList(), anyList()))
-                .thenReturn(new ChoiceRuleService.MarkingTotal(bd("4"), bd("5"), scored));
+                .thenReturn(new ChoiceRuleService.MarkingTotal(bd("4"), bd("5"), scored, false));
         when(choiceRuleService.questionCounts("Q1", scored)).thenReturn(true);
         when(repository.result(submissionId)).thenReturn(new FinalMarksRepository.FinalResultRecord(
                 submissionId.toString(), bd("4"), bd("5"), "faculty", "2026-12-04T10:00:00Z", "rubric body"));

@@ -10,6 +10,7 @@ import {
 test("exam defaults retain the selected catalog fields and branch scope", () => {
   assert.equal(examDefaults(undefined, "CSE").branch, "CSE");
   assert.equal(examDefaults().regulation, "R25");
+  assert.match(examDefaults().academicYear, /^\d{4}-\d{4}$/);
   const exam = {
     examType: "MID_TERM_2", regulation: "R23", branch: "CSE", year: 3,
     semester: 1, subjectMappingId: "subject-1", examDate: "2026-12-19", status: "CLOSED",
@@ -19,6 +20,7 @@ test("exam defaults retain the selected catalog fields and branch scope", () => 
   assert.deepEqual(examRequest(values), {
     examType: "MID_TERM_2", regulation: "R23", branch: "CSE", year: 3, semester: 1,
     subjectMappingId: "subject-1", examDate: "2026-12-19", status: "CLOSED",
+    academicYear: values.academicYear,
   });
 });
 
@@ -30,7 +32,7 @@ test("legacy updates retain the historical exam fields", () => {
   const values = { ...examDefaults(exam), branch: "EEE", examDate: "2026-12-20" };
   assert.deepEqual(examRequest(values, exam), {
     examType: "LEGACY", regulation: "R25", branch: "CSE", year: 2, semester: null,
-    subjectMappingId: null, examDate: "2026-12-20", status: "OPEN",
+    subjectMappingId: null, examDate: "2026-12-20", status: "OPEN", academicYear: null,
   });
   assert.throws(() => examRequest({ ...values, examType: "" }), /examination type/);
   assert.equal(examTypeLabel("LEGACY", "Old exam"), "Old exam");

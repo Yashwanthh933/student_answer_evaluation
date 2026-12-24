@@ -3,6 +3,7 @@ package com.answerscripts.review;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -79,15 +80,18 @@ class ReviewAssignmentRepositoryPostgresTest {
                     UUID.class, readyAssigned);
             jdbc.update("UPDATE review_assignments SET initial_marking_run_id = ?, opened_at = CURRENT_TIMESTAMP "
                     + "WHERE id = ?", initialRunId, assignmentId);
-            // Exercise the Phase 40 current marks and audit tables against PostgreSQL.
+            // Exercise faculty review mark and audit persistence against PostgreSQL.
             FacultyReviewRepository facultyReviewRepository = new FacultyReviewRepository(jdbc);
             facultyReviewRepository.insertInitialMarks(readyAssigned, facultyA,
                     List.of(new FacultyReviewRepository.InitialReviewMark("Q1",
                             new java.math.BigDecimal("2"), new java.math.BigDecimal("5"))));
-            facultyReviewRepository.updateReviewMark(readyAssigned, "Q1", new java.math.BigDecimal("3"), facultyA);
+            assertEquals(List.of("Q1"), facultyReviewRepository.lockReviewMarks(readyAssigned).stream()
+                    .map(FacultyReviewRepository.ReviewMark::questionLabel).toList());
+            facultyReviewRepository.updateReviewMark(readyAssigned, "Q1", new java.math.BigDecimal("3"),
+                    new java.math.BigDecimal("5"), facultyA);
             facultyReviewRepository.insertMarkChange(readyAssigned, "Q1",
                     new java.math.BigDecimal("2"), new java.math.BigDecimal("3"), new java.math.BigDecimal("5"),
-                    "Rechecked answer", facultyA);
+                    null, facultyA);
             assertEquals(ReviewStatus.IN_REVIEW,
                     repository.myReviews(facultyA, 50, 0).getFirst().status());
             assertEquals(MarkSource.FACULTY, facultyReviewRepository.reviewMarks(readyAssigned).getFirst().source());
@@ -98,11 +102,12 @@ class ReviewAssignmentRepositoryPostgresTest {
             assertThrows(DataIntegrityViolationException.class, () -> jdbc.update(
                     "UPDATE review_marks SET current_marks = 6 WHERE submission_id = ? AND question_label = 'Q1'",
                     readyAssigned));
-            assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
-                    INSERT INTO mark_changes
-                        (submission_id, question_label, old_marks, new_marks, maximum_marks, reason, changed_by)
-                    VALUES (?, 'Q1', 2, 3, 5, '   ', ?)
-                    """, readyAssigned, facultyA));
+            assertNull(jdbc.queryForObject("SELECT reason FROM mark_changes WHERE submission_id = ?",
+                    String.class, readyAssigned));
+            assertEquals(1, jdbc.update("UPDATE mark_changes SET reason = '' WHERE submission_id = ?",
+                    readyAssigned));
+            assertEquals(1, jdbc.update("UPDATE mark_changes SET reason = NULL WHERE submission_id = ?",
+                    readyAssigned));
             assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
                     INSERT INTO mark_changes
                         (submission_id, question_label, old_marks, new_marks, maximum_marks, reason, changed_by)
@@ -172,7 +177,7 @@ class ReviewAssignmentRepositoryPostgresTest {
             assertEquals(2, markChangeAudit.size());
             assertTrue(markChangeAudit.stream().anyMatch(row ->
                     facultyA.equals(row.get("changed_by")) && row.get("changed_at") != null
-                            && "Rechecked answer".equals(row.get("reason"))));
+                            && row.get("reason") == null));
             assertTrue(markChangeAudit.stream().anyMatch(row ->
                     controllerId.equals(row.get("changed_by")) && row.get("changed_at") != null
                             && "Corrected after approval".equals(row.get("reason"))));

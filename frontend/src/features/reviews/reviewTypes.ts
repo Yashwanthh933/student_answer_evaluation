@@ -33,12 +33,12 @@ export interface ReviewDetail {
   questions: ReviewQuestion[];
   totalAwarded: number;
   totalMaximum: number;
+  choiceRulesApplied: boolean;
   newerAiResultExists: boolean;
   status: ReviewStatus;
 }
 
-export interface ReviewMarkRequest {
+export interface ReviewMarkInput {
   question: string;
   marks: number;
-  reason: string;
 }

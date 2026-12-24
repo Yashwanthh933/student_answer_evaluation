@@ -106,6 +106,12 @@ public class UserManagementService {
                 "SELECT EXISTS (SELECT 1 FROM users WHERE username = ?)", Boolean.class, cleanUsername))) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "That username is already in use.");
         }
+        if (Boolean.TRUE.equals(jdbcTemplate.queryForObject("""
+                SELECT EXISTS (SELECT 1 FROM faculty_profiles WHERE LOWER(email) = LOWER(?))
+                """, Boolean.class, cleanUsername))) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "That username is already used as a faculty email address.");
+        }
 
         jdbcTemplate.update("""
                 INSERT INTO users (username, display_name, password_hash, role, branch_scope, enabled,

@@ -10,12 +10,14 @@ let server;
 let ReviewsPage;
 let ReviewDetailPage;
 let reviewMarkSchema;
+let reviewWorkflow;
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom" });
   ReviewsPage = (await server.ssrLoadModule("/src/features/reviews/ReviewsPage.tsx")).ReviewsPage;
   ReviewDetailPage = (await server.ssrLoadModule("/src/features/reviews/ReviewDetailPage.tsx")).ReviewDetailPage;
   reviewMarkSchema = (await server.ssrLoadModule("/src/lib/forms/markChangeSchema.ts")).markChangeSchema;
+  reviewWorkflow = await server.ssrLoadModule("/src/features/reviews/reviewWorkflow.ts");
 });
 after(async () => { await server?.close(); });
 
@@ -33,7 +35,7 @@ function render(component, entries, props = {}) {
   } finally { console.error = originalError; }
 }
 
-test("review marks require a reason and stay within the question maximum", () => {
+test("final mark corrections require a reason and stay within the question maximum", () => {
   const schema = reviewMarkSchema(4);
   assert.equal(schema.safeParse({ marks: "2.5", reason: "Checked the answer" }).success, true);
   assert.equal(schema.safeParse({ marks: "0", reason: "No answer" }).success, true);
@@ -57,17 +59,39 @@ test("review list links to the workspace and distinguishes finalized results", (
   assert.match(markup, /Finalized/);
 });
 
-test("review detail shows the script, marks and approval action", () => {
+test("review detail shows the two-column script and batch marking workspace", () => {
   const markup = render(ReviewDetailPage, [[["reviews", "detail", "script-1"], {
     submissionNumber: "script-1", status: "IN_REVIEW", totalAwarded: 2, totalMaximum: 4,
-    newerAiResultExists: true, pages: [{ pageNumber: 1, imageUrl: "/api/my-reviews/script-1/pages/1/image" }],
+    choiceRulesApplied: true, newerAiResultExists: true,
+    pages: [{ pageNumber: 1, imageUrl: "/api/my-reviews/script-1/pages/1/image" }],
     questions: [{ question: "Q1", transcribedText: "Example answer", aiMarks: 2, maximumMarks: 4,
       currentMarks: 2, explanation: "Example explanation", source: "AI", countedUnderChoiceRules: true }],
   }]], { id: "script-1" });
-  assert.match(markup, /Example answer/);
-  assert.match(markup, /Example explanation/);
+  assert.match(markup, /review-workspace-grid/);
+  assert.match(markup, /Final marks/);
+  assert.match(markup, /AI 2 \/ 4/);
+  assert.match(markup, /step="0.25"/);
+  assert.match(markup, /Submit Final Marks/);
   assert.match(markup, /Submission page 1/);
-  assert.match(markup, /Approve final marks/);
-  assert.match(markup, /Reason for change/);
   assert.match(markup, /A newer AI result exists/);
+  assert.doesNotMatch(markup, /Example answer|Example explanation|Reason for change|Current mark source|Save mark/);
+});
+
+test("batch mark workflow validates ranges and treats empty marks as zero", () => {
+  const detail = {
+    totalAwarded: 3.5, totalMaximum: 4,
+    questions: [
+      { question: "Q1", currentMarks: 2, maximumMarks: 4, countedUnderChoiceRules: true },
+      { question: "Q2", currentMarks: 3, maximumMarks: 4, countedUnderChoiceRules: false },
+    ],
+  };
+  assert.equal(reviewWorkflow.markInputError(undefined, 4), null);
+  assert.match(reviewWorkflow.markInputError("", 4), /submitted as 0/);
+  assert.match(reviewWorkflow.markInputError("4.1", 4), /between 0 and 4/);
+  assert.equal(reviewWorkflow.hasOutOfRangeMark(detail.questions, { Q1: "", Q2: "4" }), false);
+  assert.equal(reviewWorkflow.hasOutOfRangeMark(detail.questions, { Q1: "4.1" }), true);
+  assert.equal(reviewWorkflow.liveReviewTotal(detail, { Q1: "2.5", Q2: "4" }), 4);
+  assert.deepEqual(reviewWorkflow.batchMarks(detail.questions, { Q1: "", Q2: "4" }), [
+    { question: "Q1", marks: 0 }, { question: "Q2", marks: 4 },
+  ]);
 });

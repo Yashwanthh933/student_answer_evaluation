@@ -34,6 +34,8 @@ class FacultyBranchScopePostgresTest {
             JdbcTemplate jdbc = new JdbcTemplate(dataSource(withSchema(url, schema), username, password));
             UUID cseController = addUser(jdbc, "cse-controller", UserRole.BRANCH_EXAM_CONTROLLER, "CSE");
             UUID eeeController = addUser(jdbc, "eee-controller", UserRole.BRANCH_EXAM_CONTROLLER, "EEE");
+            addUser(jdbc, "global-controller", UserRole.EXAM_CONTROLLER, null);
+            addUser(jdbc, "super-admin", UserRole.SUPER_ADMIN, null);
             UUID cseExam = addExam(jdbc, cseController, "CSE");
             UUID eeeExam = addExam(jdbc, eeeController, "EEE");
 
@@ -46,37 +48,76 @@ class FacultyBranchScopePostgresTest {
             BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
             FacultyService facultyService = new FacultyService(jdbc, encoder, scope);
             MockMultipartFile csv = new MockMultipartFile("file", "faculty.csv", "text/csv",
-                    ("username,display_name,department\n"
-                            + "faculty.one,\"Faculty, One\",Mathematics\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    ("name,email,designation\n"
+                            + "\"Faculty, One\",ONE@example.com,Professor\n"
+                            + "Faculty Two,one@example.com,Lecturer\n"
+                            + "Faculty Three,three@example.com,Assistant\n")
+                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
             FacultyService.FacultyImportResult imported = facultyService.importCsv("cse-controller", csv);
             assertEquals("CSE", imported.branch());
             assertEquals(FacultyService.FacultyImportStatus.CREATED, imported.rows().getFirst().status());
-            assertEquals(1, imported.temporaryCredentials().size());
+            assertEquals(FacultyService.FacultyImportStatus.REJECTED, imported.rows().get(1).status());
+            assertEquals(FacultyService.FacultyImportStatus.CREATED, imported.rows().get(2).status());
+            assertEquals(2, imported.temporaryCredentials().size());
             String temporaryPassword = imported.temporaryCredentials().getFirst().temporaryPassword();
             String passwordHash = jdbc.queryForObject(
-                    "SELECT password_hash FROM users WHERE username = 'faculty.one'", String.class);
+                    "SELECT password_hash FROM users WHERE username = 'faculty_one'", String.class);
             assertTrue(encoder.matches(temporaryPassword, passwordHash));
             assertFalse(passwordHash.equals(temporaryPassword));
             assertTrue(jdbc.queryForObject(
-                    "SELECT must_change_password FROM users WHERE username = 'faculty.one'", Boolean.class));
-            assertEquals("Mathematics", jdbc.queryForObject("""
+                    "SELECT must_change_password FROM users WHERE username = 'faculty_one'", Boolean.class));
+            assertEquals("CSE", jdbc.queryForObject("""
                     SELECT profile.primary_department FROM faculty_profiles profile
-                    JOIN users faculty ON faculty.id = profile.user_id WHERE faculty.username = 'faculty.one'
+                    JOIN users faculty ON faculty.id = profile.user_id WHERE faculty.username = 'faculty_one'
+                    """, String.class));
+            assertEquals("one@example.com", jdbc.queryForObject("""
+                    SELECT profile.email FROM faculty_profiles profile
+                    JOIN users faculty ON faculty.id = profile.user_id WHERE faculty.username = 'faculty_one'
+                    """, String.class));
+            assertEquals("Professor", jdbc.queryForObject("""
+                    SELECT profile.designation FROM faculty_profiles profile
+                    JOIN users faculty ON faculty.id = profile.user_id WHERE faculty.username = 'faculty_one'
                     """, String.class));
             assertEquals("CSE", jdbc.queryForObject("""
                     SELECT branch FROM faculty_branches link JOIN users faculty ON faculty.id = link.faculty_user_id
-                    WHERE faculty.username = 'faculty.one'
+                    WHERE faculty.username = 'faculty_one'
                     """, String.class));
-            assertEquals(1, facultyService.list("cse-controller").size());
+            assertEquals(2, facultyService.list("cse-controller").size());
             assertTrue(facultyService.list("eee-controller").isEmpty());
+            FacultyService.FacultyView view = facultyService.list("cse-controller").getFirst();
+            assertEquals("CSE", view.branch());
+            assertEquals(FacultyService.FacultyStatus.ACTIVE, view.status());
+
+            ResponseStatusException examControllerDenied = assertThrows(ResponseStatusException.class,
+                    () -> facultyService.importCsv("global-controller", csv));
+            assertEquals(403, examControllerDenied.getStatusCode().value());
+            ResponseStatusException superAdminDenied = assertThrows(ResponseStatusException.class,
+                    () -> facultyService.importCsv("super-admin", csv));
+            assertEquals(403, superAdminDenied.getStatusCode().value());
 
             FacultyService.FacultyImportResult repeated = facultyService.importCsv("cse-controller", csv);
             assertTrue(repeated.temporaryCredentials().isEmpty());
-            assertEquals(1, repeated.rows().size());
+            assertEquals(3, repeated.rows().size());
             assertEquals(FacultyService.FacultyImportStatus.UPDATED, repeated.rows().getFirst().status());
+            assertEquals(FacultyService.FacultyImportStatus.REJECTED, repeated.rows().get(1).status());
+            assertEquals(FacultyService.FacultyImportStatus.UPDATED, repeated.rows().get(2).status());
             assertTrue(encoder.matches(temporaryPassword, jdbc.queryForObject(
                     "SELECT password_hash FROM users WHERE username = 'faculty.one'", String.class)));
-            assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM faculty_branches", Integer.class));
+            assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM faculty_branches", Integer.class));
+
+            MockMultipartFile oldFormatCsv = new MockMultipartFile("file", "faculty.csv", "text/csv",
+                    ("name,email\n"
+                            + "\"Faculty, One\",one@example.com\n")
+                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            facultyService.importCsv("cse-controller", oldFormatCsv);
+            assertEquals("one@example.com", jdbc.queryForObject("""
+                    SELECT profile.email FROM faculty_profiles profile
+                    JOIN users faculty ON faculty.id = profile.user_id WHERE faculty.username = 'faculty_one'
+                    """, String.class));
+            assertEquals("Professor", jdbc.queryForObject("""
+                    SELECT profile.designation FROM faculty_profiles profile
+                    JOIN users faculty ON faculty.id = profile.user_id WHERE faculty.username = 'faculty_one'
+                    """, String.class));
         } finally {
             admin.execute("DROP SCHEMA " + schema + " CASCADE");
         }

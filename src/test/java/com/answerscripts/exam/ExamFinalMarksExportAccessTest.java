@@ -32,7 +32,7 @@ class ExamFinalMarksExportAccessTest {
     @Test
     void onlyExamControllerCanReadExportSummariesAndDownloadCsv() throws Exception {
         UUID examId = UUID.randomUUID();
-        for (String role : List.of("SCANNER", "SUPER_ADMIN", "FACULTY")) {
+        for (String role : List.of("SCANNER", "SUPER_ADMIN", "FACULTY", "BRANCH_EXAM_CONTROLLER")) {
             mockMvc.perform(get("/api/exams/final-marks/export-summaries").with(user("viewer").roles(role)))
                     .andExpect(status().isForbidden());
             mockMvc.perform(get("/api/exams/{id}/final-marks.csv", examId).with(user("viewer").roles(role)))

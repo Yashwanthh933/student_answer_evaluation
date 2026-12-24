@@ -35,9 +35,13 @@ export function ChoiceRulesPanel({ examId, structure }: { examId: string; struct
     </div>
     <form className="space-y-3" onSubmit={form.handleSubmit((values) => mutation.mutate(values))}>
       <label className="exam-field">Choice rules, one per line
-        <textarea rows={4} placeholder={"Q2, Q3, Q4, Q5, Q6: best 3\nQ11a, Q11b: best 1"} {...form.register("rulesText")} />
+        <textarea rows={4} placeholder="Q2, Q3, Q4, Q5, Q6: best 3" {...form.register("rulesText")} />
       </label>
-      <p className="text-sm text-muted-foreground">Items outside a choice rule are compulsory. Clear the text to remove all rules.</p>
+      <p className="text-sm text-muted-foreground">
+        Write comma-separated question labels, then <code>best N</code> to count the highest N marks.
+        Deep Learning example: <code>Q2, Q3, Q4, Q5, Q6: best 3</code>. Items outside a choice rule are compulsory.
+        Clear the text to remove all rules.
+      </p>
       {current?.choiceRuleWarnings.map((warning, index) => <p key={index} className="field-error">{warning}</p>)}
       {mutation.isError && <Alert variant="destructive"><AlertTitle>Could not save rules</AlertTitle><AlertDescription>{mutation.error.message}</AlertDescription></Alert>}
       {mutation.isSuccess && <p role="status" className="text-sm text-emerald-800">Choice rules saved.</p>}

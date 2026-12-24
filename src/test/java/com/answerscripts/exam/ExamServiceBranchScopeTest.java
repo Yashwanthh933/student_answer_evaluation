@@ -121,7 +121,7 @@ class ExamServiceBranchScopeTest {
 
     private static ExamService.ExamRequest request(String branch) {
         return new ExamService.ExamRequest(ExamType.MID_TERM_1, Regulation.R23, "Mathematics", "subject-1",
-                "MA101", branch, 1, 1, "2026-01-15", "OPEN");
+                "MA101", branch, 1, 1, "2026-01-15", "OPEN", "2026-2027");
     }
 
     @SuppressWarnings("unchecked")

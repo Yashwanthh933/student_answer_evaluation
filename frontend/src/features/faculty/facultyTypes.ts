@@ -2,6 +2,10 @@ export interface FacultyProfile {
   username: string;
   displayName: string;
   primaryDepartment: string;
+  email: string | null;
+  designation: string | null;
+  branch: string;
+  status: "ACTIVE" | "INACTIVE";
   addedToBranchAt: string;
 }
 
@@ -14,6 +18,7 @@ export interface FacultyImportRow {
 
 export interface TemporaryCredential {
   username: string;
+  email: string;
   temporaryPassword: string;
 }
 

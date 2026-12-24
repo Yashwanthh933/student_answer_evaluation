@@ -21,23 +21,27 @@ export interface ExamFormValues {
   branch: string;
   year: string;
   semester: string;
+  academicYear: string;
   subjectMappingId: string;
   examDate: string;
   status: ExamStatus;
 }
 
 export function examDefaults(exam?: Exam, branch?: string | null): ExamFormValues {
+  const startYear = new Date().getFullYear();
   return {
     examType: exam?.examType ?? "", regulation: exam?.regulation ?? "R25",
     branch: exam?.branch ?? branch ?? "", year: exam ? String(exam.year) : "",
     semester: exam?.semester == null ? "" : String(exam.semester),
+    academicYear: `${startYear}-${startYear + 1}`,
     subjectMappingId: exam?.subjectMappingId ?? "", examDate: exam?.examDate ?? "",
     status: exam?.status ?? "OPEN",
   };
 }
 
-export function examRequest(values: ExamFormValues, legacy?: Exam): ExamRequest {
+export function examRequest(values: ExamFormValues, existing?: Exam): ExamRequest {
   if (!values.examType) throw new Error("Choose an examination type.");
+  const legacy = existing && !existing.subjectMappingId ? existing : null;
   return {
     examType: values.examType, regulation: legacy?.regulation ?? values.regulation,
     subjectMappingId: legacy ? null : values.subjectMappingId,
@@ -45,5 +49,6 @@ export function examRequest(values: ExamFormValues, legacy?: Exam): ExamRequest 
     year: legacy?.year ?? Number(values.year),
     semester: legacy ? legacy.semester : Number(values.semester),
     examDate: values.examDate, status: values.status,
+    academicYear: existing ? null : values.academicYear,
   };
 }

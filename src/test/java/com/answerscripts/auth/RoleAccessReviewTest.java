@@ -4,6 +4,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.UUID;
@@ -61,6 +62,15 @@ class RoleAccessReviewTest {
             mockMvc.perform(get(path).with(user("controller").roles("EXAM_CONTROLLER")))
                     .andExpect(status().isForbidden());
         }
+    }
+
+    @Test
+    void apiAccessDeniedResponseUsesTheStandardErrorShape() throws Exception {
+        mockMvc.perform(get("/api/settings").with(user("controller").roles("EXAM_CONTROLLER")))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.statusCode").value(403))
+                .andExpect(jsonPath("$.error").value("Forbidden"))
+                .andExpect(jsonPath("$.path").value("/api/settings"));
     }
 
     @Test

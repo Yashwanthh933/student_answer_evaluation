@@ -3,6 +3,8 @@ package com.answerscripts.auth;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -13,6 +15,7 @@ import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
 import org.springframework.boot.security.autoconfigure.web.servlet.ServletWebSecurityAutoConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -52,11 +55,25 @@ class AuthSessionControllerTest {
 
     @Test
     void reportsAnUnauthenticatedSessionAsUnauthorized() throws Exception {
-        mockMvc.perform(get("/api/auth/session")).andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/api/auth/session"))
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
     void apiRequestsReturnUnauthorizedInsteadOfTheHtmlLoginPage() throws Exception {
-        mockMvc.perform(get("/api/settings")).andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/api/settings"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.statusCode").value(401))
+                .andExpect(jsonPath("$.error").value("Unauthorized"))
+                .andExpect(jsonPath("$.message").value("Authentication is required."))
+                .andExpect(jsonPath("$.path").value("/api/settings"));
+    }
+
+    @Test
+    void logoutReturnsJsonWithoutRedirectingToTheLoginPage() throws Exception {
+        mockMvc.perform(post("/logout").with(user("branch-controller").roles("BRANCH_EXAM_CONTROLLER")))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.message").value("Logged out successfully"));
     }
 }

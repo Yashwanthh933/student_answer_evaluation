@@ -35,6 +35,7 @@ public class FacultyReviewService {
     private final ReviewAssignmentRepository assignmentRepository;
     private final FacultyReviewRepository repository;
     private final FinalMarksRepository finalMarksRepository;
+    private final FinalMarksService finalMarksService;
     private final MarkingService markingService;
     private final ChoiceRuleService choiceRuleService;
     private final RubricService rubricService;
@@ -44,6 +45,7 @@ public class FacultyReviewService {
             ReviewAssignmentRepository assignmentRepository,
             FacultyReviewRepository repository,
             FinalMarksRepository finalMarksRepository,
+            FinalMarksService finalMarksService,
             MarkingService markingService,
             ChoiceRuleService choiceRuleService,
             RubricService rubricService,
@@ -51,6 +53,7 @@ public class FacultyReviewService {
         this.assignmentRepository = assignmentRepository;
         this.repository = repository;
         this.finalMarksRepository = finalMarksRepository;
+        this.finalMarksService = finalMarksService;
         this.markingService = markingService;
         this.choiceRuleService = choiceRuleService;
         this.rubricService = rubricService;
@@ -96,9 +99,9 @@ public class FacultyReviewService {
         }
         String cleanQuestion = questionLabel == null ? "" : questionLabel.trim();
         if (cleanQuestion.isEmpty()) throw badRequest("A question label is required.");
-        String cleanReason = reason == null ? "" : reason.trim();
-        if (cleanReason.isEmpty()) throw badRequest("Enter a short reason for the mark change.");
-        if (cleanReason.length() > MAX_REASON_LENGTH) {
+        String cleanReason = reason == null ? null : reason.trim();
+        if (cleanReason != null && cleanReason.isEmpty()) cleanReason = null;
+        if (cleanReason != null && cleanReason.length() > MAX_REASON_LENGTH) {
             throw badRequest("The reason must be 500 characters or fewer.");
         }
         if (newMarks == null || newMarks.compareTo(BigDecimal.ZERO) < 0) {
@@ -111,12 +114,82 @@ public class FacultyReviewService {
             throw badRequest("Marks cannot be greater than the question maximum of "
                     + current.maximumMarks().toPlainString() + ".");
         }
-        repository.updateReviewMark(submissionId, current.questionLabel(), newMarks, facultyId);
+        repository.updateReviewMark(submissionId, current.questionLabel(), newMarks, current.maximumMarks(), facultyId);
         repository.insertMarkChange(submissionId, current.questionLabel(), current.currentMarks(),
                 newMarks, current.maximumMarks(), cleanReason, facultyId);
 
         MarkingRunView run = markingService.getRun(submissionId, assignment.initialMarkingRunId());
         return reviewDetail(assignment, run, ReviewStatus.IN_REVIEW);
+    }
+
+    @Transactional
+    public FinalMarksService.FinalResult changeMarks(
+            UUID submissionId, String facultyUsername, List<BatchMark> changes) {
+        UUID facultyId = requireFaculty(facultyUsername);
+        ReviewAssignment assignment = requireAssignment(submissionId, facultyId);
+        if (assignment.initialMarkingRunId() == null) {
+            throw conflict("Open this script before changing marks.");
+        }
+        if (finalMarksRepository.isFinalized(submissionId)) {
+            throw conflict("Final marks have been approved and can no longer be changed by Faculty.");
+        }
+
+        RubricService.RubricView rubric = rubricService.getRubric(assignment.examId());
+        if (!rubric.saved() || rubric.rubricText().isBlank()) {
+            throw badRequest("Save a rubric for this exam before submitting all marks.");
+        }
+        List<RubricUnit> units = rubric.markingStructure();
+        if (units.isEmpty()) throw badRequest("The saved rubric has no question maximum marks.");
+        if (changes == null || changes.isEmpty()) {
+            throw badRequest("Submit a mark for every rubric question. Enter 0 for unanswered questions.");
+        }
+
+        Map<String, BatchMark> marksByLabel = new LinkedHashMap<>();
+        for (BatchMark change : changes) {
+            if (change == null) throw badRequest("Each mark entry must include a question and marks value.");
+            String question = change.question() == null ? "" : change.question().trim();
+            if (question.isEmpty()) throw badRequest("A question label is required for every mark.");
+            if (change.marks() == null || change.marks().compareTo(BigDecimal.ZERO) < 0) {
+                throw badRequest("Marks must be zero or greater.");
+            }
+
+            RubricUnit unit = matchingUnit(units, question);
+            if (unit == null) throw badRequest("The rubric does not contain question " + question + ".");
+            if (change.marks().compareTo(unit.maximumMarks()) > 0) {
+                throw badRequest("Marks for " + unit.label() + " cannot be greater than its maximum of "
+                        + unit.maximumMarks().toPlainString() + ".");
+            }
+            if (marksByLabel.putIfAbsent(unit.label(), new BatchMark(unit.label(), change.marks())) != null) {
+                throw badRequest("Question " + unit.label() + " appears more than once in the batch.");
+            }
+        }
+
+        List<String> missing = units.stream().map(RubricUnit::label)
+                .filter(label -> !marksByLabel.containsKey(label)).toList();
+        if (!missing.isEmpty()) {
+            throw badRequest("Submit a mark for every rubric question. Missing: " + String.join(", ", missing) + ".");
+        }
+
+        Map<String, ReviewMark> lockedMarks = new LinkedHashMap<>();
+        for (ReviewMark mark : repository.lockReviewMarks(submissionId)) {
+            RubricUnit unit = matchingUnit(units, mark.questionLabel());
+            if (unit == null) continue;
+            if (lockedMarks.putIfAbsent(unit.label(), mark) != null) {
+                throw conflict("The saved review contains duplicate marks for " + mark.questionLabel() + ".");
+            }
+        }
+
+        for (RubricUnit unit : units) {
+            ReviewMark current = lockedMarks.get(unit.label());
+            if (current == null) throw conflict("The saved review mark for " + unit.label() + " is unavailable.");
+            BigDecimal newMarks = marksByLabel.get(unit.label()).marks();
+            repository.updateReviewMark(submissionId, current.questionLabel(), newMarks, unit.maximumMarks(), facultyId);
+            BigDecimal historyMaximum = current.maximumMarks().max(unit.maximumMarks());
+            repository.insertMarkChange(submissionId, current.questionLabel(), current.currentMarks(),
+                    newMarks, historyMaximum, null, facultyId);
+        }
+
+        return finalMarksService.approve(submissionId, facultyUsername);
     }
 
     @Transactional
@@ -150,8 +223,12 @@ public class FacultyReviewService {
         }
 
         List<Answer> answers = markingService.answersForRun(assignment.submissionId(), run.id());
+        RubricService.RubricView savedRubric = rubricService.getRubric(assignment.examId());
+        boolean hasSavedRubric = savedRubric.saved() && !savedRubric.rubricText().isBlank();
+        String totalRunType = hasSavedRubric ? MarkingService.MarkingMode.RUBRIC.runType() : run.runType();
+        String totalRubricText = hasSavedRubric ? savedRubric.rubricText() : run.rubricText();
         ChoiceRuleService.MarkingTotal total = choiceRuleService.summarize(
-                assignment.examId(), run.runType(), run.rubricText(), currentRows, answers);
+                assignment.examId(), totalRunType, totalRubricText, currentRows, answers);
 
         List<ReviewQuestion> questions = new ArrayList<>();
         for (MarkRow aiMark : run.marks()) {
@@ -168,7 +245,7 @@ public class FacultyReviewService {
                 .toList();
         boolean newerResult = repository.hasNewerSuccessfulRun(assignment.submissionId(), run.id());
         return new ReviewDetail(assignment.submissionId().toString(), pages, List.copyOf(questions),
-                total.awarded(), total.maximum(), newerResult, status);
+                total.awarded(), total.maximum(), total.choiceRulesApplied(), newerResult, status);
     }
 
     private List<InitialReviewMark> initialReviewMarks(MarkingRunView run) {
@@ -214,6 +291,13 @@ public class FacultyReviewService {
                 .orElse("");
     }
 
+    private RubricUnit matchingUnit(List<RubricUnit> units, String questionLabel) {
+        return units.stream()
+                .filter(unit -> choiceRuleService.sameLabel(unit.label(), questionLabel))
+                .findFirst()
+                .orElse(null);
+    }
+
     private UUID requireFaculty(String username) {
         UUID facultyId = assignmentRepository.enabledFacultyId(username);
         if (facultyId == null) {
@@ -241,8 +325,8 @@ public class FacultyReviewService {
     }
 
     public record ReviewDetail(String submissionNumber, List<ReviewPage> pages, List<ReviewQuestion> questions,
-                               BigDecimal totalAwarded, BigDecimal totalMaximum, boolean newerAiResultExists,
-                               ReviewStatus status) {}
+                               BigDecimal totalAwarded, BigDecimal totalMaximum, boolean choiceRulesApplied,
+                               boolean newerAiResultExists, ReviewStatus status) {}
 
     public record ReviewPage(int pageNumber, String imageUrl) {}
 
@@ -251,4 +335,6 @@ public class FacultyReviewService {
                                  boolean countedUnderChoiceRules) {}
 
     public record PageImage(String contentType, Resource resource) {}
+
+    public record BatchMark(String question, BigDecimal marks) {}
 }

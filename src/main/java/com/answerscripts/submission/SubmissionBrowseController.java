@@ -6,6 +6,13 @@ import java.util.UUID;
 import com.answerscripts.storage.FileStorage;
 import java.io.IOException;
 import java.nio.file.NoSuchFileException;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -21,6 +28,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/submission-browser")
+@Tag(name = "Submission browsing", description = "Search and browse submitted answer scripts")
 public class SubmissionBrowseController {
 
     private final SubmissionBrowseService browseService;
@@ -37,6 +45,15 @@ public class SubmissionBrowseController {
     }
 
     @GetMapping("/submissions")
+    @Operation(summary = "Browse submissions", description = "Returns one server-paginated page of submissions matching the supplied filters.")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "A page of matching submissions is returned.",
+                content = @Content(mediaType = "application/json",
+                        schema = @Schema(implementation = SubmissionListResponse.class))),
+        @ApiResponse(responseCode = "400", description = "The requested page or page size is invalid."),
+        @ApiResponse(responseCode = "401", description = "Authentication is required."),
+        @ApiResponse(responseCode = "403", description = "The account cannot browse submissions.")
+    })
     SubmissionListResponse submissions(
             @RequestParam(required = false) UUID examId,
             @RequestParam(required = false) String subject,
@@ -46,7 +63,9 @@ public class SubmissionBrowseController {
             @RequestParam(required = false) String section,
             @RequestParam(required = false) String rollNumberPrefix,
             @RequestParam(required = false) String identityStatus,
+            @Parameter(description = "Zero-based page number", example = "0")
             @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "Page size from 1 to 200", example = "50")
             @RequestParam(defaultValue = "50") int size,
             Authentication authentication) {
         String scannerUsername = scannerUsername(authentication);

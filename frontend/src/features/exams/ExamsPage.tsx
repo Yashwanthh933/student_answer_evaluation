@@ -84,10 +84,10 @@ function ExamCard({ exam, scope, reference, summary, exportError, onSaved }: {
     <details onToggle={(event) => setEditing(event.currentTarget.open)}><summary><ChevronDown size={16} /> Edit exam</summary>
       {editing && <div className="mt-4"><ExamForm exam={exam} reference={reference} scope={scope} onSaved={onSaved} /></div>}
     </details>
+    <details onToggle={(event) => setRules(event.currentTarget.open)}><summary><ChevronDown size={16} /> Marking structure and choice rules</summary>
+      {rules && <div className="mt-4"><ChoiceRulesPanel examId={exam.id} structure={exam.markingStructure} /></div>}
+    </details>
     {!scope.branchScoped && <>
-      <details onToggle={(event) => setRules(event.currentTarget.open)}><summary><ChevronDown size={16} /> Marking structure and choice rules</summary>
-        {rules && <div className="mt-4"><ChoiceRulesPanel examId={exam.id} structure={exam.markingStructure} /></div>}
-      </details>
       <details onToggle={(event) => setAssignments(event.currentTarget.open)}><summary><ChevronDown size={16} /> Review assignments</summary>
         {assignments && <div className="mt-4"><ReviewAssignmentsPanel examId={exam.id} /></div>}
       </details>

@@ -36,3 +36,19 @@ mvn -q -Dtest=DevelopmentUserBootstrapProfileTest test
 ```
 
 For a local run, set `SPRING_PROFILES_ACTIVE=local` and the demo passwords listed in README. Without `dev` or `local`, starting with an empty users table must not create demo accounts.
+
+## OpenAPI documentation: production hardening Phase 3
+
+Run the controller and application build checks:
+
+```sh
+mvn -o -q -Dtest=AuthSessionControllerTest,ExamControllerBranchAccessTest test
+mvn -o -q -DskipTests package
+```
+
+Sign in to the application and open `/swagger-ui.html`. The Swagger UI should load the API definition. The JSON definition is at `/v3/api-docs`. Confirm the Authentication, Faculty, and Submission browsing tags appear, and that the session, faculty CSV import, and paginated submission browse operations show their response descriptions.
+
+Swagger routes remain subject to the existing authenticated-request rule. No existing API response shape or database schema was changed.
+
+- Applied: SpringDoc WebMVC UI, application API metadata, controller tags, and endpoint operation/response descriptions.
+- Deviation: the login form is handled by Spring Security rather than a controller, so the Authentication tag documents the existing session endpoint; no duplicate login endpoint was added.

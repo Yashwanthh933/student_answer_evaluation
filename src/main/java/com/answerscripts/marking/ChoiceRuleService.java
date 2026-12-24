@@ -14,6 +14,7 @@ import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.answerscripts.auth.BranchScopeService;
 import com.answerscripts.rubric.RubricService;
 import com.answerscripts.rubric.RubricService.RubricAnalysis;
 import com.answerscripts.rubric.RubricService.RubricUnit;
@@ -33,10 +34,13 @@ public class ChoiceRuleService {
 
     private final ChoiceRuleRepository repository;
     private final RubricService rubricService;
+    private final BranchScopeService branchScopeService;
 
-    public ChoiceRuleService(ChoiceRuleRepository repository, RubricService rubricService) {
+    public ChoiceRuleService(
+            ChoiceRuleRepository repository, RubricService rubricService, BranchScopeService branchScopeService) {
         this.repository = repository;
         this.rubricService = rubricService;
+        this.branchScopeService = branchScopeService;
     }
 
     public List<ExamMarkingStructure> listExamStructures() {
@@ -51,6 +55,7 @@ public class ChoiceRuleService {
 
     @Transactional
     public ExamMarkingStructure saveRules(UUID examId, String rulesText, String username) {
+        branchScopeService.requireExamAccess(username, examId);
         if (rulesText == null) {
             throw badRequest("Choice rules are required. Leave the text empty to clear all rules.");
         }
@@ -232,7 +237,7 @@ public class ChoiceRuleService {
             itemSummaries.add(new ScoredItem(unit.label(), awarded, unit.maximumMarks(),
                     hasAnswer(unit.label(), answers), true));
         }
-        return new MarkingTotal(totalAwarded, totalMaximum, List.copyOf(itemSummaries));
+        return new MarkingTotal(totalAwarded, totalMaximum, List.copyOf(itemSummaries), !assignedUnits.isEmpty());
     }
 
     private static RuleTotals countRule(List<RuleItemScore> items) {
@@ -275,7 +280,7 @@ public class ChoiceRuleService {
             items.add(new ScoredItem(mark.q(), mark.marksAwarded(), mark.maxMarks(),
                     hasAnswer(mark.q(), answers), true));
         }
-        return new MarkingTotal(awarded, maximum, List.copyOf(items));
+        return new MarkingTotal(awarded, maximum, List.copyOf(items), false);
     }
 
     private static BigDecimal sumMaximum(List<RubricUnit> units) {
@@ -342,7 +347,8 @@ public class ChoiceRuleService {
             UUID examId, String examName, boolean rubricSaved, List<RubricUnit> units,
             String choiceRulesText, List<String> rubricWarnings, List<String> choiceRuleWarnings) {}
 
-    public record MarkingTotal(BigDecimal awarded, BigDecimal maximum, List<ScoredItem> items) {}
+    public record MarkingTotal(
+            BigDecimal awarded, BigDecimal maximum, List<ScoredItem> items, boolean choiceRulesApplied) {}
 
     public record ScoredItem(
             String label, BigDecimal awarded, BigDecimal maximum, boolean attempted, boolean counted) {}

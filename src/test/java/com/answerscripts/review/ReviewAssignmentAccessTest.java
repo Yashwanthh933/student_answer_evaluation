@@ -140,6 +140,10 @@ class ReviewAssignmentAccessTest {
                             .with(user("viewer").roles(role)).contentType(MediaType.APPLICATION_JSON)
                             .content("{\"question\":\"Q1\",\"marks\":1,\"reason\":\"Correction\"}"))
                     .andExpect(status().isForbidden());
+            mockMvc.perform(post("/api/my-reviews/{id}/marks/batch", submissionId).with(csrf())
+                            .with(user("viewer").roles(role)).contentType(MediaType.APPLICATION_JSON)
+                            .content("[{\"question\":\"Q1\",\"marks\":1}]"))
+                    .andExpect(status().isForbidden());
         }
         verifyNoInteractions(facultyReviewService);
     }
@@ -153,11 +157,12 @@ class ReviewAssignmentAccessTest {
                 .thenReturn(new FacultyReviewService.ReviewDetail(submissionId.toString(),
                         List.of(new FacultyReviewService.ReviewPage(1,
                                 "/api/my-reviews/" + submissionId + "/pages/1/image")),
-                        List.of(question), BigDecimal.ONE, BigDecimal.ONE, false, ReviewStatus.IN_REVIEW));
+                        List.of(question), BigDecimal.ONE, BigDecimal.ONE, false, false, ReviewStatus.IN_REVIEW));
 
         mockMvc.perform(get("/api/my-reviews/{id}", submissionId).with(user("faculty-a").roles("FACULTY")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.submissionNumber").value(submissionId.toString()))
+                .andExpect(jsonPath("$.choiceRulesApplied").value(false))
                 .andExpect(jsonPath("$.questions[0].transcribedText").value("Answer text"))
                 .andExpect(jsonPath("$.questions[0].aiMarks").value(1))
                 .andExpect(jsonPath("$.questions[0].countedUnderChoiceRules").value(true))
@@ -184,19 +189,25 @@ class ReviewAssignmentAccessTest {
     }
 
     @Test
-    void markChangeRequiresReasonAtRequestBoundary() throws Exception {
-        mockMvc.perform(post("/api/my-reviews/{id}/marks", UUID.randomUUID()).with(csrf())
+    void facultyCanSubmitMarkChangeWithoutReason() throws Exception {
+        UUID submissionId = UUID.randomUUID();
+        var detail = new FacultyReviewService.ReviewDetail(submissionId.toString(), List.of(), List.of(),
+                BigDecimal.ONE, BigDecimal.ONE, false, false, ReviewStatus.IN_REVIEW);
+        when(facultyReviewService.changeMark(submissionId, "faculty-a", "Q1", BigDecimal.ONE, null))
+                .thenReturn(detail);
+
+        mockMvc.perform(post("/api/my-reviews/{id}/marks", submissionId).with(csrf())
                         .with(user("faculty-a").roles("FACULTY")).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"question\":\"Q1\",\"marks\":1}"))
-                .andExpect(status().isBadRequest());
-        verifyNoInteractions(facultyReviewService);
+                .andExpect(status().isOk());
+        verify(facultyReviewService).changeMark(submissionId, "faculty-a", "Q1", BigDecimal.ONE, null);
     }
 
     @Test
     void facultyCanSubmitMarkChangeWithReason() throws Exception {
         UUID submissionId = UUID.randomUUID();
         var detail = new FacultyReviewService.ReviewDetail(submissionId.toString(), List.of(), List.of(),
-                BigDecimal.ONE, BigDecimal.ONE, false, ReviewStatus.IN_REVIEW);
+                BigDecimal.ONE, BigDecimal.ONE, false, false, ReviewStatus.IN_REVIEW);
         when(facultyReviewService.changeMark(submissionId, "faculty-a", "Q1", new BigDecimal("1.25"),
                 "Rechecked answer")).thenReturn(detail);
 
@@ -207,6 +218,27 @@ class ReviewAssignmentAccessTest {
                 .andExpect(jsonPath("$.totalAwarded").value(1.0));
         verify(facultyReviewService).changeMark(submissionId, "faculty-a", "Q1", new BigDecimal("1.25"),
                 "Rechecked answer");
+    }
+
+    @Test
+    void facultyCanSubmitBatchMarks() throws Exception {
+        UUID submissionId = UUID.randomUUID();
+        var result = new FinalMarksService.FinalResult(submissionId.toString(), List.of(),
+                new BigDecimal("2.25"), new BigDecimal("6"), "faculty-a", "now", List.of(), false, true);
+        List<FacultyReviewService.BatchMark> marks = List.of(
+                new FacultyReviewService.BatchMark("Q1", new BigDecimal("1.25")),
+                new FacultyReviewService.BatchMark("Q2", BigDecimal.ONE));
+        when(facultyReviewService.changeMarks(submissionId, "faculty-a", marks)).thenReturn(result);
+
+        mockMvc.perform(post("/api/my-reviews/{id}/marks/batch", submissionId).with(csrf())
+                        .with(user("faculty-a").roles("FACULTY")).contentType(MediaType.APPLICATION_JSON)
+                        .content("[{\"question\":\"Q1\",\"marks\":\"1.25\"},"
+                                + "{\"question\":\"Q2\",\"marks\":1}]"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalAwarded").value(2.25))
+                .andExpect(jsonPath("$.totalMaximum").value(6))
+                .andExpect(jsonPath("$.facultyView").value(true));
+        verify(facultyReviewService).changeMarks(submissionId, "faculty-a", marks);
     }
 
     @Test

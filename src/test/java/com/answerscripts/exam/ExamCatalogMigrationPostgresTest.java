@@ -41,9 +41,21 @@ class ExamCatalogMigrationPostgresTest {
                     "SELECT exam_type FROM exams WHERE id = ?", String.class, legacyType));
             assertEquals("R25", jdbc.queryForObject(
                     "SELECT regulation FROM exams WHERE id = ?", String.class, legacyType));
+            assertEquals("2025-2026", jdbc.queryForObject(
+                    "SELECT academic_year FROM exams WHERE id = ?", String.class, knownType));
+
+            insertMappedExam(jdbc, creatorId, "subject-math");
+            assertThrows(DataAccessException.class, () -> insertMappedExam(jdbc, creatorId, "subject-math"));
+            insertMappedExam(jdbc, creatorId, "subject-physics");
             assertThrows(DataAccessException.class, () -> jdbc.update("""
                     INSERT INTO exams (name, subject_name, branch, year, exam_date, created_by, regulation)
                     VALUES ('Invalid regulation', 'Subject', 'CSE', 1, CURRENT_DATE, ?, 'R99')
+                    """, creatorId));
+            assertThrows(DataAccessException.class, () -> jdbc.update("""
+                    INSERT INTO exams (name, subject_name, subject_mapping_id, branch, year, semester,
+                                       academic_year, exam_date, created_by, regulation)
+                    VALUES ('Invalid academic year', 'Subject', 'subject-invalid', 'CSE', 1, 1,
+                            '2025-2027', CURRENT_DATE, ?, 'R23')
                     """, creatorId));
         } finally {
             admin.execute("DROP SCHEMA " + schema + " CASCADE");
@@ -54,9 +66,18 @@ class ExamCatalogMigrationPostgresTest {
         UUID id = UUID.randomUUID();
         jdbc.update("""
                 INSERT INTO exams (id, name, subject_name, branch, year, exam_date, created_by)
-                VALUES (?, ?, 'Subject', 'CSE', 1, CURRENT_DATE, ?)
+                VALUES (?, ?, 'Subject', 'CSE', 1, DATE '2025-06-15', ?)
                 """, id, name, creatorId);
         return id;
+    }
+
+    private void insertMappedExam(JdbcTemplate jdbc, UUID creatorId, String subjectMappingId) {
+        jdbc.update("""
+                INSERT INTO exams (name, subject_name, subject_mapping_id, course_code, branch, year, semester,
+                                   academic_year, exam_date, created_by, exam_type, regulation)
+                VALUES ('Mid Term 1', 'Subject', ?, 'SUB101', 'CSE', 1, 1,
+                        '2026-2027', DATE '2026-09-15', ?, 'MID_TERM_1', 'R23')
+                """, subjectMappingId, creatorId);
     }
 
     private void migrate(String url, String username, String password, String schema, MigrationVersion target) {

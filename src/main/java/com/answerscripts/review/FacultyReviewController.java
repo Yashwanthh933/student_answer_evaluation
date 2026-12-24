@@ -1,6 +1,7 @@
 package com.answerscripts.review;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 import jakarta.validation.Valid;
@@ -44,6 +45,17 @@ public class FacultyReviewController {
                 request.reason());
     }
 
+    @PostMapping("/{submissionId}/marks/batch")
+    FinalMarksService.FinalResult changeMarks(
+            @PathVariable UUID submissionId, @Valid @RequestBody List<@Valid BatchMarkRequest> requests,
+            Authentication authentication) {
+        List<FacultyReviewService.BatchMark> marks = requests == null ? null : requests.stream()
+                .map(request -> request == null ? null : new FacultyReviewService.BatchMark(
+                        request.question(), request.marks()))
+                .toList();
+        return service.changeMarks(submissionId, authentication.getName(), marks);
+    }
+
     @GetMapping("/{submissionId}/pages/{pageNumber}/image")
     ResponseEntity<org.springframework.core.io.Resource> pageImage(
             @PathVariable UUID submissionId, @PathVariable int pageNumber, Authentication authentication) {
@@ -62,5 +74,9 @@ public class FacultyReviewController {
     public record MarkChangeRequest(
             @NotBlank @Size(max = 80) String question,
             @NotNull @DecimalMin("0") BigDecimal marks,
-            @NotBlank @Size(max = 500) String reason) {}
+            @Size(max = 500) String reason) {}
+
+    public record BatchMarkRequest(
+            @NotBlank @Size(max = 80) String question,
+            @NotNull @DecimalMin("0") BigDecimal marks) {}
 }

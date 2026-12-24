@@ -9,16 +9,18 @@ import { createServer } from "vite";
 let server;
 let ExamsPage;
 let QuestionPapersPage;
+let ChoiceRulesPanel;
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom" });
   ExamsPage = (await server.ssrLoadModule("/src/features/exams/ExamsPage.tsx")).ExamsPage;
+  ChoiceRulesPanel = (await server.ssrLoadModule("/src/features/exams/ChoiceRulesPanel.tsx")).ChoiceRulesPanel;
   QuestionPapersPage = (await server.ssrLoadModule("/src/features/question-papers/QuestionPapersPage.tsx")).QuestionPapersPage;
 });
 
 after(async () => { await server?.close(); });
 
-function render(component, entries, path) {
+function render(component, entries, path, props = {}) {
   const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } });
   for (const [key, value] of entries) client.setQueryData(key, value);
   const originalError = console.error;
@@ -28,7 +30,7 @@ function render(component, entries, path) {
   };
   try {
     return renderToStaticMarkup(createElement(QueryClientProvider, { client },
-      createElement(MemoryRouter, { initialEntries: [path] }, createElement(component))));
+      createElement(MemoryRouter, { initialEntries: [path] }, createElement(component, props))));
   } finally {
     console.error = originalError;
   }
@@ -49,6 +51,7 @@ test("exam workspace renders the form and saved exam", () => {
     [["exams", "offerings", "R25"], [{ id: "subject-1", branch: "CSE", year: 2, semester: 1, subjectName: "Data Structures", courseCode: "CS101" }]],
   ], "/workspace/exams");
   assert.match(markup, /Create an exam/);
+  assert.match(markup, /Academic year/);
   assert.match(markup, /Data Structures/);
   assert.match(markup, /Question paper/);
   assert.match(markup, /Marking structure and choice rules/);
@@ -62,7 +65,16 @@ test("branch controller sees the assigned branch and branch-specific exam action
     [["exams", "offerings", "R25"], [{ id: "subject-1", branch: "CSE", year: 2, semester: 1, subjectName: "Data Structures", courseCode: "CS101" }]],
   ], "/workspace/exams");
   assert.match(markup, /Manage examinations for CSE/);
+  assert.match(markup, /Marking structure and choice rules/);
   assert.doesNotMatch(markup, /Final marks export/);
+});
+
+test("choice rule panel explains the existing format with the Deep Learning example", () => {
+  const markup = render(ChoiceRulesPanel, [], "/workspace/exams", { examId: "exam-1", structure: null });
+  assert.match(markup, /comma-separated question labels/);
+  assert.match(markup, /best N/);
+  assert.match(markup, /Q2, Q3, Q4, Q5, Q6: best 3/);
+  assert.match(markup, /Items outside a choice rule are compulsory/);
 });
 
 test("question-paper workspace renders the selected exam and paper history", () => {

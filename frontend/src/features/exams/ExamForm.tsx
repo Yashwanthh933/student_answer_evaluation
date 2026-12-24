@@ -8,14 +8,20 @@ import { getOfferings, saveExam } from "./examApi";
 import type { ControllerScope, Exam, ExamReference } from "./examTypes";
 import { EXAM_TYPES, examDefaults, examRequest, matchingOfferings, type ExamFormValues } from "./examWorkflow";
 
-function formSchema(legacy: boolean) {
+function formSchema(legacy: boolean, editing: boolean) {
   return z.object({
     examType: z.enum(["", "MID_TERM_1", "MID_TERM_2", "END_SEMESTER", "LEGACY"]),
     regulation: z.enum(["R23", "R25"]), branch: z.string(), year: z.string(), semester: z.string(),
-    subjectMappingId: z.string(), examDate: z.string().min(1, "Choose an exam date."),
+    academicYear: z.string(), subjectMappingId: z.string(), examDate: z.string().min(1, "Choose an exam date."),
     status: z.enum(["OPEN", "CLOSED"]),
   }).superRefine((values, context) => {
     if (!values.examType) context.addIssue({ code: "custom", path: ["examType"], message: "Choose an examination type." });
+    if (!editing) {
+      const years = /^(\d{4})-(\d{4})$/.exec(values.academicYear);
+      if (!years || Number(years[2]) !== Number(years[1]) + 1) {
+        context.addIssue({ code: "custom", path: ["academicYear"], message: "Enter two consecutive years, such as 2026-2027." });
+      }
+    }
     if (!legacy) {
       for (const field of ["branch", "year", "semester", "subjectMappingId"] as const) {
         if (!values[field]) context.addIssue({ code: "custom", path: [field], message: "Choose a value." });
@@ -34,7 +40,7 @@ interface Props {
 export function ExamForm({ exam, reference, scope, onSaved }: Props) {
   const legacy = Boolean(exam && !exam.subjectMappingId);
   const form = useForm<ExamFormValues>({
-    resolver: zodResolver(formSchema(legacy)),
+    resolver: zodResolver(formSchema(legacy, Boolean(exam))),
     defaultValues: examDefaults(exam, scope.branch),
   });
   const regulation = form.watch("regulation");
@@ -53,7 +59,7 @@ export function ExamForm({ exam, reference, scope, onSaved }: Props) {
     ? [scope.branch] : [...new Set(available.map((item) => item.branch))];
   const selected = matching.find((item) => item.id === mapping);
   const save = useMutation({
-    mutationFn: (values: ExamFormValues) => saveExam(examRequest(values, legacy ? exam : undefined), exam?.id),
+    mutationFn: (values: ExamFormValues) => saveExam(examRequest(values, exam), exam?.id),
     onSuccess: (saved) => {
       form.reset(exam ? examDefaults(saved, scope.branch) : examDefaults(undefined, scope.branch));
       onSaved(saved);
@@ -127,6 +133,10 @@ export function ExamForm({ exam, reference, scope, onSaved }: Props) {
             <input readOnly value={selected?.courseCode ?? ""} />
           </label>
         </>}
+        {!exam && <label className="exam-field">Academic year
+          <input type="text" inputMode="numeric" placeholder="2026-2027" {...form.register("academicYear")} />
+          {fieldError("academicYear")}
+        </label>}
         <label className="exam-field">Exam date
           <input type="date" {...form.register("examDate")} />{fieldError("examDate")}
         </label>

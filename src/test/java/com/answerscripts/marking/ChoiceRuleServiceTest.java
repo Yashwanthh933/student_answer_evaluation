@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
+import com.answerscripts.auth.BranchScopeService;
 import com.answerscripts.rubric.RubricService;
 import com.answerscripts.transcription.TranscriptionService.Answer;
 import org.junit.jupiter.api.Test;
@@ -37,11 +38,48 @@ class ChoiceRuleServiceTest {
 
         assertEquals(new BigDecimal("15"), total.awarded());
         assertEquals(new BigDecimal("18"), total.maximum());
+        assertTrue(total.choiceRulesApplied());
         assertFalse(item(total, "Q2").counted());
         assertTrue(item(total, "Q3").counted());
         assertTrue(item(total, "Q4").counted());
         assertFalse(item(total, "Q5").counted());
         assertTrue(item(total, "Q6").counted());
+    }
+
+    @Test
+    void noChoiceRuleUsesSimpleRubricSumAndReportsThatRulesWereNotApplied() {
+        ChoiceRuleRepository repository = mock(ChoiceRuleRepository.class);
+        UUID examId = UUID.randomUUID();
+        when(repository.rulesText(examId)).thenReturn("");
+        ChoiceRuleService service = service(repository);
+
+        ChoiceRuleService.MarkingTotal total = service.summarize(examId, "rubric", "Q1 (5 marks)\nQ2 (7 marks)",
+                List.of(mark("Q1", "3"), mark("Q2", "4")), answers("Q1", "Q2"));
+
+        assertEquals(new BigDecimal("7"), total.awarded());
+        assertEquals(new BigDecimal("12"), total.maximum());
+        assertFalse(total.choiceRulesApplied());
+    }
+
+    @Test
+    void deepLearningBestThreeUsesChoiceAdjustedMaximum() {
+        ChoiceRuleRepository repository = mock(ChoiceRuleRepository.class);
+        UUID examId = UUID.randomUUID();
+        when(repository.rulesText(examId)).thenReturn("Q2,Q3,Q4,Q5,Q6: best 3");
+        ChoiceRuleService service = service(repository);
+
+        ChoiceRuleService.MarkingTotal total = service.summarize(examId, "rubric", """
+                Q2 (6 marks)
+                Q3 (6 marks)
+                Q4 (6 marks)
+                Q5 (6 marks)
+                Q6 (12 marks)
+                """, List.of(mark("Q2", "3"), mark("Q3", "4"), mark("Q4", "5"), mark("Q5", "2"),
+                mark("Q6", "6")), answers("Q2", "Q3", "Q4", "Q5", "Q6"));
+
+        assertEquals(new BigDecimal("15"), total.awarded());
+        assertEquals(new BigDecimal("24"), total.maximum());
+        assertTrue(total.choiceRulesApplied());
     }
 
     @Test
@@ -103,17 +141,19 @@ class ChoiceRuleServiceTest {
         ChoiceRuleRepository repository = mock(ChoiceRuleRepository.class);
         UUID examId = UUID.randomUUID();
         UUID userId = UUID.randomUUID();
+        BranchScopeService branchScopeService = mock(BranchScopeService.class);
         String rubric = "Q2 (1 mark)\nQ3 (1 mark)";
         String rules = "Q99, Q2: best 3\nQ2: first 2";
         var before = new ChoiceRuleRepository.ExamRuleRow(examId, "Exam", rubric, null);
         var after = new ChoiceRuleRepository.ExamRuleRow(examId, "Exam", rubric, rules);
         when(repository.examRules(examId)).thenReturn(before, after);
         when(repository.enabledUserId("controller")).thenReturn(userId);
-        ChoiceRuleService service = service(repository);
+        ChoiceRuleService service = service(repository, branchScopeService);
 
         ChoiceRuleService.ExamMarkingStructure saved = service.saveRules(examId, rules, "controller");
 
         verify(repository).save(examId, rules, userId);
+        verify(branchScopeService).requireExamAccess("controller", examId);
         assertTrue(saved.choiceRuleWarnings().stream().anyMatch(message -> message.contains("Q99")));
         assertTrue(saved.choiceRuleWarnings().stream().anyMatch(message -> message.contains("more than one")));
         assertTrue(saved.choiceRuleWarnings().stream().anyMatch(message -> message.contains("lists only 2")));
@@ -135,7 +175,11 @@ class ChoiceRuleServiceTest {
     }
 
     private ChoiceRuleService service(ChoiceRuleRepository repository) {
-        return new ChoiceRuleService(repository, new RubricService(mock(JdbcTemplate.class)));
+        return service(repository, mock(BranchScopeService.class));
+    }
+
+    private ChoiceRuleService service(ChoiceRuleRepository repository, BranchScopeService branchScopeService) {
+        return new ChoiceRuleService(repository, new RubricService(mock(JdbcTemplate.class)), branchScopeService);
     }
 
     private String fiveQuestions() {

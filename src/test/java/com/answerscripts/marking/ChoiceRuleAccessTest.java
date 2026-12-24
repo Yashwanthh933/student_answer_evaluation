@@ -38,7 +38,7 @@ class ChoiceRuleAccessTest {
     private ChoiceRuleService choiceRuleService;
 
     @Test
-    void onlyExamControllerCanSaveChoiceRules() throws Exception {
+    void examAndBranchControllersCanSaveChoiceRulesButOtherRolesCannot() throws Exception {
         UUID examId = UUID.randomUUID();
         String body = "{\"rulesText\":\"Q2, Q3: best 1\"}";
         for (String role : List.of("SCANNER", "SUPER_ADMIN")) {
@@ -48,14 +48,17 @@ class ChoiceRuleAccessTest {
                     .andExpect(status().isForbidden());
         }
 
-        when(choiceRuleService.saveRules(examId, "Q2, Q3: best 1", "controller"))
-                .thenReturn(new ChoiceRuleService.ExamMarkingStructure(examId, "Exam", true,
-                        List.of(new RubricUnit("Q2", java.math.BigDecimal.ONE)),
-                        "Q2, Q3: best 1", List.of(), List.of()));
-        mockMvc.perform(put("/api/exams/{examId}/choice-rules", examId)
-                        .with(csrf()).with(user("controller").roles("EXAM_CONTROLLER"))
-                        .contentType(MediaType.APPLICATION_JSON).content(body))
-                .andExpect(status().isOk());
-        verify(choiceRuleService).saveRules(examId, "Q2, Q3: best 1", "controller");
+        for (String role : List.of("EXAM_CONTROLLER", "BRANCH_EXAM_CONTROLLER")) {
+            String username = role.equals("EXAM_CONTROLLER") ? "controller" : "branch-controller";
+            when(choiceRuleService.saveRules(examId, "Q2, Q3: best 1", username))
+                    .thenReturn(new ChoiceRuleService.ExamMarkingStructure(examId, "Exam", true,
+                            List.of(new RubricUnit("Q2", java.math.BigDecimal.ONE)),
+                            "Q2, Q3: best 1", List.of(), List.of()));
+            mockMvc.perform(put("/api/exams/{examId}/choice-rules", examId)
+                            .with(csrf()).with(user(username).roles(role))
+                            .contentType(MediaType.APPLICATION_JSON).content(body))
+                    .andExpect(status().isOk());
+            verify(choiceRuleService).saveRules(examId, "Q2, Q3: best 1", username);
+        }
     }
 }

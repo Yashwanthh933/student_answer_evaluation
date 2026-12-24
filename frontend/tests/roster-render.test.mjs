@@ -57,9 +57,15 @@ test("roster table displays student records", () => {
 
 test("faculty roster shows profiles and its React CSV import form", () => {
   const markup = render(FacultyPage, [[["faculty", "profiles"], [
-    { username: "faculty1", displayName: "Test Faculty", primaryDepartment: "CSE", addedToBranchAt: "2026-12-19T10:00:00Z" },
+    { username: "faculty1", displayName: "Test Faculty", primaryDepartment: "CSE", email: "faculty@example.com",
+      designation: "Professor", branch: "CSE", status: "ACTIVE", addedToBranchAt: "2026-12-19T10:00:00Z" },
   ]]], "/workspace/faculty");
   assert.match(markup, /Test Faculty/);
+  assert.match(markup, /faculty@example.com/);
+  assert.match(markup, /Professor/);
+  assert.match(markup, /ACTIVE/);
   assert.match(markup, /Import faculty CSV/);
+  assert.match(markup, /branch is taken from your account/);
+  assert.match(markup, /username or email and the same password/);
   assert.match(markup, /All profiles in this branch/);
 });

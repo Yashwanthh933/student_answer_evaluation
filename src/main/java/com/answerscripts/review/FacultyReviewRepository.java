@@ -79,12 +79,21 @@ class FacultyReviewRepository {
         return rows.isEmpty() ? null : rows.getFirst();
     }
 
-    void updateReviewMark(UUID submissionId, String questionLabel, java.math.BigDecimal marks, UUID facultyId) {
+    List<ReviewMark> lockReviewMarks(UUID submissionId) {
+        return jdbc.query("""
+                SELECT question_label, current_marks, maximum_marks, source
+                FROM review_marks WHERE submission_id = ? ORDER BY question_label FOR UPDATE
+                """, (rs, row) -> new ReviewMark(rs.getString("question_label"), rs.getBigDecimal("current_marks"),
+                rs.getBigDecimal("maximum_marks"), MarkSource.valueOf(rs.getString("source"))), submissionId);
+    }
+
+    void updateReviewMark(UUID submissionId, String questionLabel, java.math.BigDecimal marks,
+                          java.math.BigDecimal maximumMarks, UUID facultyId) {
         jdbc.update("""
-                UPDATE review_marks SET current_marks = ?, source = 'FACULTY',
+                UPDATE review_marks SET current_marks = ?, maximum_marks = ?, source = 'FACULTY',
                     updated_by = ?, updated_at = CURRENT_TIMESTAMP
                 WHERE submission_id = ? AND question_label = ?
-                """, marks, facultyId, submissionId, questionLabel);
+                """, marks, maximumMarks, facultyId, submissionId, questionLabel);
     }
 
     void insertMarkChange(UUID submissionId, String questionLabel, java.math.BigDecimal oldMarks,

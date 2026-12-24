@@ -52,7 +52,8 @@ test("Super Admin user workspace shows creation, account actions and audit histo
 test("faculty workspace contains its CSV import and one-time credential area", () => {
   const markup = render(FacultyPage, [[[["faculty", "profiles"], []]]]);
   assert.match(markup, /Import faculty CSV/);
-  assert.match(markup, /username,display_name,department/);
+  assert.match(markup, /name,email/);
+  assert.match(markup, /unique username is generated/);
   assert.match(markup, /Faculty profiles/);
 });
 

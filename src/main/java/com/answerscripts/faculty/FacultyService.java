@@ -13,6 +13,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 import com.answerscripts.auth.BranchScopeService;
 import com.answerscripts.csv.CsvParser;
@@ -31,7 +32,8 @@ public class FacultyService {
 
     private static final int MAX_FILE_BYTES = 15 * 1024 * 1024;
     private static final int MAXIMUM_NAME_LENGTH = 200;
-    private static final int MAXIMUM_DEPARTMENT_LENGTH = 80;
+    private static final int MAXIMUM_DESIGNATION_LENGTH = 120;
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
     private final JdbcTemplate jdbcTemplate;
     private final PasswordEncoder passwordEncoder;
@@ -67,32 +69,41 @@ public class FacultyService {
         if (rows.size() < 2) throw badRequest("The CSV must contain a header and at least one faculty row.");
 
         Map<String, Integer> headers = headerIndexes(rows.getFirst());
-        int usernameIndex = requiredColumn(headers, "username");
-        int nameIndex = requiredColumn(headers, "display_name");
-        int departmentIndex = requiredColumn(headers, "department");
-        if (Set.of(usernameIndex, nameIndex, departmentIndex).size() != 3) {
-            throw badRequest("The username, display_name, and department fields must use separate columns.");
+        int nameIndex = requiredColumn(headers, "name");
+        int emailIndex = requiredColumn(headers, "email");
+        Integer designationIndex = headers.get("designation");
+        if (nameIndex == emailIndex) {
+            throw badRequest("The name and email fields must use separate columns.");
         }
 
         List<FacultyRowResult> results = new ArrayList<>();
         List<TemporaryCredential> credentials = new ArrayList<>();
-        Set<String> seen = new HashSet<>();
+        Set<String> seenEmails = new HashSet<>();
         UUID actorId = enabledUserId(actorUsername);
         for (CsvRow row : rows.subList(1, rows.size())) {
             if (row.values().stream().allMatch(String::isBlank)) continue;
-            String username = value(row, usernameIndex).trim();
             String displayName = value(row, nameIndex).trim();
-            String department = value(row, departmentIndex).trim();
-            String problem = validate(username, displayName, department);
-            if (problem == null && !seen.add(username)) problem = "This username appears more than once in the CSV.";
+            String email = optionalValue(row, emailIndex);
+            if (email != null) email = email.toLowerCase(Locale.ROOT);
+            String designation = optionalValue(row, designationIndex);
+            String problem = validate(displayName, email, designation);
+            if (problem == null && !seenEmails.add(email)) {
+                problem = "This email address appears more than once in the CSV.";
+            }
             if (problem != null) {
-                results.add(new FacultyRowResult(row.lineNumber(), username, FacultyImportStatus.REJECTED, problem));
+                results.add(new FacultyRowResult(row.lineNumber(), "", FacultyImportStatus.REJECTED, problem));
                 continue;
             }
-            Account account = findAccount(username, true);
+            Account account = findFacultyByEmail(email);
             if (account != null && !account.role().equals(UserRole.FACULTY.name())) {
-                results.add(new FacultyRowResult(row.lineNumber(), username, FacultyImportStatus.REJECTED,
-                        "This username belongs to a non-Faculty account."));
+                results.add(new FacultyRowResult(row.lineNumber(), account.username(), FacultyImportStatus.REJECTED,
+                        "This email address belongs to a non-Faculty account."));
+                continue;
+            }
+            if (emailConflictsWithUsername(email, account == null ? null : account.id())) {
+                results.add(new FacultyRowResult(row.lineNumber(), account == null ? "" : account.username(),
+                        FacultyImportStatus.REJECTED,
+                        "This email address conflicts with another account's username."));
                 continue;
             }
 
@@ -101,35 +112,16 @@ public class FacultyService {
             UUID facultyId;
             if (created) {
                 temporaryPassword = UUID.randomUUID().toString().replace("-", "");
-                List<UUID> inserted = jdbcTemplate.query("""
-                        INSERT INTO users (username, display_name, password_hash, role, enabled,
-                                           must_change_password, created_by)
-                        VALUES (?, ?, ?, ?, TRUE, TRUE, ?)
-                        ON CONFLICT (username) DO NOTHING
-                        RETURNING id
-                        """, (rs, rowNumber) -> rs.getObject("id", UUID.class), username, displayName,
-                        passwordEncoder.encode(temporaryPassword), UserRole.FACULTY.name(), actorId);
-                if (inserted.isEmpty()) {
-                    account = findAccount(username, true);
-                    if (account == null || !account.role().equals(UserRole.FACULTY.name())) {
-                        results.add(new FacultyRowResult(row.lineNumber(), username, FacultyImportStatus.REJECTED,
-                                "This username is already in use."));
-                        continue;
-                    }
-                    created = false;
-                    temporaryPassword = null;
-                    facultyId = account.id();
-                } else {
-                    facultyId = inserted.getFirst();
-                }
-            } else {
-                facultyId = account.id();
+                account = insertFacultyAccount(email, displayName, temporaryPassword, actorId);
             }
+            facultyId = account.id();
+            String username = account.username();
 
             SharedProfile sharedProfile = sharedProfile(facultyId, branch);
             if (sharedProfile.assignedElsewhere()
                     && (!displayName.equals(sharedProfile.displayName())
-                        || !department.equals(sharedProfile.department()))) {
+                        || (email != null && !email.equals(sharedProfile.email()))
+                        || (designation != null && !designation.equals(sharedProfile.designation())))) {
                 results.add(new FacultyRowResult(row.lineNumber(), username, FacultyImportStatus.REJECTED,
                         "This faculty profile is also assigned to another branch; shared details cannot be changed here."));
                 continue;
@@ -138,13 +130,18 @@ public class FacultyService {
                 jdbcTemplate.update("UPDATE users SET display_name = ? WHERE id = ?", displayName, facultyId);
             }
             if (!sharedProfile.assignedElsewhere()) {
+                String savedEmail = email == null ? sharedProfile.email() : email;
+                String savedDesignation = designation == null ? sharedProfile.designation() : designation;
+                String savedDepartment = sharedProfile.department() == null ? branch : sharedProfile.department();
                 jdbcTemplate.update("""
-                        INSERT INTO faculty_profiles (user_id, primary_department, created_by)
-                        VALUES (?, ?, ?)
+                        INSERT INTO faculty_profiles (user_id, primary_department, email, designation, created_by)
+                        VALUES (?, ?, ?, ?, ?)
                         ON CONFLICT (user_id) DO UPDATE
                         SET primary_department = EXCLUDED.primary_department,
+                            email = EXCLUDED.email,
+                            designation = EXCLUDED.designation,
                             updated_at = CURRENT_TIMESTAMP
-                        """, facultyId, department, actorId);
+                        """, facultyId, savedDepartment, savedEmail, savedDesignation, actorId);
             }
             jdbcTemplate.update("""
                     INSERT INTO faculty_branches (faculty_user_id, branch, created_by)
@@ -158,7 +155,9 @@ public class FacultyService {
                     created ? "FACULTY_ACCOUNT_IMPORTED" : "FACULTY_PROFILE_UPDATED", username);
             results.add(new FacultyRowResult(row.lineNumber(), username,
                     created ? FacultyImportStatus.CREATED : FacultyImportStatus.UPDATED, null));
-            if (temporaryPassword != null) credentials.add(new TemporaryCredential(username, temporaryPassword));
+            if (temporaryPassword != null) {
+                credentials.add(new TemporaryCredential(username, email, temporaryPassword));
+            }
         }
         return new FacultyImportResult(branch, List.copyOf(results), List.copyOf(credentials));
     }
@@ -170,7 +169,8 @@ public class FacultyService {
                     "Faculty profiles are available to Branch Examination Controllers.");
         }
         return jdbcTemplate.query("""
-                SELECT faculty.username, faculty.display_name, profile.primary_department, faculty.enabled,
+                SELECT faculty.username, faculty.display_name, profile.primary_department,
+                       profile.email, profile.designation, branch.branch, faculty.enabled,
                        faculty.must_change_password, branch.created_at
                 FROM faculty_branches branch
                 JOIN faculty_profiles profile ON profile.user_id = branch.faculty_user_id
@@ -178,15 +178,65 @@ public class FacultyService {
                 WHERE branch.branch = ? AND faculty.role = 'FACULTY'
                 ORDER BY faculty.display_name, faculty.username
                 """, (rs, row) -> new FacultyView(rs.getString("username"), rs.getString("display_name"),
-                rs.getString("primary_department"), rs.getBoolean("enabled"),
-                rs.getBoolean("must_change_password"), rs.getTimestamp("created_at").toInstant().toString()), branch);
+                rs.getString("primary_department"), rs.getString("email"), rs.getString("designation"),
+                rs.getString("branch"), rs.getBoolean("enabled"),
+                rs.getBoolean("enabled") ? FacultyStatus.ACTIVE : FacultyStatus.INACTIVE,
+                rs.getBoolean("must_change_password"),
+                rs.getTimestamp("created_at").toInstant().toString()), branch);
     }
 
-    private Account findAccount(String username, boolean lock) {
-        String suffix = lock ? " FOR UPDATE" : "";
-        List<Account> accounts = jdbcTemplate.query("SELECT id, role FROM users WHERE username = ?" + suffix,
-                (rs, row) -> new Account(rs.getObject("id", UUID.class), rs.getString("role")), username);
+    private Account findFacultyByEmail(String email) {
+        List<Account> accounts = jdbcTemplate.query("""
+                SELECT faculty.id, faculty.username, faculty.role
+                FROM faculty_profiles profile
+                JOIN users faculty ON faculty.id = profile.user_id
+                WHERE LOWER(profile.email) = ?
+                FOR UPDATE OF faculty
+                """, (rs, row) -> new Account(
+                rs.getObject("id", UUID.class), rs.getString("username"), rs.getString("role")), email);
         return accounts.isEmpty() ? null : accounts.getFirst();
+    }
+
+    private boolean emailConflictsWithUsername(String email, UUID currentFacultyId) {
+        Boolean conflict;
+        if (currentFacultyId == null) {
+            conflict = jdbcTemplate.queryForObject(
+                    "SELECT EXISTS (SELECT 1 FROM users WHERE LOWER(username) = LOWER(?))",
+                    Boolean.class, email);
+        } else {
+            conflict = jdbcTemplate.queryForObject("""
+                    SELECT EXISTS (SELECT 1 FROM users
+                                   WHERE LOWER(username) = LOWER(?) AND id <> ?)
+                    """, Boolean.class, email, currentFacultyId);
+        }
+        return Boolean.TRUE.equals(conflict);
+    }
+
+    private Account insertFacultyAccount(String email, String displayName, String temporaryPassword, UUID actorId) {
+        String baseUsername = generatedUsernameBase(email);
+        for (int suffix = 1; suffix <= 1000; suffix++) {
+            String username = suffix == 1 ? baseUsername : baseUsername + "_" + suffix;
+            List<UUID> inserted = jdbcTemplate.query("""
+                    INSERT INTO users (username, display_name, password_hash, role, enabled,
+                                       must_change_password, created_by)
+                    VALUES (?, ?, ?, ?, TRUE, TRUE, ?)
+                    ON CONFLICT (username) DO NOTHING
+                    RETURNING id
+                    """, (rs, rowNumber) -> rs.getObject("id", UUID.class), username, displayName,
+                    passwordEncoder.encode(temporaryPassword), UserRole.FACULTY.name(), actorId);
+            if (!inserted.isEmpty()) return new Account(inserted.getFirst(), username, UserRole.FACULTY.name());
+        }
+        throw new ResponseStatusException(HttpStatus.CONFLICT,
+                "Could not generate a unique username for this faculty member.");
+    }
+
+    private static String generatedUsernameBase(String email) {
+        String localPart = email.substring(0, email.indexOf('@')).toLowerCase(Locale.ROOT);
+        String safeLocalPart = localPart.replaceAll("[^a-z0-9._-]", "_")
+                .replaceAll("^[._-]+|[._-]+$", "");
+        if (safeLocalPart.isBlank()) safeLocalPart = "member";
+        String base = "faculty_" + safeLocalPart;
+        return base.length() <= 90 ? base : base.substring(0, 90);
     }
 
     private UUID enabledUserId(String username) {
@@ -199,14 +249,15 @@ public class FacultyService {
 
     private SharedProfile sharedProfile(UUID facultyId, String branch) {
         return jdbcTemplate.queryForObject("""
-                SELECT faculty.display_name, profile.primary_department,
+                SELECT faculty.display_name, profile.primary_department, profile.email, profile.designation,
                        EXISTS (SELECT 1 FROM faculty_branches link
                                WHERE link.faculty_user_id = faculty.id AND link.branch <> ?) AS assigned_elsewhere
                 FROM users faculty
                 LEFT JOIN faculty_profiles profile ON profile.user_id = faculty.id
                 WHERE faculty.id = ?
                 """, (rs, row) -> new SharedProfile(rs.getString("display_name"),
-                rs.getString("primary_department"), rs.getBoolean("assigned_elsewhere")), branch, facultyId);
+                rs.getString("primary_department"), rs.getString("email"), rs.getString("designation"),
+                rs.getBoolean("assigned_elsewhere")), branch, facultyId);
     }
 
     private static Map<String, Integer> headerIndexes(CsvRow header) {
@@ -230,13 +281,21 @@ public class FacultyService {
         return index < row.values().size() ? row.values().get(index) : "";
     }
 
-    private static String validate(String username, String displayName, String department) {
-        if (username.isEmpty() || username.length() > 100) return "Username is required and must be at most 100 characters.";
+    private static String optionalValue(CsvRow row, Integer index) {
+        if (index == null) return null;
+        String value = value(row, index).trim();
+        return value.isEmpty() ? null : value;
+    }
+
+    private static String validate(String displayName, String email, String designation) {
         if (displayName.isEmpty() || displayName.length() > MAXIMUM_NAME_LENGTH) {
-            return "Display name is required and must be at most 200 characters.";
+            return "Faculty name is required and must be at most 200 characters.";
         }
-        if (department.isEmpty() || department.length() > MAXIMUM_DEPARTMENT_LENGTH) {
-            return "Department is required and must be at most 80 characters.";
+        if (email == null || email.length() > 254 || !EMAIL_PATTERN.matcher(email).matches()) {
+            return "Email must be a valid address of at most 254 characters.";
+        }
+        if (designation != null && designation.length() > MAXIMUM_DESIGNATION_LENGTH) {
+            return "Designation must be at most 120 characters.";
         }
         return null;
     }
@@ -256,17 +315,21 @@ public class FacultyService {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
     }
 
-    private record Account(UUID id, String role) {}
-    private record SharedProfile(String displayName, String department, boolean assignedElsewhere) {}
+    private record Account(UUID id, String username, String role) {}
+    private record SharedProfile(
+            String displayName, String department, String email, String designation, boolean assignedElsewhere) {}
 
-    public record FacultyView(String username, String displayName, String primaryDepartment,
-                              boolean enabled, boolean mustChangePassword, String addedToBranchAt) {}
+    public record FacultyView(
+            String username, String displayName, String primaryDepartment, String email, String designation,
+            String branch, boolean enabled, FacultyStatus status, boolean mustChangePassword,
+            String addedToBranchAt) {}
 
+    public enum FacultyStatus { ACTIVE, INACTIVE }
     public enum FacultyImportStatus { CREATED, UPDATED, REJECTED }
 
     public record FacultyRowResult(int lineNumber, String username, FacultyImportStatus status, String message) {}
 
-    public record TemporaryCredential(String username, String temporaryPassword) {}
+    public record TemporaryCredential(String username, String email, String temporaryPassword) {}
 
     public record FacultyImportResult(String branch, List<FacultyRowResult> rows,
                                       List<TemporaryCredential> temporaryCredentials) {}
