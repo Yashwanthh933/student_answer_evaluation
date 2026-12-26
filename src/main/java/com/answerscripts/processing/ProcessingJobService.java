@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 
+import com.answerscripts.admin.ModelCredentialProvider;
 import com.answerscripts.admin.ModelSettingsService;
 import com.answerscripts.marking.MarkingService;
 import com.answerscripts.marking.MarkingService.MarkingMode;
@@ -27,6 +28,7 @@ public class ProcessingJobService {
     private final ModelSettingsService modelSettingsService;
     private final ProcessingSettings settings;
     private final ProcessingAutomationService automationService;
+    private final ModelCredentialProvider credentialProvider;
 
     public ProcessingJobService(
             ProcessingJobRepository repository,
@@ -34,13 +36,15 @@ public class ProcessingJobService {
             MarkingService markingService,
             ModelSettingsService modelSettingsService,
             ProcessingSettings settings,
-            ProcessingAutomationService automationService) {
+            ProcessingAutomationService automationService,
+            ModelCredentialProvider credentialProvider) {
         this.repository = repository;
         this.transcriptionService = transcriptionService;
         this.markingService = markingService;
         this.modelSettingsService = modelSettingsService;
         this.settings = settings;
         this.automationService = automationService;
+        this.credentialProvider = credentialProvider;
     }
 
     public JobView queueRead(UUID submissionId, String username) {
@@ -242,9 +246,8 @@ public class ProcessingJobService {
 
     private ModelSettingsService.ModelOption modelOption(
             String provider, String modelName, String endpoint, String apiKeyEnv, boolean canReadImages) {
-        String apiKey = System.getenv(apiKeyEnv);
         return new ModelSettingsService.ModelOption("processing-snapshot", provider, modelName, endpoint,
-                apiKeyEnv, canReadImages, apiKey != null && !apiKey.isBlank());
+                apiKeyEnv, canReadImages, credentialProvider.isConfigured(apiKeyEnv));
     }
 
     public void failUnexpectedly(ProcessingJobRepository.ClaimedJob job, RuntimeException exception) {

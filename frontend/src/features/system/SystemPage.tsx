@@ -7,7 +7,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getModelSettings, selectModel } from "./systemApi";
+import { clearModelCredential, getModelSettings, saveModelCredential, selectModel } from "./systemApi";
 import { RuntimeMonitor } from "./RuntimeMonitor";
 import { modelSelectionSchema } from "./systemWorkflow";
 import type { ModelSettings } from "./systemTypes";
@@ -36,9 +36,77 @@ function ModelSettingsCard() {
         : settings.data.models.length === 0 ? <div className="scanner-empty">
           <p>No models are available in the catalog.</p>
           <Button className="mt-2" variant="secondary" onClick={() => void settings.refetch()}>Refresh</Button>
-        </div> : <ModelSelectionForm settings={settings.data} />}
+        </div> : <div className="space-y-6">
+          <ModelSelectionForm settings={settings.data} />
+          <ProviderCredentials settings={settings.data} />
+        </div>}
     </CardContent>
   </Card>;
+}
+
+function ProviderCredentials({ settings }: { settings: ModelSettings }) {
+  const providers = Array.from(new Map(settings.models.map((model) => [model.apiKeyEnv, model])).values());
+  return <section className="space-y-3 border-t border-border pt-5">
+    <div><h3 className="font-semibold">Provider API keys</h3>
+      <p className="text-sm text-muted-foreground">
+        Keys are encrypted before storage. Changes apply to new model requests without restarting the app.
+      </p></div>
+    <div className="space-y-3">{providers.map((model) => <ProviderCredentialForm key={model.apiKeyEnv} model={model} />)}</div>
+  </section>;
+}
+
+function ProviderCredentialForm({ model }: { model: ModelSettings["models"][number] }) {
+  const client = useQueryClient();
+  const [apiKey, setApiKey] = useState("");
+  const [message, setMessage] = useState("");
+  const save = useMutation({
+    mutationFn: () => saveModelCredential(model.id, apiKey.trim()),
+    onSuccess: (updated) => {
+      client.setQueryData(["system", "models"], updated);
+      setApiKey("");
+      setMessage("Provider key updated. New requests will use it immediately.");
+    },
+  });
+  const clear = useMutation({
+    mutationFn: () => clearModelCredential(model.id),
+    onSuccess: (updated) => {
+      client.setQueryData(["system", "models"], updated);
+      setApiKey("");
+      setMessage("Stored override cleared. The environment-variable fallback is used if configured.");
+    },
+  });
+  const busy = save.isPending || clear.isPending;
+  return <div className="space-y-3 rounded-lg border border-border p-4">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h4 className="font-medium">{model.provider}</h4>
+      <p className="text-sm text-muted-foreground">
+        {model.apiKeyPresent ? <>Configured · <code>{model.apiKeyPreview}</code></> : "No key configured"}
+      </p>
+    </div>
+    <label className="exam-field">Replace API key
+      <input type="password" autoComplete="new-password" spellCheck={false} maxLength={4096}
+        value={apiKey} onChange={(event) => {
+          setApiKey(event.target.value);
+          setMessage("");
+          save.reset();
+          clear.reset();
+        }} />
+    </label>
+    <div className="flex flex-wrap gap-2">
+      <Button type="button" disabled={busy || !apiKey.trim()} onClick={() => { setMessage(""); save.mutate(); }}>
+        {save.isPending ? "Saving…" : "Save API key"}
+      </Button>
+      <Button type="button" variant="secondary" disabled={busy}
+        onClick={() => { setMessage(""); clear.mutate(); }}>
+        {clear.isPending ? "Clearing…" : "Clear stored override"}
+      </Button>
+    </div>
+    {save.isError && <Alert variant="destructive"><AlertTitle>Could not save provider key</AlertTitle>
+      <AlertDescription>{save.error.message}</AlertDescription></Alert>}
+    {clear.isError && <Alert variant="destructive"><AlertTitle>Could not clear provider key</AlertTitle>
+      <AlertDescription>{clear.error.message}</AlertDescription></Alert>}
+    {message && <p className="text-sm text-emerald-800" role="status">{message}</p>}
+  </div>;
 }
 
 function ModelSelectionForm({ settings }: { settings: ModelSettings }) {

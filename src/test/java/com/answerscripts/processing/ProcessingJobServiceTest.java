@@ -100,7 +100,7 @@ class ProcessingJobServiceTest {
                 mock(MarkingService.class), mock(ModelSettingsService.class),
                 new ProcessingSettings(Duration.ofSeconds(1), 2, DataSize.ofMegabytes(18), 3,
                         Duration.ofMinutes(1), Duration.ofMinutes(5), Duration.ofMinutes(15), Duration.ofMinutes(1), 50),
-                automationService);
+                automationService, mock(com.answerscripts.admin.ModelCredentialProvider.class));
     }
 
     @Test
@@ -113,7 +113,7 @@ class ProcessingJobServiceTest {
                 transcriptionService, mock(MarkingService.class), modelSettingsService,
                 new ProcessingSettings(Duration.ofSeconds(1), 2, DataSize.ofMegabytes(18), 3,
                         Duration.ofMinutes(1), Duration.ofMinutes(5), Duration.ofMinutes(15), Duration.ofMinutes(1), 50),
-                automationService);
+                automationService, mock(com.answerscripts.admin.ModelCredentialProvider.class));
         UUID submissionId = UUID.randomUUID();
         UUID jobId = UUID.randomUUID();
         UUID runId = UUID.randomUUID();
@@ -153,7 +153,8 @@ class ProcessingJobServiceTest {
                 mock(TranscriptionService.class), mock(MarkingService.class),
                 mock(ModelSettingsService.class), new ProcessingSettings(Duration.ofSeconds(1), 2,
                 DataSize.ofMegabytes(18), 3, Duration.ofMinutes(1), Duration.ofMinutes(5),
-                Duration.ofMinutes(15), Duration.ofMinutes(1), 50), mock(ProcessingAutomationService.class));
+                Duration.ofMinutes(15), Duration.ofMinutes(1), 50), mock(ProcessingAutomationService.class),
+                mock(com.answerscripts.admin.ModelCredentialProvider.class));
         ProcessingJobService.JobView job = service.queueMark(submissionId, ProcessingMarkMode.RUBRIC,
                 null, "controller");
 

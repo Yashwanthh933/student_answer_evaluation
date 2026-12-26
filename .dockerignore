@@ -1,0 +1,13 @@
+.git
+.idea
+.DS_Store
+target
+storage
+node_modules
+frontend/node_modules
+.env
+.env.*
+api_key.md
+gemini_api_key.md
+*.pem
+*.key

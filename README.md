@@ -62,6 +62,8 @@ mvn spring-boot:run
 
 Keep this Terminal window open while using the app. Press `Control-C` to stop it. The Super Admin creates each Branch Examination Controller in Users and assigns one configured branch. A branch controller imports faculty with required `name,email` and optional `designation` CSV columns. The server derives the branch from the signed-in account, generates a unique username from the email local part, and uses the assigned branch as the new profile's primary department. New faculty accounts receive a one-time temporary password and can sign in with either username or email and the same password; they must change the temporary password at first login.
 
+Before saving provider API keys in System settings, set `MODEL_CREDENTIAL_MASTER_KEY` to a persistent Base64-encoded 32-byte secret in the app environment. Generate it once and keep a protected backup; saved credentials cannot be decrypted if this value is lost or changed. Provider environment variables remain the fallback. The app does not automatically load `.env` files.
+
 ## Current status
 
 Each implemented phase's checks and boundaries are kept in a separate file:
@@ -113,6 +115,9 @@ Manual checks still pending are listed in [UNVERIFIED.md](docs/UNVERIFIED.md).
 - [Phase 44 checks and boundaries](docs/checks/phase-44.md)
 - [Phase 45 checks and boundaries](docs/checks/phase-45.md)
 - [Phase 46 checks and boundaries](docs/checks/phase-46.md)
+- [Phase 47 checks and boundaries](docs/checks/phase-47.md)
+- [Phase 48 checks and boundaries](docs/checks/phase-48.md)
+- [Phase 49 checks and boundaries](docs/checks/phase-49.md)
 
 ## Endpoint access review
 
@@ -142,7 +147,7 @@ All authenticated access below requires an enabled account. Unlisted routes requ
 | `GET /api/students/groups`, `GET /api/students/roster`, `PUT /api/students/{id}`, `DELETE /api/students/{id}` | EXAM_CONTROLLER, BRANCH_EXAM_CONTROLLER | Branch scope applies to browsing and changes. Updates check the last change time; deletion is limited to records without submission or correction links. Changes are recorded. |
 | `/app/#/workspace/faculty` (`/faculty.html` redirects), `/api/faculty/**` | BRANCH_EXAM_CONTROLLER | Only Branch Examination Controllers can list or import faculty; other roles receive 403. Faculty profiles are restricted to the assigned branch. Imports require `name,email`, accept optional `designation`, and derive branch and primary department from the controller's account. Usernames are generated uniquely; faculty can sign in with username or email and the same password. New accounts receive a one-time temporary password and must change it before using the app. CSV imports are limited to 3 requests per minute per actor. |
 | `/branch-submissions.html`, `/api/branch-submissions/**` | BRANCH_EXAM_CONTROLLER | Exam and submission lookups are restricted to the signed-in account's branch; the dashboard shows year → exam, roster counts, missing/unlinked counts and paginated submission/processing statuses. |
-| `/app/#/workspace/system` (`/settings.html` redirects), `/api/settings/**`, `/api/admin/**` | SUPER_ADMIN | Provider keys remain in environment configuration. Admin system status reports current JVM values. |
+| `/app/#/workspace/system` (`/settings.html` redirects), `/api/settings/**`, `/api/admin/**` | SUPER_ADMIN | Provider keys can be set or cleared through `/api/settings/models/{modelId}/credential`; responses return only presence and a masked preview. Database keys are AES-256-GCM encrypted with `MODEL_CREDENTIAL_MASTER_KEY`; the provider environment variable is used when no database override exists. Service and route checks require SUPER_ADMIN. Admin system status reports current JVM values. |
 | `/app/#/workspace/users` (`/users.html` redirects), `/api/users/**` | SUPER_ADMIN | Includes the latest 50 user-management audit entries; last enabled Super Admin cannot be disabled. Password resets are limited to 3 requests per minute per actor. |
 | `/processing.html`, `GET /api/processing/dashboard`, `GET /api/processing/jobs` | EXAM_CONTROLLER, SUPER_ADMIN | Processing counts, paginated job history, and exam progress; retry capability is shown only to the Exam Controller. |
 | `GET /api/transcriptions/jobs/{jobId}` | EXAM_CONTROLLER, SUPER_ADMIN | Read-only job status; SCANNER is refused. |
@@ -150,6 +155,6 @@ All authenticated access below requires an enabled account. Unlisted routes requ
 | `/app/#/workspace/read-mark` for EXAM_CONTROLLER and `/app/#/workspace/saved-results` for SUPER_ADMIN (`/transcription.html` redirects by role), `GET /api/transcriptions/**`, `GET /api/marking/**` | EXAM_CONTROLLER, SUPER_ADMIN | Super Admin is read-only; Exam Controller can review saved results and inputs. |
 | `POST /api/transcriptions/submissions/{submissionId}/read`, `POST /api/marking/submissions/{submissionId}/runs`, `POST /api/marking/submissions/{submissionId}/rubric-runs` | EXAM_CONTROLLER | Queues reading or either marking mode; SUPER_ADMIN and SCANNER are refused. |
 | `/app/#/change-password` (`/change-password.html` redirects), `POST /api/auth/change-password` | All authenticated roles | Verifies the current password and password rules. |
-| `POST /login`, `POST /logout` | Public login; authenticated users may log out | Login accepts username for all roles and email for Faculty accounts. Login is limited to 5 attempts per 15 minutes per client IP. Exceeded limits return HTTP 429 with `Retry-After`. Disabled accounts cannot authenticate; disabled sessions are invalidated on their next request. |
+| `POST /login`, `POST /logout` | Public login; authenticated users may log out | Login accepts username for all roles and email for Faculty accounts. Login is limited to 10 attempts per 15 minutes per client IP. Exceeded limits return HTTP 429 with `Retry-After`. Disabled accounts cannot authenticate; disabled sessions are invalidated on their next request. |
 
 Student roster records are not sent to an AI provider. Reading requests contain the submitted page images and reading instructions; marking requests contain saved answer text, question-paper pages, and (when used) the saved rubric. AI roll-number suggestions are deferred with optional Phase 28.

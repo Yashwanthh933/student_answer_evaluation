@@ -12,7 +12,7 @@ public record RateLimitProperties(
         @DefaultValue("1m") Duration cleanupInterval) {
 
     public RateLimitProperties {
-        if (login == null) login = new Login(5, Duration.ofMinutes(15));
+        if (login == null) login = new Login(10, Duration.ofMinutes(15));
         if (bulk == null) bulk = new Bulk(3, Duration.ofMinutes(1));
         if (!positive(cleanupInterval)) {
             throw new IllegalArgumentException("Rate-limit cleanup interval must be positive.");
@@ -20,7 +20,7 @@ public record RateLimitProperties(
     }
 
     public record Login(
-            @DefaultValue("5") int maxAttempts,
+            @DefaultValue("10") int maxAttempts,
             @DefaultValue("15m") Duration window) {
         public Login {
             if (maxAttempts < 1 || !positive(window)) {

@@ -2,8 +2,11 @@ package com.answerscripts.auth;
 
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -19,6 +22,7 @@ import org.springframework.boot.security.autoconfigure.web.servlet.ServletWebSec
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -62,6 +66,21 @@ class RoleAccessReviewTest {
             mockMvc.perform(get(path).with(user("controller").roles("EXAM_CONTROLLER")))
                     .andExpect(status().isForbidden());
         }
+    }
+
+    @Test
+    void onlySuperAdminCanManageModelCredentials() throws Exception {
+        String credentialPath = "/api/settings/models/gpt-6-luna/credential";
+        mockMvc.perform(put(credentialPath).with(user("controller").roles("EXAM_CONTROLLER")).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"apiKey\":\"test-key\"}"))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(delete(credentialPath).with(user("faculty").roles("FACULTY")).with(csrf()))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(put(credentialPath).with(user("admin").roles("SUPER_ADMIN")).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"apiKey\":\"test-key\"}"))
+                .andExpect(result -> org.junit.jupiter.api.Assertions.assertNotEquals(
+                        403, result.getResponse().getStatus()));
     }
 
     @Test

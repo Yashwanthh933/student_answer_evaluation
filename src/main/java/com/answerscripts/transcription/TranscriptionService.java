@@ -16,6 +16,8 @@ import java.util.UUID;
 import javax.imageio.ImageIO;
 
 import com.answerscripts.admin.ModelDefinition;
+import com.answerscripts.admin.ModelCredentialException;
+import com.answerscripts.admin.ModelCredentialProvider;
 import com.answerscripts.storage.FileStorage;
 import com.answerscripts.submission.SubmissionReadService;
 import com.answerscripts.submission.SubmissionReadService.AdminPage;
@@ -39,6 +41,7 @@ public class TranscriptionService {
     private final SubmissionReadService submissionReadService;
     private final FileStorage fileStorage;
     private final ModelProviderClient modelProviderClient;
+    private final ModelCredentialProvider credentialProvider;
     private final ObjectMapper objectMapper;
     private final Path instructionsFile;
 
@@ -47,12 +50,14 @@ public class TranscriptionService {
             SubmissionReadService submissionReadService,
             FileStorage fileStorage,
             ModelProviderClient modelProviderClient,
+            ModelCredentialProvider credentialProvider,
             ObjectMapper objectMapper,
             @Value("${app.transcription.instructions-file}") String instructionsFile) {
         this.jdbcTemplate = jdbcTemplate;
         this.submissionReadService = submissionReadService;
         this.fileStorage = fileStorage;
         this.modelProviderClient = modelProviderClient;
+        this.credentialProvider = credentialProvider;
         this.objectMapper = objectMapper;
         this.instructionsFile = Path.of(instructionsFile);
     }
@@ -111,8 +116,8 @@ public class TranscriptionService {
 
         String rawReply = null;
         try {
-            String apiKey = System.getenv(model.apiKeyEnv());
-            if (apiKey == null || apiKey.isBlank()) {
+            String apiKey = credentialProvider.resolve(model.apiKeyEnv()).orElse(null);
+            if (apiKey == null) {
                 return failRunOutcome(runId, null, ReadFailureKind.PERMANENT,
                         "No API key configured for the selected model.");
             }
@@ -149,6 +154,9 @@ public class TranscriptionService {
                     rawReply,
                     parsedAnswers,
                     runId);
+        } catch (ModelCredentialException exception) {
+            return failRunOutcome(runId, rawReply, ReadFailureKind.PERMANENT,
+                    "The stored provider credential is unavailable. Check MODEL_CREDENTIAL_MASTER_KEY.");
         } catch (ModelProviderClient.ProviderRequestException exception) {
             return failRunOutcome(runId, rawReply, exception.failureKind(), exception.getMessage());
         } catch (InterruptedException exception) {

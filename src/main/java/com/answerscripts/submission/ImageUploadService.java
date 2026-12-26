@@ -31,8 +31,8 @@ public class ImageUploadService {
     private static final byte[] PNG_SIGNATURE = {
             (byte) 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a
     };
-    private static final int MAX_IMAGE_WIDTH = 4000;
-    private static final int MAX_IMAGE_HEIGHT = 4000;
+    private static final int MAX_IMAGE_WIDTH = 6000;
+    private static final int MAX_IMAGE_HEIGHT = 6000;
     private static final Pattern FILE_PART_PATTERN = Pattern.compile("image-[0-9a-f]{32}");
 
     private final FileStorage fileStorage;
@@ -169,7 +169,7 @@ public class ImageUploadService {
                 int width = reader.getWidth(0);
                 int height = reader.getHeight(0);
                 if (width < 1 || height < 1 || width > MAX_IMAGE_WIDTH || height > MAX_IMAGE_HEIGHT) {
-                    throw badRequest("Each image must be no larger than 4000 by 4000 pixels.");
+                    throw badRequest("Each image must be no larger than 6000 by 6000 pixels.");
                 }
             } finally {
                 reader.dispose();

@@ -20,10 +20,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 class RateLimitFilterTest {
 
     @Test
-    void blocksTheSixthLoginAttemptFromTheSameAddress() throws Exception {
+    void blocksTheEleventhLoginAttemptFromTheSameAddress() throws Exception {
         RateLimitFilter filter = filter();
 
-        for (int attempt = 0; attempt < 5; attempt++) {
+        for (int attempt = 0; attempt < 10; attempt++) {
             assertEquals(200, request(filter, "POST", "/login", "192.0.2.10").getStatus());
         }
 
@@ -55,7 +55,7 @@ class RateLimitFilterTest {
 
     private static RateLimitFilter filter() {
         RateLimitProperties properties = new RateLimitProperties(
-                new RateLimitProperties.Login(5, Duration.ofMinutes(15)),
+                new RateLimitProperties.Login(10, Duration.ofMinutes(15)),
                 new RateLimitProperties.Bulk(3, Duration.ofMinutes(1)),
                 Duration.ofMinutes(1));
         return new RateLimitFilter(new RequestRateLimiter(properties));

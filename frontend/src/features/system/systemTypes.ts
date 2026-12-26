@@ -6,6 +6,7 @@ export interface ModelOption {
   apiKeyEnv: string;
   canReadImages: boolean;
   apiKeyPresent: boolean;
+  apiKeyPreview: string | null;
 }
 
 export interface ModelSettings {

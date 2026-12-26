@@ -86,6 +86,8 @@ public class SecurityConfiguration {
                         .hasRole("FACULTY")
                         .requestMatchers("/students.html", "/api/students", "/api/students/**")
                         .hasAnyRole("EXAM_CONTROLLER", "BRANCH_EXAM_CONTROLLER")
+                        .requestMatchers(HttpMethod.PUT, "/api/settings/models/*/credential").hasRole("SUPER_ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/settings/models/*/credential").hasRole("SUPER_ADMIN")
                         .requestMatchers("/settings.html", "/api/settings", "/api/settings/**")
                         .hasRole("SUPER_ADMIN")
                         .requestMatchers("/api/admin/**").hasRole("SUPER_ADMIN")

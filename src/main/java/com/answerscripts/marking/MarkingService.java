@@ -19,6 +19,7 @@ import java.util.UUID;
 
 import javax.imageio.ImageIO;
 
+import com.answerscripts.admin.ModelCredentialProvider;
 import com.answerscripts.admin.ModelSettingsService;
 import com.answerscripts.questionpaper.QuestionPaperUploadService;
 import com.answerscripts.rubric.RubricService;
@@ -51,6 +52,7 @@ public class MarkingService {
     private final ModelRequestService modelRequestService;
     private final RubricService rubricService;
     private final ChoiceRuleService choiceRuleService;
+    private final ModelCredentialProvider credentialProvider;
     private final ObjectMapper objectMapper;
     private final Path instructionsFile;
     private final Path rubricInstructionsFile;
@@ -62,6 +64,7 @@ public class MarkingService {
             ModelRequestService modelRequestService,
             RubricService rubricService,
             ChoiceRuleService choiceRuleService,
+            ModelCredentialProvider credentialProvider,
             ObjectMapper objectMapper,
             @Value("${app.marking.instructions-file}") String instructionsFile,
             @Value("${app.rubric-marking.instructions-file}") String rubricInstructionsFile) {
@@ -71,6 +74,7 @@ public class MarkingService {
         this.modelRequestService = modelRequestService;
         this.rubricService = rubricService;
         this.choiceRuleService = choiceRuleService;
+        this.credentialProvider = credentialProvider;
         this.objectMapper = objectMapper;
         this.instructionsFile = Path.of(instructionsFile);
         this.rubricInstructionsFile = Path.of(rubricInstructionsFile);
@@ -171,8 +175,8 @@ public class MarkingService {
                         "The selected model cannot read images. Choose an image-capable model in Model settings.");
             }
 
-            String apiKey = System.getenv(selected.apiKeyEnv());
-            if (apiKey == null || apiKey.isBlank()) {
+            String apiKey = credentialProvider.resolve(selected.apiKeyEnv()).orElse(null);
+            if (apiKey == null) {
                 return failRunOutcome(runId, rawReply, ReadFailureKind.PERMANENT,
                         "No API key configured for the selected model.");
             }
